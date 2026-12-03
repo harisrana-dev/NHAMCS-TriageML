@@ -81,9 +81,40 @@ Classes 1 and 5 have considerably lower F1 scores than classes 2, 3,
 and 4. This shows that performance varies across the five classes.
 
 ## 6. Reproducibility
-Install the optional XGBoost dependency using `python -m pip install -r requirements-xgboost.txt`.
-Run the experiment from the repository root using `python -m scripts.run_xgboost`.
-Results are saved in `reports/xgboost_full/`, including fold metrics, pooled out-of-fold metrics, per-class metrics, confusion matrix, predictions, best parameters, inner search results, diagnostics, and metadata.
-## 7. Validation and remaining work
-Python compilation passed. The weighting tests passed (6 tests), and the full project test suite passed (70 tests).
-Before opening a pull request, reproduce at least one other team member's result and document the comparison. This requirement is still outstanding. The no_rfv condition has not been evaluated.
+
+Install the optional XGBoost dependency using
+`python -m pip install -r requirements-xgboost.txt`. Run the experiment from
+the repository root using `python -m scripts.run_xgboost`. Results are saved
+in `reports/xgboost_full/`, including fold metrics, pooled out-of-fold
+metrics, per-class metrics, confusion matrix, predictions, best parameters,
+inner search results, diagnostics, and metadata.
+
+## 7. Validation
+
+On 2026-12-03, the full test suite passed in the current environment
+(Python 3.13.5, XGBoost 3.4.1):
+
+```text
+python -m pytest -q -p no:cacheprovider
+86 passed
+```
+
+This count supersedes the earlier 70-test note and the unverified 79-passed /
+5-skipped claim in PR #30's description. The suite includes two
+XGBoost-adapter tests. The full experiment was not rerun for this validation.
+
+## 8. Cross-member reproduction status
+
+[PR #32](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/32) documents
+an independent reproduction of Wahad's regularized logistic-regression
+results in
+[its report](https://github.com/harisrana-dev/NHAMCS-TriageML/blob/feat/fiza/cross-repro-wahad-logistic/docs/independent_reproduction_wahad_logistic.md),
+referencing commit `10bb652`. That PR reports matching fold and pooled
+metrics to four decimal places for Ridge, Lasso, and Elastic Net.
+
+The timing does not meet Issue #13's “before opening the PR” requirement:
+XGBoost PR #30 was opened on 2026-11-27, while reproduction PR #32 was opened
+on 2026-12-02. PR #32 is still open and its report is not yet part of `dev`.
+The evidence is therefore documented but post-dates the required deadline;
+this acceptance criterion remains unmet. The `no_rfv` condition has not been
+evaluated because XGBoost was not selected as a pre-declared family winner.
