@@ -85,5 +85,9 @@ Fiza reproduced Wahad's logistic results in commit
 `9a68cecd13a11338ba70a5c63ebc7f3a245733dc` at 2026-12-02 16:19:03 UTC; PR #32
 opened at 16:21:02 UTC. This was after the XGBoost PR #30 opened at
 2026-11-27 08:47:44 UTC and merged at 2026-11-28 14:14:22 UTC, so it does not
-satisfy the original pre-PR timing requirement. PR #33 requests explicit
-maintainer acceptance or a waiver; Issue #13 remains subject to that decision.
+satisfy the original pre-PR timing requirement. On 2026-12-03, the maintainer
+accepted the reproduction as substantive cross-member evidence and waived
+only that timing condition. PR #33 merged as
+`6b3ecaec4b239e29a60f8720bea086e7e9ed3179`, and Issue #13 was closed with
+the exception documented. This is an explicit waiver, not a claim that the
+reproduction preceded PR #30.

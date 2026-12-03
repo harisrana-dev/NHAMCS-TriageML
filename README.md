@@ -24,8 +24,11 @@ NHAMCS Emergency Department public-use dataset.
 > `2026-12-02T16:21:02Z`, after the
 > XGBoost [PR #30](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/30)
 > opened on `2026-11-27T08:47:44Z` and merged on `2026-11-28T14:14:22Z`.
-> This evidence does not meet the original pre-PR timing requirement; explicit
-> maintainer acceptance or waiver remains requested in [PR #33](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/33).
+> The reproduction post-dated the original pre-PR timing requirement. On
+> 2026-12-03, the maintainer accepted it as substantive cross-member evidence
+> and waived only that timing condition. PR #33 merged as
+> `6b3ecaec4b239e29a60f8720bea086e7e9ed3179`, and Issue #13 was closed with
+> the exception documented.
 
 ## Research question
 
@@ -352,6 +355,6 @@ Issue #15 consolidation deliverables are in review. Parts 4–5 — not started.
 | 7 | Classifiers and performance measurement (Dummy, GaussianNB, Decision Tree) | **Implemented — Part 2; no hyperparameter tuning** |
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
-| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Experiments complete; Issue #15 deliverables in review. Issue #13 timing waiver remains pending.** |
+| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Experiments complete; Issue #15 deliverables in review. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
 | 11 | Part 4: MLP, PCA/K-means, interpretability | **Not started** |
 | 12 | Part 5: final integrated notebook, report, presentation | **Not started** |

@@ -77,6 +77,9 @@ Wahad's regularized-logistic results in PR #32 (commit
 `9a68cecd13a11338ba70a5c63ebc7f3a245733dc`, 2026-12-02 16:19:03 UTC;
 PR #32 opened at 16:21:02 UTC). PR #30, the XGBoost experiment, opened at
 2026-11-27 08:47:44 UTC and merged at 2026-11-28 14:14:22 UTC. The
-reproduction is therefore later than the original PR and does not meet its
-pre-PR timing requirement; explicit maintainer acceptance or waiver remains
-requested in the Issue #13 follow-up PR #33.
+reproduction post-dated the original pre-PR timing requirement. On
+2026-12-03, the maintainer accepted it as substantive cross-member evidence
+and waived only that timing condition. PR #33 merged as
+`6b3ecaec4b239e29a60f8720bea086e7e9ed3179`, and Issue #13 was closed with
+the exception documented. The reproduction is not represented as having
+occurred before PR #30.
