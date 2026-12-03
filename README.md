@@ -3,19 +3,32 @@
 Machine-learning study of emergency-department triage urgency using the 2022
 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Part 1 complete; Part 2 models implemented, evaluated and
-> integrated. Parts 3–5 not started.**
+> **Status: Part 1 and Part 2 complete. Part 3 experiments are complete; the
+> comparison, report and canonical-notebook integration are prepared for
+> review. Parts 4–5 have not started.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
 > Part 2 trains three models (Dummy, GaussianNB, Gini Decision Tree) on one
 > shared set of five-fold hospital-grouped splits under the fixed protocol below,
 > and integrates the results into
-> `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` (sections P2.1–P2.12)
-> together with the Macro-F1 comparison figure. **Random Forest, AdaBoost,
-> XGBoost, Logistic Regression, nested hyperparameter tuning, the MLP, PCA and
-> K-means are not implemented — they are Part 3/4/5 work.** Instructor approval
-> of the dataset is still outstanding.
+> `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` (sections P2.1–P2.12).
+> Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
+> and regularized Logistic Regression; its comparison artifacts and report are
+> under `reports/part3_consolidation/`. The MLP, PCA and K-means remain Part 4
+> work. Instructor approval of the dataset is still outstanding.
+>
+> **Issue #13 timing note:** Fiza's cross-member reproduction of Wahad's
+> regularized-logistic results was committed at `2026-12-02T16:19:03Z` in
+> [PR #32](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/32), opened at
+> `2026-12-02T16:21:02Z`, after the
+> XGBoost [PR #30](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/30)
+> opened on `2026-11-27T08:47:44Z` and merged on `2026-11-28T14:14:22Z`.
+> The reproduction post-dated the original pre-PR timing requirement. On
+> 2026-12-03, the maintainer accepted it as substantive cross-member evidence
+> and waived only that timing condition. PR #33 merged as
+> `6b3ecaec4b239e29a60f8720bea086e7e9ed3179`, and Issue #13 was closed with
+> the exception documented.
 
 ## Research question
 
@@ -120,13 +133,13 @@ NHAMCS-TriageML/
 ├── requirements-torch-cpu.txt   # optional: PyTorch CPU-only wheels (Issue #16)
 ├── data/README.md               # how to obtain and verify the dataset — no data files
 ├── notebooks/
-│   └── 01_assignment1_part1_eda_and_pipeline.ipynb   # executed; Part 1 + Part 2, 5 figures inline
+│   └── 01_assignment1_part1_eda_and_pipeline.ipynb   # canonical notebook; Parts 1–3
 ├── src/
 │   ├── config.py          # dataset resolution, pinned identity, seed
 │   ├── data/              # integrity verification + target definition
 │   ├── preprocessing/     # sentinels, feature register, ColumnTransformer
-│   └── evaluation/        # hospital-grouped evaluation framework (Part 2)
-├── scripts/               # reproducible experiment entry points (Part 2)
+│   └── evaluation/        # shared hospital-grouped evaluation framework
+├── scripts/               # reproducible experiment and consolidation entry points
 ├── docs/
 │   ├── environment.md            # authoritative environment spec (Issue #23)
 │   ├── assignment1_proposal.md   # the one-page proposal
@@ -134,8 +147,13 @@ NHAMCS-TriageML/
 │   ├── methodology.md            # why each decision was made
 │   ├── gaussian_nb_experiment.md # Part 2: GaussianNB results (Issue #2)
 │   ├── decision_tree_results.md  # Part 2: Decision Tree results (Issue #3)
-│   └── gini_hand_calculation.md  # Part 2: hand-worked Gini split (Issue #4)
-├── reports/figures/       # committed figures backing the report
+│   ├── gini_hand_calculation.md  # Part 2: hand-worked Gini split (Issue #4)
+│   ├── random_forest_adaboost_experiment.md
+│   ├── xgboost_experiment.md
+│   └── regularized_logistic_experiment.md
+├── reports/
+│   ├── figures/           # committed Part 1/2 figures
+│   └── part3_consolidation/ # master tables, figure, progress report and provenance
 └── audit/README.md        # pointer to the external forensic audit workspace
 ```
 
@@ -176,8 +194,10 @@ optional installs, dataset path precedence, verification commands.
    - `data/local/ed2022-stata.dta` (the git-ignored drop location — the usual
      place to put the file)
    - a documented sibling location under `ML_Dataset_Audit\`
-4. Run the notebook top to bottom. It now contains Part 1 (sections 1–8) and
-   the Part 2 comparison (sections P2.1–P2.12).
+4. Run the canonical notebook top to bottom. It contains Part 1 (sections 1–8),
+   the Part 2 comparison (P2.1–P2.12), and the Part 3 consolidation section.
+   The Part 3 section reads committed model outputs; it does not rerun
+   expensive experiments.
 
 The loader refuses to proceed unless the file's size and SHA-256 match the
 pinned values, so a wrong or substituted dataset fails loudly instead of
@@ -188,12 +208,13 @@ read-only, excluded by `.gitignore`, and never committed.
 dataset discoverable as above):
 
 ```bash
-python -m pytest -q                  # full suite: 64 unit + 5 integration tests
-python -m pytest -m integration -q   # 5 real-dataset integration tests
-                                     # (without the dataset they skip; 64 unit still run)
+python -m pytest -q                  # full suite; dataset-backed cases need the raw file
+python -m pytest -m "not integration" -q  # dataset-independent tests
+python -m pytest -m integration -q   # real-dataset integration tests
 python -m scripts.run_decision_tree  # single-model run through the shared evaluator
 python -m scripts.fold_metrics       # per-fold table + CSV for the Decision Tree
 python -m scripts.generate_gini_hand_calculation   # regenerates docs/gini_hand_calculation.md
+python -m scripts.part3_consolidation  # rebuilds tables/figure from saved outputs; no model fits
 ```
 
 The full three-model comparison (3 models × 2 conditions × 5 folds) runs inside
@@ -253,6 +274,35 @@ local triage protocols — **not clinical decision support**. Full evidence
 `reports/figures/fig05_part2_macro_f1_comparison.png` are produced by the
 notebook at run time.
 
+## Part 3: consolidated results
+
+The full comparison, per-class summaries, provenance, and 1–2 page progress
+report are in [`reports/part3_consolidation/`](reports/part3_consolidation/).
+The master table separates mean outer-fold metrics (with sample SD, `ddof=1`)
+from pooled OOF metrics and explicitly marks unrun conditions. The figure
+compares outer-fold Macro-F1 with sample-SD error bars. Part 2 values were
+recovered from saved notebook displays rounded to four decimals; they were not
+silently recomputed or approximated.
+
+| Model | Full: fold Macro-F1 mean ± SD | Full: pooled OOF Macro-F1 |
+|---|---:|---:|
+| Dummy (most frequent) | 0.1374 ± 0.0008 | 0.1374 |
+| GaussianNB | 0.1585 ± 0.0069 | 0.1585 |
+| Decision Tree (Gini) | 0.2799 ± 0.0198 | 0.2800 |
+| Random Forest | 0.3335 ± 0.0115 | 0.3384 |
+| AdaBoost | 0.2390 ± 0.0124 | 0.2476 |
+| XGBoost | 0.3260 ± 0.0133 | 0.3262 |
+| Ridge logistic (L2) | 0.3485 ± 0.0183 | 0.3491 |
+| Lasso logistic (L1) | 0.3487 ± 0.0184 | 0.3492 |
+| Elastic Net logistic | **0.3489 ± 0.0185** | 0.3495 |
+
+Elastic Net logistic has the highest observed full-condition mean outer-fold
+Macro-F1; pooled OOF Macro-F1 is the pre-declared tie-breaker, and no tie occurs
+at stored precision. This is a descriptive leader, not a significance claim.
+Random Forest is the only Part 3 no-RFV evaluation: the pre-declared
+Random-Forest/AdaBoost family rule selected it by mean best inner-CV Macro-F1.
+No no-RFV result exists for AdaBoost, XGBoost, or the logistic models.
+
 ## Figures
 
 All five are committed under `reports/figures/` and embedded in the notebook.
@@ -264,6 +314,7 @@ All five are committed under `reports/figures/` and embedded in the notebook.
 | `fig03_feature_relationships.png` | Acuity by arrival mode and by reason for visit |
 | `fig04_hospital_variation.png` | Hospital-to-hospital variation motivating grouped validation |
 | `fig05_part2_macro_f1_comparison.png` | Part 2 Macro-F1 by model and condition (fold mean ± std) |
+| `part3_macro_f1_comparison.png` | Part 2/3 Macro-F1 comparison (outer-fold mean ± sample SD) |
 
 ## Git
 
@@ -290,8 +341,8 @@ above.
 
 ## Status
 
-**Assignment 1, Part 1 — complete. Part 2 — models, evaluation and integration
-complete. Parts 3–5 — not started.**
+**Assignment 1, Part 1 and Part 2 — complete. Part 3 experiments — complete;
+Issue #15 consolidation deliverables are in review. Parts 4–5 — not started.**
 
 | # | Item | Status |
 |---|---|---|
@@ -304,12 +355,6 @@ complete. Parts 3–5 — not started.**
 | 7 | Classifiers and performance measurement (Dummy, GaussianNB, Decision Tree) | **Implemented — Part 2; no hyperparameter tuning** |
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
-| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, elastic-net logistic regression | **Not started** |
+| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Experiments complete; Issue #15 deliverables in review. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
 | 11 | Part 4: MLP, PCA/K-means, interpretability | **Not started** |
 | 12 | Part 5: final integrated notebook, report, presentation | **Not started** |
-
-## Academic integrity
-
-The course brief treats uncredited use of code from the internet or AI tools as
-a violation. AI-assisted work in this repository is expected to be attributed in
-the notebook.

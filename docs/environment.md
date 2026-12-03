@@ -93,17 +93,18 @@ Run from the repository root:
 ```bash
 python -V                          # Python 3.13.x
 python -m pip check                # -> No broken requirements found.
-python -m pytest -q                # 69 tests: 64 unit + 5 integration
-python -m pytest -m "not integration" -q   # 64 unit tests (no dataset needed)
-python -m pytest -m integration -q         # 5 dataset-backed tests
+python -m pytest -q                # full suite, including dataset-backed tests
+python -m pytest -m "not integration" -q   # dataset-independent tests
+python -m pytest -m integration -q         # dataset-backed tests
 ```
 
 - **Without the raw dataset** the full suite still runs: the 5 integration
-  tests skip themselves (`tests/test_integration_real_data.py`) and the 64
-  unit tests pass. This is what a fresh clone sees.
-- **With the dataset discoverable** all 69 pass, including
-  `test_part2_baseline_metrics_and_figure_unchanged`, which asserts the Part 2
-  headline metrics and the SHA-256 of
+  tests skip themselves (`tests/test_integration_real_data.py`); run the
+  non-integration selector to check dataset-independent behavior without
+  executing real-data evaluations.
+- **With the dataset discoverable**, the integration selector executes the
+  real-data checks, including `test_part2_baseline_metrics_and_figure_unchanged`,
+  which asserts the Part 2 headline metrics and the SHA-256 of
   `reports/figures/fig05_part2_macro_f1_comparison.png`.
 - Optional smoke checks:
 

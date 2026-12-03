@@ -1,0 +1,7 @@
+model,condition,n_oof,macro_f1,accuracy,balanced_accuracy
+dummy_most_frequent,full,10207,0.1374,0.5232,0.2
+gaussian_nb,full,10207,0.1585,0.1626,0.322
+decision_tree_gini,full,10207,0.28,0.4627,0.2778
+dummy_most_frequent,no_rfv,10207,0.1374,0.5232,0.2
+gaussian_nb,no_rfv,10207,0.1106,0.1153,0.2875
+decision_tree_gini,no_rfv,10207,0.245,0.4013,0.2447

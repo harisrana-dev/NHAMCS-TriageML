@@ -1,0 +1,66 @@
+model,condition,class,precision_mean,precision_sd,recall_mean,recall_sd,f1_mean,f1_sd,source_precision,model_label,feature_count
+dummy_most_frequent,full,1,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),20
+dummy_most_frequent,full,2,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),20
+dummy_most_frequent,full,3,0.5232,0.0045,1.0,0.0,0.687,0.0038,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),20
+dummy_most_frequent,full,4,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),20
+dummy_most_frequent,full,5,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),20
+dummy_most_frequent,no_rfv,1,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),15
+dummy_most_frequent,no_rfv,2,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),15
+dummy_most_frequent,no_rfv,3,0.5232,0.0045,1.0,0.0,0.687,0.0038,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),15
+dummy_most_frequent,no_rfv,4,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),15
+dummy_most_frequent,no_rfv,5,0.0,0.0,0.0,0.0,0.0,0.0,Saved notebook display rounded to 4 decimals.,Dummy (most frequent),15
+gaussian_nb,full,1,0.0224,0.0059,0.491,0.0714,0.0428,0.0109,Saved notebook display rounded to 4 decimals.,GaussianNB,20
+gaussian_nb,full,2,0.2315,0.0224,0.3731,0.0267,0.2855,0.0239,Saved notebook display rounded to 4 decimals.,GaussianNB,20
+gaussian_nb,full,3,0.6238,0.0353,0.0502,0.0087,0.0927,0.0149,Saved notebook display rounded to 4 decimals.,GaussianNB,20
+gaussian_nb,full,4,0.4078,0.0449,0.2049,0.0042,0.2722,0.0106,Saved notebook display rounded to 4 decimals.,GaussianNB,20
+gaussian_nb,full,5,0.0554,0.0058,0.4852,0.0526,0.0994,0.0101,Saved notebook display rounded to 4 decimals.,GaussianNB,20
+gaussian_nb,no_rfv,1,0.0336,0.0148,0.4663,0.1221,0.0618,0.0259,Saved notebook display rounded to 4 decimals.,GaussianNB,15
+gaussian_nb,no_rfv,2,0.2787,0.0667,0.0853,0.0483,0.1235,0.0602,Saved notebook display rounded to 4 decimals.,GaussianNB,15
+gaussian_nb,no_rfv,3,0.3889,0.4157,0.0011,0.0015,0.0022,0.0031,Saved notebook display rounded to 4 decimals.,GaussianNB,15
+gaussian_nb,no_rfv,4,0.2656,0.1511,0.2737,0.2546,0.2326,0.1854,Saved notebook display rounded to 4 decimals.,GaussianNB,15
+gaussian_nb,no_rfv,5,0.0392,0.0045,0.6057,0.1955,0.073,0.0072,Saved notebook display rounded to 4 decimals.,GaussianNB,15
+decision_tree_gini,full,1,0.0999,0.0962,0.0773,0.0847,0.086,0.0881,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),20
+decision_tree_gini,full,2,0.2964,0.0137,0.2771,0.0379,0.2853,0.022,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),20
+decision_tree_gini,full,3,0.5666,0.0071,0.5865,0.0131,0.5763,0.0092,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),20
+decision_tree_gini,full,4,0.401,0.029,0.3974,0.0216,0.3987,0.0201,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),20
+decision_tree_gini,full,5,0.0588,0.0358,0.0489,0.0284,0.0533,0.0317,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),20
+decision_tree_gini,no_rfv,1,0.127,0.0579,0.1105,0.0358,0.1159,0.0431,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),15
+decision_tree_gini,no_rfv,2,0.2101,0.0149,0.2157,0.0123,0.2128,0.0134,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),15
+decision_tree_gini,no_rfv,3,0.5337,0.0094,0.517,0.0096,0.5251,0.0054,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),15
+decision_tree_gini,no_rfv,4,0.3283,0.0163,0.3406,0.0348,0.3341,0.0249,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),15
+decision_tree_gini,no_rfv,5,0.0383,0.011,0.0424,0.0148,0.0402,0.0127,Saved notebook display rounded to 4 decimals.,Decision Tree (Gini),15
+random_forest,full,1,0.18541871920000003,0.17888272509183403,0.08443137254800001,0.11528374636569783,0.09895025388199999,0.1081696746510298,reports/ensemble_nested/per_class_metrics.csv,Random Forest,20
+random_forest,full,2,0.35719820069999997,0.022300501277045016,0.447033391,0.054864693120670535,0.39501685682,0.015328546559014122,reports/ensemble_nested/per_class_metrics.csv,Random Forest,20
+random_forest,full,3,0.64694575156,0.013004693414928145,0.49638866096,0.0651433820058532,0.55938467528,0.0431815804772999,reports/ensemble_nested/per_class_metrics.csv,Random Forest,20
+random_forest,full,4,0.45364805645999995,0.03144232494113654,0.6220385792800001,0.024867836982196453,0.5241701793200001,0.02482408682071306,reports/ensemble_nested/per_class_metrics.csv,Random Forest,20
+random_forest,full,5,0.219493888452,0.09514834509560008,0.07171480614,0.04437938918985173,0.090088857854,0.02072292152573977,reports/ensemble_nested/per_class_metrics.csv,Random Forest,20
+random_forest,no_rfv,1,0.22964456594599997,0.10653918287309204,0.099278942222,0.052481389202221104,0.13744921158,0.0690019491732208,reports/ensemble_nested/per_class_metrics.csv,Random Forest,15
+random_forest,no_rfv,2,0.28306102292,0.025222645822796968,0.33163122768000003,0.02554076245495966,0.30466812862000003,0.01906787267448725,reports/ensemble_nested/per_class_metrics.csv,Random Forest,15
+random_forest,no_rfv,3,0.5506699346999999,0.010188260920795859,0.48105617648,0.05370844210541278,0.51215919966,0.03114657668833025,reports/ensemble_nested/per_class_metrics.csv,Random Forest,15
+random_forest,no_rfv,4,0.369223028,0.020022740524879866,0.44913948752,0.06619265841914732,0.40355154443999997,0.032263149222019775,reports/ensemble_nested/per_class_metrics.csv,Random Forest,15
+random_forest,no_rfv,5,0.046587667326000004,0.03248858857570998,0.026229508196,0.024861886701948888,0.031260901699999996,0.026299253711667456,reports/ensemble_nested/per_class_metrics.csv,Random Forest,15
+adaboost,full,1,0.045085223698,0.012969539300717751,0.5137664338000001,0.0947220399516982,0.082587859852,0.022436469693563537,reports/ensemble_nested/per_class_metrics.csv,AdaBoost,20
+adaboost,full,2,0.37378774783999996,0.051828459952255296,0.26454650196,0.03937922384066755,0.30724914437999995,0.031255701199501405,reports/ensemble_nested/per_class_metrics.csv,AdaBoost,20
+adaboost,full,3,0.63647027692,0.03425915285626634,0.24614977798,0.09085521411534325,0.34523121666,0.08355764985197031,reports/ensemble_nested/per_class_metrics.csv,AdaBoost,20
+adaboost,full,4,0.36379162381999997,0.01870997917259153,0.44307278971999997,0.2682356325689411,0.36763311138,0.1322790997817531,reports/ensemble_nested/per_class_metrics.csv,AdaBoost,20
+adaboost,full,5,0.065633437348,0.024696470209383658,0.346968514178,0.22857775905329158,0.09231163456,0.0157547898609912,reports/ensemble_nested/per_class_metrics.csv,AdaBoost,20
+xgboost,full,1,0.0631079796381995,0.02791470562383473,0.2861866877019007,0.15628994909403743,0.10261544871614676,0.04643703646794714,reports/xgboost_full/per_class_metrics.csv,XGBoost,20
+xgboost,full,2,0.3672492015082752,0.028776935799210764,0.4689711731827053,0.0319367742387131,0.4117123067937172,0.028812713581741277,reports/xgboost_full/per_class_metrics.csv,XGBoost,20
+xgboost,full,3,0.7110778648841978,0.01373994495539324,0.3490456654733779,0.018429481966623622,0.4680061460589181,0.017213517290295154,reports/xgboost_full/per_class_metrics.csv,XGBoost,20
+xgboost,full,4,0.43170612975187517,0.016309772857084397,0.5932950011910868,0.048909889622489634,0.4990973281919979,0.022467554056259328,reports/xgboost_full/per_class_metrics.csv,XGBoost,20
+xgboost,full,5,0.097974168422011,0.0320791854512956,0.32464220660941967,0.1224371815101357,0.14835911086862036,0.045281281110919204,reports/xgboost_full/per_class_metrics.csv,XGBoost,20
+ridge_logistic,full,1,0.38222222221999996,0.21061344852221509,0.07228435128999999,0.053752311084033146,0.118129895008,0.08448470666288108,reports/logistic_nested/per_class_metrics.csv,Ridge logistic (L2),20
+ridge_logistic,full,2,0.4728854056399999,0.05294965680753757,0.264620978,0.05335186994085376,0.33762211725999997,0.051073070538193696,reports/logistic_nested/per_class_metrics.csv,Ridge logistic (L2),20
+ridge_logistic,full,3,0.61053298294,0.004889864219548736,0.75214676066,0.04206227577336499,0.67366664998,0.019816714391152034,reports/logistic_nested/per_class_metrics.csv,Ridge logistic (L2),20
+ridge_logistic,full,4,0.5373272928799999,0.03553137397760395,0.50607334726,0.028649170739256172,0.52007324234,0.016985110588531065,reports/logistic_nested/per_class_metrics.csv,Ridge logistic (L2),20
+ridge_logistic,full,5,0.47272727272,0.10616039126043539,0.052146760343999995,0.013826368564365778,0.09316696375,0.022528441034317805,reports/logistic_nested/per_class_metrics.csv,Ridge logistic (L2),20
+lasso_logistic,full,1,0.37676767676,0.21360710931895222,0.07228435128999999,0.053752311084033146,0.117523834388,0.08433193538486028,reports/logistic_nested/per_class_metrics.csv,Lasso logistic (L1),20
+lasso_logistic,full,2,0.47487591275999996,0.0570025279737566,0.26399401875999995,0.05329723349598766,0.33756547923999997,0.05135969642885999,reports/logistic_nested/per_class_metrics.csv,Lasso logistic (L1),20
+lasso_logistic,full,3,0.61103796324,0.004859297401514097,0.75345516296,0.04381980493653317,0.6744668520799999,0.020457093674429317,reports/logistic_nested/per_class_metrics.csv,Lasso logistic (L1),20
+lasso_logistic,full,4,0.5382205602,0.03610055449187847,0.5064569942599999,0.02935078202180744,0.5206365228600001,0.017021678088364234,reports/logistic_nested/per_class_metrics.csv,Lasso logistic (L1),20
+lasso_logistic,full,5,0.46571428572,0.08547585886347663,0.052146760343999995,0.013826368564365778,0.09313894683,0.022406246386323738,reports/logistic_nested/per_class_metrics.csv,Lasso logistic (L1),20
+elastic_net_logistic,full,1,0.38222222221999996,0.21061344852221509,0.07228435128999999,0.053752311084033146,0.118129895008,0.08448470666288108,reports/logistic_nested/per_class_metrics.csv,Elastic Net logistic,20
+elastic_net_logistic,full,2,0.47544551461999995,0.056959213218883246,0.26462294956,0.05345701898321194,0.33822185841999997,0.05151397118017792,reports/logistic_nested/per_class_metrics.csv,Elastic Net logistic,20
+elastic_net_logistic,full,3,0.61107149346,0.004886097017372172,0.7532682470600001,0.043668040208103144,0.6744155216600001,0.02041480190505669,reports/logistic_nested/per_class_metrics.csv,Elastic Net logistic,20
+elastic_net_logistic,full,4,0.53817879314,0.03608043977342982,0.50680122834,0.028871184314295282,0.52081793592,0.016880644929769557,reports/logistic_nested/per_class_metrics.csv,Elastic Net logistic,20
+elastic_net_logistic,full,5,0.46571428572,0.08547585886347663,0.052146760343999995,0.013826368564365778,0.09313894683,0.022406246386323738,reports/logistic_nested/per_class_metrics.csv,Elastic Net logistic,20
