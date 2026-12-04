@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_PATH = Path("notebooks/01_assignment1_part1_eda_and_pipeline.ipynb")
+NOTEBOOK_PATH = Path("notebooks/nhamcs_ed_triage_ml_project.ipynb")
 OUTPUT_DIR = Path("reports/part3_consolidation")
 PART2_TABLES = {
     "fold_metrics": "fold_table.round(4)",

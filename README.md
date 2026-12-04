@@ -3,16 +3,15 @@
 Machine-learning study of emergency-department triage urgency using the 2022
 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Part 1 and Part 2 complete. Part 3 experiments are complete; the
-> comparison, report and canonical-notebook integration are prepared for
-> review. Parts 4–5 have not started.**
+> **Status: Parts 1–3 complete. The comparison, progress report and canonical
+> notebook integration are complete. Parts 4–5 have not started.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
 > Part 2 trains three models (Dummy, GaussianNB, Gini Decision Tree) on one
 > shared set of five-fold hospital-grouped splits under the fixed protocol below,
-> and integrates the results into
-> `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` (sections P2.1–P2.12).
+> and integrates the results into the canonical evolving notebook
+> `notebooks/nhamcs_ed_triage_ml_project.ipynb` (Part 2).
 > Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
 > and regularized Logistic Regression; its comparison artifacts and report are
 > under `reports/part3_consolidation/`. The MLP, PCA and K-means remain Part 4
@@ -133,7 +132,7 @@ NHAMCS-TriageML/
 ├── requirements-torch-cpu.txt   # optional: PyTorch CPU-only wheels (Issue #16)
 ├── data/README.md               # how to obtain and verify the dataset — no data files
 ├── notebooks/
-│   └── 01_assignment1_part1_eda_and_pipeline.ipynb   # canonical notebook; Parts 1–3
+│   └── nhamcs_ed_triage_ml_project.ipynb              # canonical notebook; Parts 1–3
 ├── src/
 │   ├── config.py          # dataset resolution, pinned identity, seed
 │   ├── data/              # integrity verification + target definition
@@ -305,7 +304,10 @@ No no-RFV result exists for AdaBoost, XGBoost, or the logistic models.
 
 ## Figures
 
-All five are committed under `reports/figures/` and embedded in the notebook.
+The four Part 1 figures and the Part 2 figure are committed under
+`reports/figures/` and embedded in the notebook. The Part 3 comparison figure
+is a sixth figure, committed separately under `reports/part3_consolidation/`
+and linked from the notebook.
 
 | Figure | Shows |
 |---|---|
@@ -314,7 +316,7 @@ All five are committed under `reports/figures/` and embedded in the notebook.
 | `fig03_feature_relationships.png` | Acuity by arrival mode and by reason for visit |
 | `fig04_hospital_variation.png` | Hospital-to-hospital variation motivating grouped validation |
 | `fig05_part2_macro_f1_comparison.png` | Part 2 Macro-F1 by model and condition (fold mean ± std) |
-| `part3_macro_f1_comparison.png` | Part 2/3 Macro-F1 comparison (outer-fold mean ± sample SD) |
+| `reports/part3_consolidation/part3_macro_f1_comparison.png` | Part 2/3 Macro-F1 comparison (outer-fold mean ± sample SD) |
 
 ## Git
 
@@ -341,8 +343,7 @@ above.
 
 ## Status
 
-**Assignment 1, Part 1 and Part 2 — complete. Part 3 experiments — complete;
-Issue #15 consolidation deliverables are in review. Parts 4–5 — not started.**
+**Project Parts 1–3 — complete. Parts 4–5 — not started.**
 
 | # | Item | Status |
 |---|---|---|
@@ -355,6 +356,6 @@ Issue #15 consolidation deliverables are in review. Parts 4–5 — not started.
 | 7 | Classifiers and performance measurement (Dummy, GaussianNB, Decision Tree) | **Implemented — Part 2; no hyperparameter tuning** |
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
-| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Experiments complete; Issue #15 deliverables in review. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
+| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Complete — PR #34 merged; Issue #15 closed. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
 | 11 | Part 4: MLP, PCA/K-means, interpretability | **Not started** |
 | 12 | Part 5: final integrated notebook, report, presentation | **Not started** |

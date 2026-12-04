@@ -19,7 +19,7 @@ SD error bars; the no-RFV panel includes only available runs.
 
 - Part 2 fold means, sample SDs, and per-class fold summaries are recovered
   from saved outputs in
-  `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` (P2.6, P2.8).
+  `notebooks/nhamcs_ed_triage_ml_project.ipynb` (P2.6, P2.8).
   Those displays are rounded to four decimal places; no full-precision Part 2
   fold-metric CSV is committed. The source values are not reconstructed by
   rerunning the models.

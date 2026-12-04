@@ -167,7 +167,7 @@ class-F facility-only variables are excluded as features.
 ## 6. Reproducibility
 
 - `src/config.py` resolves the dataset from an explicit argument, then
-  `NHAMCS_DATASET_PATH`, then a documented sibling location. No hard-coded
+  `NHAMCS_DATA_PATH`, then a documented sibling location. No hard-coded
   absolute path; no network access.
 - The loader verifies **size and SHA-256** against pinned values and refuses to
   proceed on mismatch, so a wrong or substituted file fails loudly.

@@ -105,11 +105,15 @@ byte-identity and therefore identity of shape as well.
 
 ## Reproducibility
 
-Running `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` top to bottom
-reproduces every figure and every table in `docs/`. The notebook is committed
-with its outputs and all four figures already populated, so it can be read
-without executing anything. The code that produced those figures lives in
-`src/`; the notebook imports it rather than redefining it.
+The single evolving notebook is
+`notebooks/nhamcs_ed_triage_ml_project.ipynb`. It contains Parts 1–3 and is
+committed with saved outputs for review. Part 1 and Part 2 contain their
+analysis and evaluation code. Part 3 loads the committed experiment results and
+runs only the post-experiment consolidation; it does not fit or rerun those
+models. The Part 3 experiment entry points live in `scripts/`, their model and
+evaluation implementations in `src/`, and their saved results under
+`reports/`. The Part 3 consolidation command is documented in
+`reports/part3_consolidation/README.md`.
 
 The forensic audit that established the dataset's properties is documented in
 [`../audit/README.md`](../audit/README.md).
