@@ -1,0 +1,60 @@
+{
+  "reproduction_command": "python -m scripts.run_pca_kmeans",
+  "analysis_type": "unsupervised; descriptive; no predictive-performance claim",
+  "dataset": {
+    "filename": "ed2022-stata.dta",
+    "size_bytes": 37720094,
+    "sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+    "shape": [
+      16025,
+      913
+    ],
+    "cohort_rows": 10207,
+    "cohort_hospitals": 147
+  },
+  "features": [
+    "arrival_minutes",
+    "temp_f",
+    "pulse_bpm",
+    "resp_rate",
+    "bp_systolic",
+    "bp_diastolic",
+    "spo2_pct"
+  ],
+  "target_used_in_fit": false,
+  "preprocessing": "SimpleImputer(median) -> StandardScaler, fitted on training hospitals",
+  "partition": {
+    "splitter": "StratifiedGroupKFold (shared Part 2/3 split)",
+    "groups": "HOSPCODE",
+    "seed": 42,
+    "primary_fold": 0,
+    "train_rows": 8167,
+    "train_hospitals": 116,
+    "heldout_rows": 2040,
+    "heldout_hospitals": 31,
+    "note": "StratifiedGroupKFold stratifies on IMMEDR to balance folds; the target influences only which hospitals are held out, never any fitted parameter."
+  },
+  "kmeans": {
+    "k_grid": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "n_init": 10,
+    "random_state": 42,
+    "selection_rule": "Choose the k in {2,...,8} with the highest mean silhouette coefficient (Euclidean, standardised numeric features, full training partition, no subsampling). Ties at 4 decimal places go to the smaller k. Inertia and Davies-Bouldin are reported as secondary diagnostics and are not used for selection.",
+    "chosen_k": 2
+  },
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}
