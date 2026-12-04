@@ -1,0 +1,2 @@
+k_grid,metric,rule,primary_fold,chosen_k,train_silhouette,heldout_silhouette,folds_selecting_same_k,n_folds
+2 3 4 5 6 7 8,"mean silhouette (Euclidean, standardised numeric)","Choose the k in {2,...,8} with the highest mean silhouette coefficient (Euclidean, standardised numeric features, full training partition, no subsampling). Ties at 4 decimal places go to the smaller k. Inertia and Davies-Bouldin are reported as secondary diagnostics and are not used for selection.",0,2,0.364289,0.363891,3,5
