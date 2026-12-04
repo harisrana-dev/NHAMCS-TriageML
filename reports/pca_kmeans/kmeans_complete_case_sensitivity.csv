@@ -1,0 +1,3 @@
+role,k,complete_case_rows,silhouette,ari_vs_primary_on_same_rows,cluster_shares,cluster_descriptors
+same k as primary,2,6975,0.192044,-0.019698,0.592 / 0.408,cluster 0: bp_systolic -0.6 SD; bp_diastolic -0.6 SD | cluster 1: bp_systolic +0.9 SD; bp_diastolic +0.9 SD
+rule-selected on complete cases,3,6975,0.195870,-0.010743,0.591 / 0.406 / 0.003,cluster 0: bp_systolic -0.6 SD; bp_diastolic -0.6 SD | cluster 1: bp_systolic +0.9 SD; bp_diastolic +0.9 SD | cluster 2: spo2_pct -15.3 SD
