@@ -5,7 +5,9 @@ NHAMCS Emergency Department public-use dataset.
 
 > **Status: Part 1 and Part 2 complete. Part 3 experiments are complete; the
 > comparison, report and canonical-notebook integration are prepared for
-> review. Parts 4–5 have not started.**
+> review. Part 4 is in progress: the PCA/K-means analysis is prepared for
+> review; the MLP and interpretability work have not started. Part 5 has not
+> started.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
@@ -15,7 +17,9 @@ NHAMCS Emergency Department public-use dataset.
 > `notebooks/01_assignment1_part1_eda_and_pipeline.ipynb` (sections P2.1–P2.12).
 > Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
 > and regularized Logistic Regression; its comparison artifacts and report are
-> under `reports/part3_consolidation/`. The MLP, PCA and K-means remain Part 4
+> under `reports/part3_consolidation/`. Part 4's numeric-only PCA and K-means
+> analysis (descriptive; no performance claims) is in
+> `docs/pca_kmeans_analysis.md` and `reports/pca_kmeans/`. The MLP remains Part 4
 > work. Instructor approval of the dataset is still outstanding.
 >
 > **Issue #13 timing note:** Fiza's cross-member reproduction of Wahad's
@@ -356,5 +360,5 @@ Issue #15 consolidation deliverables are in review. Parts 4–5 — not started.
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
 | 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Experiments complete; Issue #15 deliverables in review. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
-| 11 | Part 4: MLP, PCA/K-means, interpretability | **Not started** |
+| 11 | Part 4: MLP, PCA/K-means, interpretability | **PCA/K-means prepared for review** (`python -m scripts.run_pca_kmeans`); MLP and interpretability not started |
 | 12 | Part 5: final integrated notebook, report, presentation | **Not started** |
