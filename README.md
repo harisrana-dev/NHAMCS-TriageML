@@ -343,7 +343,7 @@ above.
 
 ## Status
 
-**Assignment 1, Parts 1–3 — complete. Parts 4–5 — not started.**
+**Project Parts 1–3 — complete. Parts 4–5 — not started.**
 
 | # | Item | Status |
 |---|---|---|
