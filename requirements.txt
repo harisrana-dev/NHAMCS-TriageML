@@ -39,9 +39,8 @@
 # be read against this pin. This pin also governs the Part 3 nested-tuning folds
 # (docs/nested_tuning_protocol.md).
 #
-# Interpretability (Issue #23 decision): scikit-learn-native tools only
-# (sklearn.inspection.permutation_importance and friends). SHAP and LIME are
-# deliberately NOT dependencies yet.
+# Interpretability uses seeded raw-source-grouped permutation scoring and
+# XGBoost's native TreeSHAP implementation; no separate SHAP/LIME dependency.
 
 # --- Core data handling -----------------------------------------------------
 pandas>=2.3.3,<3         # observed 2.3.3  - read_stata for the .dta file

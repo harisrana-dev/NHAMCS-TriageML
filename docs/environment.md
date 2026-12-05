@@ -41,9 +41,10 @@ Rules:
 - The PyTorch package index is declared **only** inside
   `requirements-torch-cpu.txt`; it must never appear in the core or XGBoost
   manifests.
-- Interpretability uses **scikit-learn-native** tools
-  (`sklearn.inspection.permutation_importance`, etc.). SHAP and LIME are
-  deliberately not dependencies yet.
+- Interpretability uses seeded, raw-source-grouped permutation scoring so
+  engineered columns derived from one NHAMCS source (such as the PULSE value
+  and method flag) are permuted together. XGBoost TreeSHAP uses its native
+  `pred_contribs` implementation. Neither adds a SHAP or LIME dependency.
 
 ## Installation
 
