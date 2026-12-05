@@ -1,0 +1,541 @@
+model,condition,fold,selected_params,weight_policy,raw_source,engineered_features,baseline_macro_f1,importance_mean,importance_std_repeats,n_test,n_repeats
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARRTIME,arrival_minutes,0.3528309922,0.006837150305,0.004108925989,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,TEMPF,temp_f,0.3528309922,0.007882074467,0.00377898837,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3528309922,-0.001839593617,0.007381609145,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESPR,resp_rate,0.3528309922,0.008005285431,0.005425977068,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPSYS,bp_systolic,0.3528309922,0.006777615477,0.003874491383,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3528309922,0.0009735788707,0.01028794591,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,POPCT,spo2_pct,0.3528309922,0.003152056599,0.005462323652,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VMONTH,visit_month,0.3528309922,0.008382726359,0.007059640475,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VDAYR,visit_day_of_week,0.3528309922,0.002861326022,0.01007103717,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESIDNCE,patient_residence,0.3528309922,0.00176557854,0.001165626693,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARREMS,arrival_by_ambulance,0.3528309922,0.0201914712,0.007748948228,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,AMBTRANSFER,interfacility_transfer,0.3528309922,0.01712525593,0.01187093095,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,SEEN72,seen_in_this_ed_within_72h,0.3528309922,0.004260261469,0.004777736522,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV13D,rfv1_broad_category,0.3528309922,0.05545631921,0.006659621732,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV23D,rfv2_broad_category,0.3528309922,0.01027092991,0.004127454199,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV33D,rfv3_broad_category,0.3528309922,0.002435185607,0.01110122573,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV43D,rfv4_broad_category,0.3528309922,-0.002369772607,0.007830315245,2040,5
+random_forest,full,0,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": 20, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV53D,rfv5_broad_category,0.3528309922,0.001067911881,0.006892510972,2040,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARRTIME,arrival_minutes,0.3267576311,0.0006239680308,0.0027724653,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,TEMPF,temp_f,0.3267576311,-0.005030367645,0.002697806723,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3267576311,-0.005685087851,0.003019262734,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESPR,resp_rate,0.3267576311,-0.004945545129,0.005839916472,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPSYS,bp_systolic,0.3267576311,0.000802084485,0.006404192273,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3267576311,0.001302419558,0.003538686584,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,POPCT,spo2_pct,0.3267576311,0.001413214039,0.005671588412,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VMONTH,visit_month,0.3267576311,-0.003769475368,0.003238221879,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VDAYR,visit_day_of_week,0.3267576311,-0.002157736628,0.004164931273,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESIDNCE,patient_residence,0.3267576311,0.0002173672315,0.001335322194,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARREMS,arrival_by_ambulance,0.3267576311,0.009322130622,0.004092806267,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,AMBTRANSFER,interfacility_transfer,0.3267576311,0.003384858012,0.007466153597,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,SEEN72,seen_in_this_ed_within_72h,0.3267576311,-0.001457684653,0.00157645745,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV13D,rfv1_broad_category,0.3267576311,0.06208220055,0.002736266735,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV23D,rfv2_broad_category,0.3267576311,0.006703620899,0.004782217994,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV33D,rfv3_broad_category,0.3267576311,0.0008553431384,0.003193981802,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV43D,rfv4_broad_category,0.3267576311,-0.001372516384,0.001540639519,2039,5
+random_forest,full,1,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV53D,rfv5_broad_category,0.3267576311,-0.001473374262,0.00138634276,2039,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARRTIME,arrival_minutes,0.3325200498,0.009477426603,0.004242319908,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,TEMPF,temp_f,0.3325200498,0.01443914267,0.004945766852,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3325200498,0.001717045896,0.008469699025,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESPR,resp_rate,0.3325200498,-0.001664718413,0.003079278763,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPSYS,bp_systolic,0.3325200498,0.0078084259,0.00847326984,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3325200498,-0.005219824676,0.00460626642,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,POPCT,spo2_pct,0.3325200498,-0.0002507609686,0.007390205261,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VMONTH,visit_month,0.3325200498,-0.008126830451,0.01554585432,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VDAYR,visit_day_of_week,0.3325200498,-0.01263742658,0.01059192459,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESIDNCE,patient_residence,0.3325200498,0.01076575866,0.005648685644,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARREMS,arrival_by_ambulance,0.3325200498,0.01855304648,0.006813863672,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,AMBTRANSFER,interfacility_transfer,0.3325200498,0.02936179018,0.01004687843,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,SEEN72,seen_in_this_ed_within_72h,0.3325200498,0.01980608214,0.007225884217,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV13D,rfv1_broad_category,0.3325200498,0.07430922707,0.002756603924,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV23D,rfv2_broad_category,0.3325200498,0.005647022534,0.006905171273,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV33D,rfv3_broad_category,0.3325200498,0.003335000819,0.002574274512,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV43D,rfv4_broad_category,0.3325200498,-0.000919713635,0.004706200188,2031,5
+random_forest,full,2,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV53D,rfv5_broad_category,0.3325200498,-0.0001395595543,0.002195313948,2031,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARRTIME,arrival_minutes,0.3322819715,-0.01012124019,0.003162439732,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,TEMPF,temp_f,0.3322819715,0.001857962589,0.005402752413,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3322819715,0.001611147736,0.007481730122,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESPR,resp_rate,0.3322819715,-0.009253422596,0.005277178967,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPSYS,bp_systolic,0.3322819715,0.001892821993,0.001637979688,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3322819715,0.005068297617,0.008537007106,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,POPCT,spo2_pct,0.3322819715,0.001215286588,0.006342250872,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VMONTH,visit_month,0.3322819715,-0.004134216256,0.007435264189,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VDAYR,visit_day_of_week,0.3322819715,-0.001530991465,0.005403844022,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESIDNCE,patient_residence,0.3322819715,-0.006355420794,0.001907534678,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARREMS,arrival_by_ambulance,0.3322819715,0.01819148412,0.008459404251,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,AMBTRANSFER,interfacility_transfer,0.3322819715,0.01450711073,0.002520489943,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,SEEN72,seen_in_this_ed_within_72h,0.3322819715,0.003299931938,0.002547037538,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV13D,rfv1_broad_category,0.3322819715,0.06685620816,0.009048552775,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV23D,rfv2_broad_category,0.3322819715,0.001158056358,0.006386470347,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV33D,rfv3_broad_category,0.3322819715,-0.0004145785529,0.002920012003,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV43D,rfv4_broad_category,0.3322819715,0.001340646024,0.004329598902,2064,5
+random_forest,full,3,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV53D,rfv5_broad_category,0.3322819715,0.003724581974,0.006685235562,2064,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARRTIME,arrival_minutes,0.3232201785,-0.01164015457,0.009934264902,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,TEMPF,temp_f,0.3232201785,-0.008554630938,0.005856216312,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3232201785,0.002257372218,0.007266946536,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESPR,resp_rate,0.3232201785,0.003897904473,0.001932578829,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPSYS,bp_systolic,0.3232201785,0.006213439401,0.002368913862,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3232201785,-0.0003886549514,0.008693422573,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,POPCT,spo2_pct,0.3232201785,-0.005589785806,0.006792119367,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VMONTH,visit_month,0.3232201785,-0.004558302321,0.004924066436,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,VDAYR,visit_day_of_week,0.3232201785,-0.01493055861,0.005282897514,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RESIDNCE,patient_residence,0.3232201785,0.001961407534,0.001231115153,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,ARREMS,arrival_by_ambulance,0.3232201785,0.009521719153,0.003975687595,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,AMBTRANSFER,interfacility_transfer,0.3232201785,0.001260881789,0.003245933493,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,SEEN72,seen_in_this_ed_within_72h,0.3232201785,0.0002047984339,0.002085785235,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV13D,rfv1_broad_category,0.3232201785,0.0562059966,0.007706205621,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV23D,rfv2_broad_category,0.3232201785,0.01227037479,0.002454267935,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV33D,rfv3_broad_category,0.3232201785,0.00777755748,0.005056671089,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV43D,rfv4_broad_category,0.3232201785,0.002584963142,0.002956928318,2033,5
+random_forest,full,4,"{""estimator__class_weight"": ""balanced"", ""estimator__max_depth"": null, ""estimator__max_features"": ""sqrt"", ""estimator__min_samples_leaf"": 1, ""estimator__n_estimators"": 100}",none,RFV53D,rfv5_broad_category,0.3232201785,0.006033376489,0.001789739472,2033,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARRTIME,arrival_minutes,0.2340655287,-0.0004338081724,0.0005694106681,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,TEMPF,temp_f,0.2340655287,0.0004980908687,0.0005251165153,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.2340655287,-0.0004387248981,0.0008105202097,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESPR,resp_rate,0.2340655287,0,0,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPSYS,bp_systolic,0.2340655287,0,0,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.2340655287,-0.001832665435,0.00332680665,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,POPCT,spo2_pct,0.2340655287,-0.002273277604,0.001210819912,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VMONTH,visit_month,0.2340655287,0.003826141038,0.001928956968,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VDAYR,visit_day_of_week,0.2340655287,-0.0008924326786,0.0009914029211,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESIDNCE,patient_residence,0.2340655287,-0.0008923820847,0.0004167166834,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARREMS,arrival_by_ambulance,0.2340655287,-0.01437680649,0.001801146542,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.2340655287,-0.008961456353,0.005189668648,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.2340655287,0,0,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV13D,rfv1_broad_category,0.2340655287,0.07548913442,0.001350511134,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV23D,rfv2_broad_category,0.2340655287,-0.008826654126,0.003288770715,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV33D,rfv3_broad_category,0.2340655287,8.704374883e-05,0.0001567579546,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV43D,rfv4_broad_category,0.2340655287,0.0001219769323,0.0002418658762,2040,5
+adaboost,full,0,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV53D,rfv5_broad_category,0.2340655287,0,0,2040,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARRTIME,arrival_minutes,0.2226133897,2.122408113e-05,0.001402840874,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,TEMPF,temp_f,0.2226133897,-0.002519733142,0.00124483774,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.2226133897,0.00143525941,0.0008176143234,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESPR,resp_rate,0.2226133897,-0.004221942829,0.001111683469,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPSYS,bp_systolic,0.2226133897,0.001187486753,0.0009481692469,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.2226133897,0.006671341619,0.00420392069,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,POPCT,spo2_pct,0.2226133897,0.002269388282,0.001001603215,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VMONTH,visit_month,0.2226133897,0.001254364339,0.001977587778,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VDAYR,visit_day_of_week,0.2226133897,-0.01027649877,0.002963868415,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESIDNCE,patient_residence,0.2226133897,0.0002165876277,0.0005337080672,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARREMS,arrival_by_ambulance,0.2226133897,0.01071362052,0.003128797537,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.2226133897,0,0,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.2226133897,0,0,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV13D,rfv1_broad_category,0.2226133897,0.04413294842,0.006250176026,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV23D,rfv2_broad_category,0.2226133897,0.0006968217982,0.002775059799,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV33D,rfv3_broad_category,0.2226133897,-1.359520342e-05,3.82762421e-05,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV43D,rfv4_broad_category,0.2226133897,0,0,2039,5
+adaboost,full,1,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV53D,rfv5_broad_category,0.2226133897,0,0,2039,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARRTIME,arrival_minutes,0.2354310666,0.0004909879239,0.0008524049126,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,TEMPF,temp_f,0.2354310666,0.004164434307,0.001276592236,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.2354310666,0.0002039661012,0.0005635209969,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESPR,resp_rate,0.2354310666,0,0,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPSYS,bp_systolic,0.2354310666,0.00506185547,0.002550029416,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.2354310666,-0.004747572356,0.001328064658,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,POPCT,spo2_pct,0.2354310666,-0.007095654851,0.00267827529,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VMONTH,visit_month,0.2354310666,8.594689278e-05,0.004119657273,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VDAYR,visit_day_of_week,0.2354310666,-0.001402513247,0.002537181567,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESIDNCE,patient_residence,0.2354310666,-0.002481141402,0.002211165188,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARREMS,arrival_by_ambulance,0.2354310666,0.02911017375,0.002900474433,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.2354310666,0,0,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.2354310666,0,0,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV13D,rfv1_broad_category,0.2354310666,0.04441219043,0.002326179823,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV23D,rfv2_broad_category,0.2354310666,-0.008511790844,0.002216238499,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV33D,rfv3_broad_category,0.2354310666,0.0001989373228,0.0002869972273,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV43D,rfv4_broad_category,0.2354310666,0.004564779424,0.004139128244,2031,5
+adaboost,full,2,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV53D,rfv5_broad_category,0.2354310666,0,0,2031,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARRTIME,arrival_minutes,0.2503164932,0.001591780069,0.001212737093,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,TEMPF,temp_f,0.2503164932,-0.003204057261,0.003264950157,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.2503164932,-0.002456376865,0.002442668832,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESPR,resp_rate,0.2503164932,0,0,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPSYS,bp_systolic,0.2503164932,0.002851519487,0.001765189746,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.2503164932,0.003386147547,0.004479089481,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,POPCT,spo2_pct,0.2503164932,0.001699185496,0.0006845324686,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VMONTH,visit_month,0.2503164932,-0.002654705507,0.006800054468,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,VDAYR,visit_day_of_week,0.2503164932,-0.0009828020796,0.002521791533,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RESIDNCE,patient_residence,0.2503164932,0.001966814796,0.001200694995,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,ARREMS,arrival_by_ambulance,0.2503164932,0.02903356695,0.004547001634,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.2503164932,-0.002778000191,0.004458586052,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.2503164932,0,0,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV13D,rfv1_broad_category,0.2503164932,0.05953428598,0.003713875543,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV23D,rfv2_broad_category,0.2503164932,0.004392056044,0.002121010636,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV33D,rfv3_broad_category,0.2503164932,0.0005084449464,0.0002379408752,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV43D,rfv4_broad_category,0.2503164932,-0.0003008127824,0.0001343180421,2064,5
+adaboost,full,3,"{""estimator__learning_rate"": 1.0, ""estimator__n_estimators"": 100}",inverse_frequency,RFV53D,rfv5_broad_category,0.2503164932,0,0,2064,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,ARRTIME,arrival_minutes,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,TEMPF,temp_f,0.2525864886,-2.764363559e-06,0.0001844927006,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.2525864886,0.0001679883163,0.0007651248093,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RESPR,resp_rate,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,BPSYS,bp_systolic,0.2525864886,0.003037879883,0.001669720457,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.2525864886,0.005642843051,0.004194992761,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,POPCT,spo2_pct,0.2525864886,0.004172959199,0.001113781843,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,VMONTH,visit_month,0.2525864886,0.005551880014,0.002925614362,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,VDAYR,visit_day_of_week,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RESIDNCE,patient_residence,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,ARREMS,arrival_by_ambulance,0.2525864886,0.01995760526,0.006707638845,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RFV13D,rfv1_broad_category,0.2525864886,0.06929575717,0.005463205949,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RFV23D,rfv2_broad_category,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RFV33D,rfv3_broad_category,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RFV43D,rfv4_broad_category,0.2525864886,0,0,2033,5
+adaboost,full,4,"{""estimator__learning_rate"": 0.5, ""estimator__n_estimators"": 100}",inverse_frequency,RFV53D,rfv5_broad_category,0.2525864886,0,0,2033,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,ARRTIME,arrival_minutes,0.3305996976,-0.002202750039,0.001601458436,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,TEMPF,temp_f,0.3305996976,-4.480355357e-05,0.002036490608,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3305996976,0.00655578152,0.003736878786,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RESPR,resp_rate,0.3305996976,0.008236712372,0.003261306282,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,BPSYS,bp_systolic,0.3305996976,0.005118378604,0.004261406678,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3305996976,-0.00200161791,0.002226477131,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,POPCT,spo2_pct,0.3305996976,0.004485955234,0.001314611321,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,VMONTH,visit_month,0.3305996976,0.002000354754,0.003660901842,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,VDAYR,visit_day_of_week,0.3305996976,-0.002359807701,0.002702861664,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RESIDNCE,patient_residence,0.3305996976,-2.584892e-05,0.001380855144,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,ARREMS,arrival_by_ambulance,0.3305996976,0.01301142666,0.003309902527,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.3305996976,0.01853477368,0.003872078753,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.3305996976,6.67172019e-05,0.001833031234,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RFV13D,rfv1_broad_category,0.3305996976,0.07698712848,0.007995078818,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RFV23D,rfv2_broad_category,0.3305996976,0.01127726652,0.004886817933,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RFV33D,rfv3_broad_category,0.3305996976,-0.00081662803,0.003610071347,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RFV43D,rfv4_broad_category,0.3305996976,-0.0007069883969,0.003400872186,2040,5
+xgboost,full,0,"{""estimator__max_depth"": 5}",inverse_frequency,RFV53D,rfv5_broad_category,0.3305996976,0.003809116502,0.002520696731,2040,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,ARRTIME,arrival_minutes,0.3124902853,0.002326520423,0.004102293405,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,TEMPF,temp_f,0.3124902853,0.004529176757,0.004043208228,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3124902853,0.0002765494696,0.003969739698,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RESPR,resp_rate,0.3124902853,0.004444279033,0.001377523672,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,BPSYS,bp_systolic,0.3124902853,0.006826330553,0.002340785171,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3124902853,-0.0007468972517,0.002463069428,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,POPCT,spo2_pct,0.3124902853,0.004248006754,0.002842185988,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,VMONTH,visit_month,0.3124902853,0.01326869331,0.005771210182,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,VDAYR,visit_day_of_week,0.3124902853,0.003308711411,0.001168322053,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RESIDNCE,patient_residence,0.3124902853,0.0001443187902,0.001324114624,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,ARREMS,arrival_by_ambulance,0.3124902853,0.01897051031,0.005877009095,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.3124902853,-0.00322583649,0.00320710849,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.3124902853,-0.001167254751,0.0008404040627,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RFV13D,rfv1_broad_category,0.3124902853,0.07225766457,0.007460885735,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RFV23D,rfv2_broad_category,0.3124902853,0.008399990006,0.00367011577,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RFV33D,rfv3_broad_category,0.3124902853,-0.001439947232,0.00261414003,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RFV43D,rfv4_broad_category,0.3124902853,0.004954817089,0.003820520124,2039,5
+xgboost,full,1,"{""estimator__max_depth"": 5}",inverse_frequency,RFV53D,rfv5_broad_category,0.3124902853,0.0005076385742,0.001375440251,2039,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,ARRTIME,arrival_minutes,0.3162361507,-0.001077115226,0.002444490521,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,TEMPF,temp_f,0.3162361507,0.009999855093,0.002201116328,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3162361507,0.0008131603923,0.002590776423,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RESPR,resp_rate,0.3162361507,0.003063569368,0.003026189176,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,BPSYS,bp_systolic,0.3162361507,0.01901001876,0.004742590543,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3162361507,-0.006263586279,0.001499204591,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,POPCT,spo2_pct,0.3162361507,-0.003249932323,0.003239188144,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,VMONTH,visit_month,0.3162361507,0.0007335044165,0.005068834525,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,VDAYR,visit_day_of_week,0.3162361507,0.0004162890574,0.001039944304,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RESIDNCE,patient_residence,0.3162361507,0.0006400405979,0.003886595697,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,ARREMS,arrival_by_ambulance,0.3162361507,0.0149144825,0.00511633734,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.3162361507,0.007116189112,0.001494378997,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.3162361507,-0.001807563861,0.0002316607292,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RFV13D,rfv1_broad_category,0.3162361507,0.06540625087,0.005964455902,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RFV23D,rfv2_broad_category,0.3162361507,0.01309268531,0.00439684875,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RFV33D,rfv3_broad_category,0.3162361507,-0.00719754642,0.003825315517,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RFV43D,rfv4_broad_category,0.3162361507,0.001032416554,0.003651340489,2031,5
+xgboost,full,2,"{""estimator__max_depth"": 5}",inverse_frequency,RFV53D,rfv5_broad_category,0.3162361507,0.003540106344,0.00220041428,2031,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,ARRTIME,arrival_minutes,0.3242897646,-0.003579965566,0.003051739563,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,TEMPF,temp_f,0.3242897646,0.007218879701,0.002908934696,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3242897646,0.003952081225,0.002160203967,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RESPR,resp_rate,0.3242897646,0.006980303915,0.002790543042,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,BPSYS,bp_systolic,0.3242897646,0.009200135052,0.00660041065,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3242897646,-0.00294682583,0.002534996357,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,POPCT,spo2_pct,0.3242897646,-0.000549677471,0.003459919009,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,VMONTH,visit_month,0.3242897646,0.0007835533945,0.002180841375,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,VDAYR,visit_day_of_week,0.3242897646,0.0002276352359,0.0006223474427,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RESIDNCE,patient_residence,0.3242897646,0.004423971904,0.001291091865,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,ARREMS,arrival_by_ambulance,0.3242897646,0.01307178665,0.004727557703,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.3242897646,0.01524412615,0.004901935758,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.3242897646,0.002847225427,0.001639067981,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RFV13D,rfv1_broad_category,0.3242897646,0.07890220636,0.005012362264,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RFV23D,rfv2_broad_category,0.3242897646,0.01203543661,0.00297347861,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RFV33D,rfv3_broad_category,0.3242897646,-0.0002867993782,0.002374305787,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RFV43D,rfv4_broad_category,0.3242897646,-0.0005930686895,0.003524708165,2064,5
+xgboost,full,3,"{""estimator__max_depth"": 5}",inverse_frequency,RFV53D,rfv5_broad_category,0.3242897646,0.003029766503,0.001716642059,2064,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,ARRTIME,arrival_minutes,0.3461744425,0.004277741476,0.004066985724,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,TEMPF,temp_f,0.3461744425,0.02114888632,0.003621486312,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3461744425,0.01093626419,0.00352363044,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RESPR,resp_rate,0.3461744425,0.01003919494,0.004117719951,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,BPSYS,bp_systolic,0.3461744425,0.01240875728,0.002387200135,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3461744425,0.008141327863,0.001820944955,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,POPCT,spo2_pct,0.3461744425,0.003820765153,0.004496987511,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,VMONTH,visit_month,0.3461744425,0.007871532073,0.003035969093,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,VDAYR,visit_day_of_week,0.3461744425,0.0009104629093,0.002289439286,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RESIDNCE,patient_residence,0.3461744425,0.006258053917,0.001255600807,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,ARREMS,arrival_by_ambulance,0.3461744425,0.03304627193,0.003515169806,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,AMBTRANSFER,interfacility_transfer,0.3461744425,0.004510617524,0.001419180063,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,SEEN72,seen_in_this_ed_within_72h,0.3461744425,0.00178004122,0.0004833136654,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RFV13D,rfv1_broad_category,0.3461744425,0.08413244039,0.003841836126,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RFV23D,rfv2_broad_category,0.3461744425,0.009964648838,0.002978459849,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RFV33D,rfv3_broad_category,0.3461744425,0.000436461013,0.001155124127,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RFV43D,rfv4_broad_category,0.3461744425,0.0007321599159,0.003886365775,2033,5
+xgboost,full,4,"{""estimator__max_depth"": 5}",inverse_frequency,RFV53D,rfv5_broad_category,0.3461744425,0.001478067135,0.001707561244,2033,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARRTIME,arrival_minutes,0.3763156084,-0.005992349277,0.005159024927,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,TEMPF,temp_f,0.3763156084,0.03851885793,0.007309483966,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3763156084,0.04064069991,0.001878874075,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESPR,resp_rate,0.3763156084,-0.0001681053569,0.001226780085,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPSYS,bp_systolic,0.3763156084,0.004691757243,0.005932028444,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3763156084,-0.00238305898,0.009970489827,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,POPCT,spo2_pct,0.3763156084,0.008772089009,0.002148750871,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VMONTH,visit_month,0.3763156084,-0.001602103359,0.02273967959,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VDAYR,visit_day_of_week,0.3763156084,-0.01246884393,0.003923971696,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESIDNCE,patient_residence,0.3763156084,0.001485153005,0.007890700961,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARREMS,arrival_by_ambulance,0.3763156084,0.01775573706,0.009681247572,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,AMBTRANSFER,interfacility_transfer,0.3763156084,0.02934167606,0.007791214135,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,SEEN72,seen_in_this_ed_within_72h,0.3763156084,-0.000376119376,0.002179323504,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV13D,rfv1_broad_category,0.3763156084,0.1119849518,0.01051417005,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV23D,rfv2_broad_category,0.3763156084,0.03394917424,0.002940009095,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV33D,rfv3_broad_category,0.3763156084,0.004186707989,0.00537933875,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV43D,rfv4_broad_category,0.3763156084,0.00709701525,0.008202325301,2040,5
+elastic_net_logistic,full,0,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV53D,rfv5_broad_category,0.3763156084,0.009726830876,0.007088475339,2040,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARRTIME,arrival_minutes,0.336693951,0.000877280945,0.005665378588,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,TEMPF,temp_f,0.336693951,0.01192393429,0.004211555965,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.336693951,0.0017133058,0.002621080772,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESPR,resp_rate,0.336693951,-0.002732901294,0.002311659931,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPSYS,bp_systolic,0.336693951,0.0206840208,0.007959759846,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.336693951,-0.0003218580204,0.005874988567,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,POPCT,spo2_pct,0.336693951,-0.004518242545,0.003039264296,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VMONTH,visit_month,0.336693951,0.003088031356,0.01077319972,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VDAYR,visit_day_of_week,0.336693951,0.002969676511,0.008384591382,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESIDNCE,patient_residence,0.336693951,0.01388394026,0.002941120142,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARREMS,arrival_by_ambulance,0.336693951,0.03092835366,0.002398443595,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,AMBTRANSFER,interfacility_transfer,0.336693951,0.01268506027,0.005747722769,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,SEEN72,seen_in_this_ed_within_72h,0.336693951,0.002609451921,0.001423474491,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV13D,rfv1_broad_category,0.336693951,0.1068849188,0.003802847599,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV23D,rfv2_broad_category,0.336693951,0.0198156781,0.01171760617,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV33D,rfv3_broad_category,0.336693951,0.007304389562,0.006508412096,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV43D,rfv4_broad_category,0.336693951,0.00348128433,0.01052243706,2039,5
+elastic_net_logistic,full,1,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV53D,rfv5_broad_category,0.336693951,0.004096725345,0.001267634014,2039,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARRTIME,arrival_minutes,0.3280144346,-0.0007866959262,0.00090341394,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,TEMPF,temp_f,0.3280144346,0.01774270536,0.0009234895263,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3280144346,0.01816533196,0.001924540218,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESPR,resp_rate,0.3280144346,0.001583915607,0.001064171554,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPSYS,bp_systolic,0.3280144346,-0.005320235141,0.002146657061,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3280144346,-0.003518216911,0.006775722092,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,POPCT,spo2_pct,0.3280144346,0.00105232376,0.001288930142,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VMONTH,visit_month,0.3280144346,-0.006010749447,0.008291777897,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VDAYR,visit_day_of_week,0.3280144346,0.003412041371,0.003118422554,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESIDNCE,patient_residence,0.3280144346,0.002020207943,0.004000899128,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARREMS,arrival_by_ambulance,0.3280144346,0.007393036746,0.01193386828,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,AMBTRANSFER,interfacility_transfer,0.3280144346,0.01451073571,0.003458568269,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,SEEN72,seen_in_this_ed_within_72h,0.3280144346,0.003171961192,0.006113092042,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV13D,rfv1_broad_category,0.3280144346,0.1014681892,0.009745384372,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV23D,rfv2_broad_category,0.3280144346,0.006512247231,0.01469858903,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV33D,rfv3_broad_category,0.3280144346,-0.003102101459,0.0108371245,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV43D,rfv4_broad_category,0.3280144346,0.002979886778,0.003681641774,2031,5
+elastic_net_logistic,full,2,"{""estimator__logisticregression__C"": 100.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV53D,rfv5_broad_category,0.3280144346,0.001405819479,0.001001734361,2031,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARRTIME,arrival_minutes,0.3544452766,0.001772718535,0.003950890951,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,TEMPF,temp_f,0.3544452766,0.01857719697,0.007697680889,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3544452766,0.01517979033,0.0069987701,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESPR,resp_rate,0.3544452766,0.02087034842,0.007120189451,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPSYS,bp_systolic,0.3544452766,0.01272118458,0.003624756935,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3544452766,0.006747339421,0.005585589123,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,POPCT,spo2_pct,0.3544452766,0.002139293851,0.002771381185,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VMONTH,visit_month,0.3544452766,0.0181871614,0.008683306825,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,VDAYR,visit_day_of_week,0.3544452766,0.002134146609,0.004853987336,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RESIDNCE,patient_residence,0.3544452766,0.003843515721,0.003492814067,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,ARREMS,arrival_by_ambulance,0.3544452766,0.01605923185,0.00349606815,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,AMBTRANSFER,interfacility_transfer,0.3544452766,0.01710043476,0.005606807353,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,SEEN72,seen_in_this_ed_within_72h,0.3544452766,0.008136418348,0.006528016702,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV13D,rfv1_broad_category,0.3544452766,0.1127518509,0.009523554026,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV23D,rfv2_broad_category,0.3544452766,0.03181764456,0.008589434224,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV33D,rfv3_broad_category,0.3544452766,0.00924681161,0.006542750917,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV43D,rfv4_broad_category,0.3544452766,0.005303310819,0.004849461241,2064,5
+elastic_net_logistic,full,3,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.5}",none,RFV53D,rfv5_broad_category,0.3544452766,0.005869566123,0.006681218702,2064,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,ARRTIME,arrival_minutes,0.3492548872,0.001995180668,0.002247358221,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,TEMPF,temp_f,0.3492548872,0.01831785978,0.004571763461,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3492548872,0.005464940624,0.004832304818,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RESPR,resp_rate,0.3492548872,0.003487908101,0.001142994981,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,BPSYS,bp_systolic,0.3492548872,0.006223146299,0.005667398561,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3492548872,0.0017434917,0.003912506339,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,POPCT,spo2_pct,0.3492548872,-0.0002954064408,0.001691575659,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,VMONTH,visit_month,0.3492548872,0.005040451612,0.01001576011,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,VDAYR,visit_day_of_week,0.3492548872,-0.005020383591,0.006099256345,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RESIDNCE,patient_residence,0.3492548872,0.002964166098,0.001536959352,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,ARREMS,arrival_by_ambulance,0.3492548872,0.01603631665,0.003740582514,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,AMBTRANSFER,interfacility_transfer,0.3492548872,0.0103177663,0.009253217351,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,SEEN72,seen_in_this_ed_within_72h,0.3492548872,0.000608544532,0.001741789656,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RFV13D,rfv1_broad_category,0.3492548872,0.1047093163,0.007724281841,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RFV23D,rfv2_broad_category,0.3492548872,0.03415349469,0.002091252543,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RFV33D,rfv3_broad_category,0.3492548872,0.01034662583,0.005581293047,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RFV43D,rfv4_broad_category,0.3492548872,0.008359339117,0.002002947358,2033,5
+elastic_net_logistic,full,4,"{""estimator__logisticregression__C"": 10.0, ""estimator__logisticregression__l1_ratio"": 0.9}",none,RFV53D,rfv5_broad_category,0.3492548872,0.002250724672,0.003287133004,2033,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.3763156084,-0.006121904491,0.005078800029,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.3763156084,0.03812918628,0.00733377955,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3763156084,0.04064069991,0.001878874075,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.3763156084,-0.0001268099074,0.00123248556,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.3763156084,0.004433061391,0.006342695349,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3763156084,-0.002372608406,0.01004027626,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.3763156084,0.008643205275,0.002045336426,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.3763156084,-0.00197491664,0.02283665896,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.3763156084,-0.01243598932,0.003884896341,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.3763156084,0.001485153005,0.007890700961,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.3763156084,0.01775573706,0.009681247572,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.3763156084,0.02927540394,0.007879487419,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3763156084,-0.000376119376,0.002179323504,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.3763156084,0.1120550835,0.01058601082,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.3763156084,0.0336141011,0.003140007007,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.3763156084,0.004186707989,0.00537933875,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.3763156084,0.007263727085,0.008117413521,2040,5
+ridge_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.3763156084,0.009726830876,0.007088475339,2040,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.336693951,0.0008040208717,0.005749217409,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.336693951,0.01190237444,0.00412114768,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.336693951,0.0017133058,0.002621080772,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.336693951,-0.002732901294,0.002311659931,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.336693951,0.02191456758,0.006289146971,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.336693951,-0.0005331698819,0.006168069627,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.336693951,-0.004666824864,0.002997656812,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.336693951,0.003318899434,0.01051965852,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.336693951,0.002969676511,0.008384591382,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.336693951,0.01394817746,0.002959306688,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.336693951,0.0308604259,0.002367647432,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.336693951,0.01259415942,0.005700167155,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.336693951,0.002609451921,0.001423474491,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.336693951,0.1068503523,0.003840513865,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.336693951,0.01974623154,0.01171962584,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.336693951,0.007414622946,0.006434194011,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.336693951,0.003415550203,0.01053062989,2039,5
+ridge_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.336693951,0.004096725345,0.001267634014,2039,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,ARRTIME,arrival_minutes,0.3283150787,-0.000776472075,0.001048224798,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,TEMPF,temp_f,0.3283150787,0.01802344475,0.00108488389,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3283150787,0.01901724571,0.001808586824,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RESPR,resp_rate,0.3283150787,0.001345295212,0.0005660069127,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,BPSYS,bp_systolic,0.3283150787,-0.004760484009,0.002499650389,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3283150787,-0.001251542621,0.007838703772,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,POPCT,spo2_pct,0.3283150787,0.001509701204,0.001461222431,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,VMONTH,visit_month,0.3283150787,-0.006189240165,0.008191988873,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,VDAYR,visit_day_of_week,0.3283150787,0.006550260771,0.004371652613,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RESIDNCE,patient_residence,0.3283150787,0.001882599634,0.004078919086,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,ARREMS,arrival_by_ambulance,0.3283150787,0.006930232694,0.01202662832,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,AMBTRANSFER,interfacility_transfer,0.3283150787,0.01469124155,0.003610235797,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3283150787,0.00275739549,0.00616281413,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RFV13D,rfv1_broad_category,0.3283150787,0.1013570987,0.01010521487,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RFV23D,rfv2_broad_category,0.3283150787,0.006412702251,0.01525436607,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RFV33D,rfv3_broad_category,0.3283150787,-0.002759000753,0.01138076947,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RFV43D,rfv4_broad_category,0.3283150787,0.005238973104,0.004886254277,2031,5
+ridge_logistic,full,2,"{""estimator__logisticregression__C"": 10.0}",none,RFV53D,rfv5_broad_category,0.3283150787,0.002003814409,0.0009108079798,2031,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.3530514187,-0.0005519137677,0.003159217759,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.3530514187,0.01787069818,0.007715424667,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3530514187,0.01369337379,0.007077901232,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.3530514187,0.01841051328,0.00536557262,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.3530514187,0.01204593904,0.002536583117,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3530514187,0.003010621845,0.0065134772,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.3530514187,0.0008177543256,0.001632442389,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.3530514187,0.01657735812,0.007958528286,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.3530514187,0.001812208069,0.004926664353,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.3530514187,0.003861571245,0.003380141218,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.3530514187,0.01588442468,0.003967420444,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.3530514187,0.01605713491,0.005455415862,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3530514187,0.007624246526,0.006365034976,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.3530514187,0.1114445964,0.009859471689,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.3530514187,0.02924349918,0.0082651383,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.3530514187,0.007226029148,0.007280593449,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.3530514187,0.00516746442,0.004714347518,2064,5
+ridge_logistic,full,3,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.3530514187,0.004472578039,0.004442753008,2064,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,ARRTIME,arrival_minutes,0.3482828115,0.001826966931,0.002296824891,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,TEMPF,temp_f,0.3482828115,0.01228386796,0.004884737594,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3482828115,0.003896216776,0.003805984708,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RESPR,resp_rate,0.3482828115,0.002354116749,0.001875879852,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,BPSYS,bp_systolic,0.3482828115,0.004260984002,0.006363079136,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3482828115,0.003580360784,0.005051155113,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,POPCT,spo2_pct,0.3482828115,0.0007606714871,0.001502254909,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,VMONTH,visit_month,0.3482828115,0.00393081517,0.01003915615,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,VDAYR,visit_day_of_week,0.3482828115,-0.005490197826,0.005923240567,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RESIDNCE,patient_residence,0.3482828115,0.002652733799,0.001426873133,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,ARREMS,arrival_by_ambulance,0.3482828115,0.01579710309,0.004102133261,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,AMBTRANSFER,interfacility_transfer,0.3482828115,0.01034315019,0.009592852721,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3482828115,0.0003092922275,0.001538585013,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV13D,rfv1_broad_category,0.3482828115,0.1036797856,0.007792324903,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV23D,rfv2_broad_category,0.3482828115,0.03302378023,0.002820968049,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV33D,rfv3_broad_category,0.3482828115,0.01125193052,0.005414342009,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV43D,rfv4_broad_category,0.3482828115,0.007076755224,0.00186346773,2033,5
+ridge_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV53D,rfv5_broad_category,0.3482828115,0.003065422633,0.003171047355,2033,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.3763156084,-0.005992349277,0.005159024927,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.3763156084,0.03737168628,0.005347693259,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3763156084,0.04064105321,0.00184729155,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.3763156084,-0.0001681053569,0.001226780085,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.3763156084,0.004822866958,0.006120542117,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3763156084,-0.002147628523,0.009791525192,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.3763156084,0.008900648227,0.002259218702,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.3763156084,-0.001567994486,0.02279406521,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.3763156084,-0.01249639792,0.004044514727,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.3763156084,0.001419411841,0.007841386006,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.3763156084,0.01868980672,0.009536327716,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.3763156084,0.02938269025,0.007806246061,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3763156084,-0.0003833283934,0.002178084443,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.3763156084,0.1119053383,0.01066276243,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.3763156084,0.03391976019,0.002985588742,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.3763156084,0.004186707989,0.00537933875,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.3763156084,0.00709701525,0.008202325301,2040,5
+lasso_logistic,full,0,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.3763156084,0.0097441321,0.007124898264,2040,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.336693951,0.0009507428366,0.005761178061,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.336693951,0.01192393429,0.004211555965,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.336693951,0.001758431867,0.00266236748,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.336693951,-0.002435053538,0.002169507046,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.336693951,0.02050523099,0.008161283117,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.336693951,-0.0003669276621,0.005862330432,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.336693951,-0.004451354898,0.002953574354,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.336693951,0.002958413913,0.01074449348,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.336693951,0.003034552567,0.00848064063,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.336693951,0.01388394026,0.002941120142,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.336693951,0.03111053013,0.002338369815,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.336693951,0.01268506027,0.005747722769,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.336693951,0.002609451921,0.001423474491,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.336693951,0.1070196994,0.003896220994,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.336693951,0.01975910992,0.01175868266,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.336693951,0.007304389562,0.006508412096,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.336693951,0.003435877481,0.01051588081,2039,5
+lasso_logistic,full,1,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.336693951,0.004096725345,0.001267634014,2039,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,ARRTIME,arrival_minutes,0.3280144346,-0.0007983107573,0.0009937544124,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,TEMPF,temp_f,0.3280144346,0.01770200183,0.0009716027703,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3280144346,0.01833784256,0.001582375218,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RESPR,resp_rate,0.3280144346,0.001583915607,0.001064171554,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,BPSYS,bp_systolic,0.3280144346,-0.005342185454,0.0022265917,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3280144346,-0.003528784633,0.006785946884,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,POPCT,spo2_pct,0.3280144346,0.0009904851949,0.001299767169,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,VMONTH,visit_month,0.3280144346,-0.006318623879,0.008253196837,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,VDAYR,visit_day_of_week,0.3280144346,0.003371346409,0.00319450015,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RESIDNCE,patient_residence,0.3280144346,0.002101525484,0.003981709402,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,ARREMS,arrival_by_ambulance,0.3280144346,0.007393036746,0.01193386828,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,AMBTRANSFER,interfacility_transfer,0.3280144346,0.01432784749,0.003509398638,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3280144346,0.003171961192,0.006113092042,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RFV13D,rfv1_broad_category,0.3280144346,0.1015022141,0.009697205583,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RFV23D,rfv2_broad_category,0.3280144346,0.006512247231,0.01469858903,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RFV33D,rfv3_broad_category,0.3280144346,-0.003102101459,0.0108371245,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RFV43D,rfv4_broad_category,0.3280144346,0.002896310844,0.003626104827,2031,5
+lasso_logistic,full,2,"{""estimator__logisticregression__C"": 100.0}",none,RFV53D,rfv5_broad_category,0.3280144346,0.001405819479,0.001001734361,2031,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,ARRTIME,arrival_minutes,0.3530527542,0.001440548022,0.003346100674,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,TEMPF,temp_f,0.3530527542,0.01816595358,0.007256673939,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3530527542,0.0138345286,0.006677852695,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RESPR,resp_rate,0.3530527542,0.01863456566,0.005378577497,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,BPSYS,bp_systolic,0.3530527542,0.01224661374,0.00447529639,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3530527542,0.005374523283,0.005622110425,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,POPCT,spo2_pct,0.3530527542,0.001382153749,0.002268037907,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,VMONTH,visit_month,0.3530527542,0.01741054758,0.008708408052,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,VDAYR,visit_day_of_week,0.3530527542,0.001589912292,0.00498696146,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RESIDNCE,patient_residence,0.3530527542,0.003812125944,0.003427928077,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,ARREMS,arrival_by_ambulance,0.3530527542,0.01431725355,0.003480866278,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,AMBTRANSFER,interfacility_transfer,0.3530527542,0.01613289251,0.005245034876,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3530527542,0.00791779979,0.006150663989,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RFV13D,rfv1_broad_category,0.3530527542,0.1115967241,0.009653399636,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RFV23D,rfv2_broad_category,0.3530527542,0.03082389404,0.008567657217,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RFV33D,rfv3_broad_category,0.3530527542,0.008316142535,0.006660181256,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RFV43D,rfv4_broad_category,0.3530527542,0.003847069821,0.005588747842,2064,5
+lasso_logistic,full,3,"{""estimator__logisticregression__C"": 10.0}",none,RFV53D,rfv5_broad_category,0.3530527542,0.004310439954,0.005812159187,2064,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,ARRTIME,arrival_minutes,0.3492548872,0.002045690018,0.002364566515,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,TEMPF,temp_f,0.3492548872,0.01816633897,0.004339036251,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,PULSE,pulse_bpm;pulse_measured_by_doppler,0.3492548872,0.005463818238,0.004527243688,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RESPR,resp_rate,0.3492548872,0.003344329422,0.001215754982,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,BPSYS,bp_systolic,0.3492548872,0.006773361354,0.005726433004,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,BPDIAS,bp_diastolic;bp_diastolic_palpated_or_doppler,0.3492548872,0.00174052138,0.00385174423,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,POPCT,spo2_pct,0.3492548872,-0.0003777688688,0.001509304044,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,VMONTH,visit_month,0.3492548872,0.005126741228,0.00993224523,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,VDAYR,visit_day_of_week,0.3492548872,-0.005072720181,0.005996763158,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RESIDNCE,patient_residence,0.3492548872,0.002964166098,0.001536959352,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,ARREMS,arrival_by_ambulance,0.3492548872,0.01550017089,0.003749273288,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,AMBTRANSFER,interfacility_transfer,0.3492548872,0.0122139612,0.009007604191,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,SEEN72,seen_in_this_ed_within_72h,0.3492548872,0.000608544532,0.001741789656,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV13D,rfv1_broad_category,0.3492548872,0.1048403153,0.007740815684,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV23D,rfv2_broad_category,0.3492548872,0.03421855296,0.002134267818,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV33D,rfv3_broad_category,0.3492548872,0.01042756401,0.005957580886,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV43D,rfv4_broad_category,0.3492548872,0.008308546935,0.001994025527,2033,5
+lasso_logistic,full,4,"{""estimator__logisticregression__C"": 10.0}",none,RFV53D,rfv5_broad_category,0.3492548872,0.002147555749,0.003205162994,2033,5

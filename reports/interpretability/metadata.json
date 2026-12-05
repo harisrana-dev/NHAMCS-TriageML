@@ -1,0 +1,29 @@
+{
+  "condition": "full",
+  "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+  "group_column": "HOSPCODE",
+  "metric": "fixed-label macro-F1, labels 1-5, zero_division=0",
+  "mlp": "not available; Issue #16 has no completed result artifacts",
+  "models": [
+    "random_forest",
+    "adaboost",
+    "xgboost",
+    "elastic_net_logistic",
+    "ridge_logistic",
+    "lasso_logistic"
+  ],
+  "n_hospitals": 147,
+  "n_rows": 10207,
+  "numpy_version": "2.5.4",
+  "outer_splits": 5,
+  "outer_splitter": "StratifiedGroupKFold",
+  "pandas_version": "2.3.3",
+  "permutation_repeats": 5,
+  "permutation_unit": "raw NHAMCS source variable; linked engineered columns shuffled together",
+  "python_version": "3.12.10",
+  "random_state": 42,
+  "scikit_learn_version": "1.9.1",
+  "subgroup_minimum_n": 30,
+  "treeshap": "XGBoost native pred_contribs; class margins; grouped to raw source",
+  "xgboost_version": "3.4.1"
+}
