@@ -1,0 +1,6 @@
+row_group,n,cluster_0_share,cluster_1_share
+all training rows,8167,0.860414,0.139586
+no numeric value imputed,6975,0.908961,0.091039
+any numeric value imputed,1192,0.576342,0.423658
+blood pressure observed,7425,0.905589,0.094411
+blood pressure imputed,742,0.408356,0.591644
