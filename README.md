@@ -3,8 +3,8 @@
 Machine-learning study of emergency-department triage urgency using the 2022
 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Parts 1–3 complete. The comparison, progress report and canonical
-> notebook integration are complete. Parts 4–5 have not started.**
+> **Status: Parts 1–3 complete. Part 4 contributions are under review; Part 5
+> has not started.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
@@ -14,10 +14,9 @@ NHAMCS Emergency Department public-use dataset.
 > `notebooks/nhamcs_ed_triage_ml_project.ipynb` (Part 2).
 > Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
 > and regularized Logistic Regression; its comparison artifacts and report are
-> under `reports/part3_consolidation/`. The PCA/K-means contribution and its
-> independent complete-case sensitivity correction are under review; MLP and
-> interpretability remain outstanding. Instructor approval of the dataset is
-> still outstanding.
+> under `reports/part3_consolidation/`. PCA/K-means and interpretability/
+> responsible-use contributions are under review; MLP interpretation remains
+> outstanding. Instructor approval of the dataset is still outstanding.
 >
 > **Issue #13 timing note:** Fiza's cross-member reproduction of Wahad's
 > regularized-logistic results was committed at `2026-12-02T16:19:03Z` in

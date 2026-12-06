@@ -72,12 +72,61 @@
     "selected_silhouette": 0.18097733408800368,
     "fitting_partition": "primary outer-fold training hospitals only; no held-out rows or target values used"
   },
-  "platform": "Windows-11-10.0.26300-SP0",
-  "versions": {
-    "python": "3.13.5",
-    "numpy": "2.2.6",
-    "pandas": "2.3.0",
-    "scikit-learn": "1.9.1",
-    "matplotlib": "3.11.2"
+  "artifact_provenance": {
+    "primary_imputed_data": {
+      "artifacts": [
+        "pca_scree.png",
+        "pca_two_component_clusters.png",
+        "pca_two_component_bp_imputation.png",
+        "pca_two_component_immedr_posthoc.png",
+        "kmeans_k_selection.png",
+        "kmeans_centroid_heatmap.png",
+        "pca_explained_variance.csv",
+        "pca_loadings.csv",
+        "kmeans_k_search.csv",
+        "kmeans_k_search_all_folds.csv",
+        "kmeans_k_selection.csv",
+        "stability_across_folds.csv",
+        "kmeans_seed_sensitivity.csv",
+        "cluster_by_missingness.csv",
+        "kmeans_centroids_z.csv",
+        "cluster_profiles.csv",
+        "cluster_target_distribution_posthoc.csv"
+      ],
+      "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+      "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+      "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+      "random_state": 42,
+      "kmeans_n_init": 10,
+      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+      "versions": {
+        "python": "3.12.3",
+        "numpy": "2.5.4",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "matplotlib": "3.11.2"
+      }
+    },
+    "complete_case_sensitivity": {
+      "artifacts": [
+        "pca_complete_case_sensitivity.csv",
+        "kmeans_complete_case_k_search.csv",
+        "kmeans_complete_case_k_search.png",
+        "kmeans_complete_case_sensitivity.csv"
+      ],
+      "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+      "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+      "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+      "random_state": 42,
+      "kmeans_n_init": 10,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "versions": {
+        "python": "3.13.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.0",
+        "scikit-learn": "1.9.1",
+        "matplotlib": "3.11.2"
+      }
+    }
   }
 }

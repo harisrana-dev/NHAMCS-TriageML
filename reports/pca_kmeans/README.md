@@ -35,4 +35,4 @@ appears only in files marked post-hoc.
 | `kmeans_centroids_z.csv` | Centroids (standardised units) |
 | `cluster_profiles.csv` | Per-cluster n, share, feature-based descriptor, observed-value median/IQR and missing share; train and held-out |
 | `cluster_target_distribution_posthoc.csv` | `IMMEDR` counts and shares per cluster, **post-hoc descriptive only** |
-| `metadata.json` | Dataset hash, partition sizes, settings, package versions |
+| `metadata.json` | Dataset hash, partition sizes, settings, and per-pipeline artifact provenance, environment, and package versions |

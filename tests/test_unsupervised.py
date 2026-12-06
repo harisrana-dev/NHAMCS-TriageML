@@ -325,6 +325,28 @@ def test_committed_complete_case_artifacts_match_independent_selection(report):
     assert (pca_sensitivity["complete_case_rows"] == config["complete_case_rows"]).all()
 
 
+def test_artifact_provenance_is_separated_by_pipeline(report):
+    metadata = json.loads((report / "metadata.json").read_text())
+    provenance = metadata["artifact_provenance"]
+    primary = provenance["primary_imputed_data"]
+    complete_case = provenance["complete_case_sensitivity"]
+
+    assert "platform" not in metadata
+    assert "versions" not in metadata
+    for pipeline in (primary, complete_case):
+        assert pipeline["dataset_sha256"] == metadata["dataset"]["sha256"]
+        assert pipeline["random_state"] == metadata["partition"]["seed"]
+        assert pipeline["kmeans_n_init"] == metadata["kmeans"]["n_init"]
+        assert pipeline["generation_context"]
+        assert pipeline["platform"]
+        assert pipeline["versions"]["python"]
+        assert all((report / name).is_file() for name in pipeline["artifacts"])
+    assert set(primary["artifacts"]).isdisjoint(complete_case["artifacts"])
+    assert complete_case["random_state"] == metadata[
+        "complete_case_sensitivity"
+    ]["kmeans_random_state"]
+
+
 def test_committed_target_table_is_labelled_post_hoc(report):
     table = pd.read_csv(report / "cluster_target_distribution_posthoc.csv")
     assert (table["analysis_type"] == "post_hoc_descriptive").all()
