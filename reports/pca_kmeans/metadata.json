@@ -93,19 +93,330 @@
         "cluster_profiles.csv",
         "cluster_target_distribution_posthoc.csv"
       ],
-      "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
-      "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
-      "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
-      "random_state": 42,
-      "kmeans_n_init": 10,
-      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
-      "versions": {
-        "python": "3.12.3",
-        "numpy": "2.5.4",
-        "pandas": "2.3.3",
-        "scikit-learn": "1.9.1",
-        "matplotlib": "3.11.2"
-      }
+      "baseline_provenance": {
+        "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+        "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+        "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "versions": {
+          "python": "3.12.3",
+          "numpy": "2.5.4",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.9.1",
+          "matplotlib": "3.11.2"
+        }
+      },
+      "artifact_records": {
+        "pca_scree.png": {
+          "sha256": "3f921d0b7131481fbb3a1f40da3f6fd4b91422eb3fd0e074e79441d69a8c8826",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "pca_two_component_clusters.png": {
+          "sha256": "ce7ac7e0f39ab72e42297c94b25e087f143379aaeff530a4d970eb563cfa988f",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "pca_two_component_bp_imputation.png": {
+          "sha256": "34c7a4fcf1d34e30c0626c20a0fa6ac9ccfde889cd53896cfd6757756e85ea61",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "pca_two_component_immedr_posthoc.png": {
+          "sha256": "be1b89f503abef78a0099c75bb27ff8221550b534bdfdf3d7b72767e3fa41190",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_k_selection.png": {
+          "sha256": "23cc82c89ed18b88159c089d23d42f650b31ae31494b82afae123e234f814f81",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_centroid_heatmap.png": {
+          "sha256": "517c211525436bd5b396eaa69814fcd5aee90630fdf99c38af71c62827f19399",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "pca_explained_variance.csv": {
+          "sha256": "682833841e890069fa5be8b314ec4172e757c4dbb68dd0f6317373c9c2503635",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "pca_loadings.csv": {
+          "sha256": "7c710768d7ee0508843a54763ac2af4a8a62aeefcaa38bf29df7eab6743598e9",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_k_search.csv": {
+          "sha256": "7a3f14fd11c66fffb240a22a4e1915ed902263f5423649151cf75a2264bdee56",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_k_search_all_folds.csv": {
+          "sha256": "b0f561cc64f8c9196ba2fd4c25aa6c23fdff4245a80ebe5ad7b998da0cfcd801",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_k_selection.csv": {
+          "sha256": "b8e6a3156ecec0331efcc2b29b7ac229bb44414477d447923e6a8f167b56c747",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "stability_across_folds.csv": {
+          "sha256": "7281e535154303a716c19fbc821faa7ebe1c0a8a7484fff3d6da97aac6bb4fbc",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_seed_sensitivity.csv": {
+          "sha256": "72bf6c01bd0a2ff1b749b81dddce160ca8f6e11c011f0e2d0072d6b4517dc064",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "cluster_by_missingness.csv": {
+          "sha256": "a63d462990d35c8502ebbc3e55d5a76d94379938ca88b62469bcc61d6964f2ad",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_centroids_z.csv": {
+          "sha256": "879ebe14df91245bfe7989df6fb5e988f0c759d9bf6892e302548fb4fee45fd6",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "cluster_profiles.csv": {
+          "sha256": "904a5f310086fac6183e56ecdbd22b3120c9daff8928fff611ef3c7aec2bf1c9",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "cluster_target_distribution_posthoc.csv": {
+          "sha256": "954f7dc3b10dd3cd45fd93f3e6bbb323c6cd090f13823298f5ff5f309a397154",
+          "provenance": {
+            "generation_context": "Preserved unchanged from the original PCA/K-means contribution; verified byte-for-byte against PR #37.",
+            "source_commit": "1c02e06d3fa9d454aba9d684724caa62bdfdc202",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "python": "3.12.3",
+              "numpy": "2.5.4",
+              "pandas": "2.3.3",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        }
+      },
+      "generation_events": []
     },
     "complete_case_sensitivity": {
       "artifacts": [
@@ -114,19 +425,96 @@
         "kmeans_complete_case_k_search.png",
         "kmeans_complete_case_sensitivity.csv"
       ],
-      "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
-      "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
-      "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
-      "random_state": 42,
-      "kmeans_n_init": 10,
-      "platform": "Windows-11-10.0.26300-SP0",
-      "versions": {
-        "python": "3.13.5",
-        "numpy": "2.2.6",
-        "pandas": "2.3.0",
-        "scikit-learn": "1.9.1",
-        "matplotlib": "3.11.2"
-      }
+      "baseline_provenance": {
+        "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+        "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+        "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "versions": {
+          "python": "3.13.5",
+          "numpy": "2.2.6",
+          "pandas": "2.3.0",
+          "scikit-learn": "1.9.1",
+          "matplotlib": "3.11.2"
+        }
+      },
+      "artifact_records": {
+        "pca_complete_case_sensitivity.csv": {
+          "sha256": "ba6a99a6f58947e3127ff53a4f018d08f110f0aae9739e2d62f470b12054bec6",
+          "provenance": {
+            "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+            "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "versions": {
+              "python": "3.13.5",
+              "numpy": "2.2.6",
+              "pandas": "2.3.0",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_complete_case_k_search.csv": {
+          "sha256": "085321be5611d226259a7ff41b04fb8abff0f8ec0e1d3d28b6cdcfd76d66732e",
+          "provenance": {
+            "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+            "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "versions": {
+              "python": "3.13.5",
+              "numpy": "2.2.6",
+              "pandas": "2.3.0",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_complete_case_k_search.png": {
+          "sha256": "21beb671b5593e3e9e24d615bc4165f636b98edfa5e4229cc904a09b61a38735",
+          "provenance": {
+            "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+            "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "versions": {
+              "python": "3.13.5",
+              "numpy": "2.2.6",
+              "pandas": "2.3.0",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        },
+        "kmeans_complete_case_sensitivity.csv": {
+          "sha256": "0b0106cb27d6f4ef1d5a3165cc9019189cefa223fd576d791b2199fc8899480e",
+          "provenance": {
+            "generation_context": "Regenerated from the verified dataset with the independently fitted complete-case scaler, PCA, and K-means search; primary artifacts were preserved unchanged.",
+            "source_commit": "512b853fd9cee9c305345aa8bfbdaff979f2726e",
+            "dataset_sha256": "0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2",
+            "random_state": 42,
+            "kmeans_n_init": 10,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "versions": {
+              "python": "3.13.5",
+              "numpy": "2.2.6",
+              "pandas": "2.3.0",
+              "scikit-learn": "1.9.1",
+              "matplotlib": "3.11.2"
+            }
+          }
+        }
+      },
+      "generation_events": []
     }
   }
 }

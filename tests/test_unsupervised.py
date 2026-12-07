@@ -7,6 +7,7 @@ they need no raw data.
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ import pytest
 
 from src import unsupervised as us
 from src.preprocessing import features as ft
+from scripts.run_pca_kmeans import update_pipeline_artifact_provenance
 
 REPORT_DIR = Path(__file__).resolve().parents[1] / "reports" / "pca_kmeans"
 SEED = 42
@@ -331,20 +333,120 @@ def test_artifact_provenance_is_separated_by_pipeline(report):
     primary = provenance["primary_imputed_data"]
     complete_case = provenance["complete_case_sensitivity"]
 
-    assert "platform" not in metadata
-    assert "versions" not in metadata
     for pipeline in (primary, complete_case):
-        assert pipeline["dataset_sha256"] == metadata["dataset"]["sha256"]
-        assert pipeline["random_state"] == metadata["partition"]["seed"]
-        assert pipeline["kmeans_n_init"] == metadata["kmeans"]["n_init"]
-        assert pipeline["generation_context"]
-        assert pipeline["platform"]
-        assert pipeline["versions"]["python"]
-        assert all((report / name).is_file() for name in pipeline["artifacts"])
+        assert pipeline["baseline_provenance"]["dataset_sha256"] == metadata[
+            "dataset"
+        ]["sha256"]
+        assert pipeline["baseline_provenance"]["random_state"] == metadata[
+            "partition"
+        ]["seed"]
+        assert pipeline["baseline_provenance"]["kmeans_n_init"] == metadata[
+            "kmeans"
+        ]["n_init"]
+        assert all(
+            pipeline["artifact_records"][name]["sha256"]
+            == hashlib.sha256((report / name).read_bytes()).hexdigest()
+            for name in pipeline["artifacts"]
+        )
+        assert all(
+            pipeline["artifact_records"][name]["provenance"]["dataset_sha256"]
+            == metadata["dataset"]["sha256"]
+            for name in pipeline["artifacts"]
+        )
+        assert isinstance(pipeline["generation_events"], list)
     assert set(primary["artifacts"]).isdisjoint(complete_case["artifacts"])
-    assert complete_case["random_state"] == metadata[
+    assert complete_case["baseline_provenance"]["random_state"] == metadata[
         "complete_case_sensitivity"
     ]["kmeans_random_state"]
+
+
+def test_unchanged_artifact_keeps_historical_provenance():
+    historical = {
+        "generation_context": "recorded historical generation",
+        "source_commit": "historical-sha",
+        "dataset_sha256": "dataset-hash",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "historical-platform",
+        "versions": {"python": "historical-version"},
+    }
+    current = {
+        "generation_context": "current rerun",
+        "source_commit": "current-sha",
+        "dataset_sha256": "dataset-hash",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "current-platform",
+        "versions": {"python": "current-version"},
+    }
+
+    updated = update_pipeline_artifact_provenance(
+        previous=historical,
+        artifact_names=["primary.csv"],
+        hashes_before={"primary.csv": "same-hash"},
+        hashes_after={"primary.csv": "same-hash"},
+        generation=current,
+        generated_at="2026-12-07T00:00:00Z",
+    )
+
+    assert updated["baseline_provenance"] == historical
+    assert updated["artifact_records"]["primary.csv"] == {
+        "sha256": "same-hash",
+        "provenance": historical,
+    }
+    event = updated["generation_events"][-1]
+    assert event["environment"]["platform"] == "current-platform"
+    assert event["content_unchanged_artifacts"] == ["primary.csv"]
+    assert event["content_changed_artifacts"] == []
+
+
+def test_changed_artifact_gets_new_generation_without_rewriting_history():
+    historical = {
+        "generation_context": "recorded historical generation",
+        "source_commit": "historical-sha",
+        "dataset_sha256": "dataset-hash",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "historical-platform",
+        "versions": {"python": "historical-version"},
+    }
+    current = {
+        "generation_context": "current regeneration",
+        "source_commit": "current-sha",
+        "dataset_sha256": "dataset-hash",
+        "random_state": 42,
+        "kmeans_n_init": 10,
+        "platform": "current-platform",
+        "versions": {"python": "current-version"},
+    }
+    previous = {
+        "baseline_provenance": historical,
+        "artifact_records": {
+            "primary.csv": {
+                "sha256": "old-hash",
+                "provenance": historical,
+            }
+        },
+        "generation_events": [],
+    }
+
+    updated = update_pipeline_artifact_provenance(
+        previous=previous,
+        artifact_names=["primary.csv"],
+        hashes_before={"primary.csv": "old-hash"},
+        hashes_after={"primary.csv": "new-hash"},
+        generation=current,
+        generated_at="2026-12-07T00:00:00Z",
+    )
+
+    assert updated["baseline_provenance"] == historical
+    assert updated["artifact_records"]["primary.csv"] == {
+        "sha256": "new-hash",
+        "provenance": current,
+    }
+    event = updated["generation_events"][-1]
+    assert event["content_changed_artifacts"] == ["primary.csv"]
+    assert event["content_unchanged_artifacts"] == []
 
 
 def test_committed_target_table_is_labelled_post_hoc(report):

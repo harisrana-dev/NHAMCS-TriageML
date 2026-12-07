@@ -23,9 +23,12 @@ Writes CSV tables, figures, ``metadata.json`` and nothing else to
 
 from __future__ import annotations
 
+import hashlib
 import json
-import textwrap
 import platform
+import subprocess
+import textwrap
+from datetime import datetime, timezone
 from importlib.metadata import version
 
 import matplotlib
@@ -48,6 +51,44 @@ REPRODUCTION_COMMAND = "python -m scripts.run_pca_kmeans"
 PRIMARY_FOLD = 0
 #: Seeds for the K-means seed-sensitivity table (the primary fit uses config.RANDOM_STATE).
 SEED_SENSITIVITY_SEEDS: tuple[int, ...] = tuple(range(10))
+PIPELINE_ARTIFACTS = {
+    "primary_imputed_data": [
+        "pca_scree.png",
+        "pca_two_component_clusters.png",
+        "pca_two_component_bp_imputation.png",
+        "pca_two_component_immedr_posthoc.png",
+        "kmeans_k_selection.png",
+        "kmeans_centroid_heatmap.png",
+        "pca_explained_variance.csv",
+        "pca_loadings.csv",
+        "kmeans_k_search.csv",
+        "kmeans_k_search_all_folds.csv",
+        "kmeans_k_selection.csv",
+        "stability_across_folds.csv",
+        "kmeans_seed_sensitivity.csv",
+        "cluster_by_missingness.csv",
+        "kmeans_centroids_z.csv",
+        "cluster_profiles.csv",
+        "cluster_target_distribution_posthoc.csv",
+    ],
+    "complete_case_sensitivity": [
+        "pca_complete_case_sensitivity.csv",
+        "kmeans_complete_case_k_search.csv",
+        "kmeans_complete_case_k_search.png",
+        "kmeans_complete_case_sensitivity.csv",
+    ],
+}
+
+_PROVENANCE_FIELDS = (
+    "generation_context",
+    "source_commit",
+    "dataset_sha256",
+    "random_state",
+    "kmeans_n_init",
+    "platform",
+    "versions",
+    "source_worktree_dirty",
+)
 
 # Reference palette (dataviz skill, light mode); validated for 2 series.
 BLUE = "#257de0"
@@ -503,8 +544,99 @@ def plot_centroid_heatmap(centroids: pd.DataFrame, profiles: pd.DataFrame, path)
 # --- Outputs ------------------------------------------------------------------
 
 
+def _sha256_file(path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as artifact:
+        for chunk in iter(lambda: artifact.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def update_pipeline_artifact_provenance(
+    previous: dict,
+    artifact_names: list[str],
+    hashes_before: dict[str, str],
+    hashes_after: dict[str, str],
+    generation: dict,
+    generated_at: str,
+) -> dict:
+    """Keep per-artifact lineage while recording every output-writing run."""
+    baseline = previous.get("baseline_provenance")
+    if baseline is None:
+        baseline = {
+            key: previous[key] for key in _PROVENANCE_FIELDS if key in previous
+        }
+    if not baseline:
+        baseline = dict(generation)
+
+    previous_records = previous.get("artifact_records", {})
+    records = {}
+    changed = []
+    unchanged = []
+    for name in artifact_names:
+        digest = hashes_after[name]
+        old_record = previous_records.get(name)
+        if old_record and old_record.get("sha256") == digest:
+            artifact_generation = old_record["provenance"]
+        elif hashes_before.get(name) == digest and baseline:
+            artifact_generation = baseline
+        else:
+            artifact_generation = generation
+
+        if hashes_before.get(name) == digest:
+            unchanged.append(name)
+        else:
+            changed.append(name)
+        records[name] = {
+            "sha256": digest,
+            "provenance": artifact_generation,
+        }
+
+    event = {
+        "generated_at": generated_at,
+        "source_commit": generation["source_commit"],
+        "source_worktree_dirty": generation.get("source_worktree_dirty"),
+        "dataset_sha256": generation["dataset_sha256"],
+        "environment": {
+            "platform": generation["platform"],
+            "versions": generation["versions"],
+        },
+        "artifacts_written": list(artifact_names),
+        "content_changed_artifacts": changed,
+        "content_unchanged_artifacts": unchanged,
+    }
+    return {
+        "artifacts": list(artifact_names),
+        "baseline_provenance": baseline,
+        "artifact_records": records,
+        "generation_events": [*previous.get("generation_events", []), event],
+    }
+
+
 def write_outputs(result: dict, inputs, integrity: dict, raw_shape) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    source_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=config.REPO_ROOT, text=True
+    ).strip()
+    source_worktree_dirty = bool(
+        subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            cwd=config.REPO_ROOT,
+            text=True,
+        ).strip()
+    )
+    metadata_path = OUTPUT_DIR / "metadata.json"
+    previous_metadata = (
+        json.loads(metadata_path.read_text(encoding="utf-8"))
+        if metadata_path.exists()
+        else {}
+    )
+    hashes_before = {
+        name: _sha256_file(OUTPUT_DIR / name)
+        for names in PIPELINE_ARTIFACTS.values()
+        for name in names
+        if (OUTPUT_DIR / name).is_file()
+    }
     tables = {
         "pca_explained_variance.csv": result["explained"],
         "pca_loadings.csv": result["loadings"].reset_index(),
@@ -547,6 +679,7 @@ def write_outputs(result: dict, inputs, integrity: dict, raw_shape) -> None:
             **{p: version(p) for p in ("numpy", "pandas", "scikit-learn", "matplotlib")},
         },
     }
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     metadata = {
         "reproduction_command": REPRODUCTION_COMMAND,
         "analysis_type": "unsupervised; descriptive; no predictive-performance claim",
@@ -596,54 +729,44 @@ def write_outputs(result: dict, inputs, integrity: dict, raw_shape) -> None:
             "selected_silhouette": result["complete_case_selected_silhouette"],
             "fitting_partition": "primary outer-fold training hospitals only; no held-out rows or target values used",
         },
-        "artifact_provenance": {
-            "primary_imputed_data": {
-                "artifacts": [
-                    "pca_scree.png",
-                    "pca_two_component_clusters.png",
-                    "pca_two_component_bp_imputation.png",
-                    "pca_two_component_immedr_posthoc.png",
-                    "kmeans_k_selection.png",
-                    "kmeans_centroid_heatmap.png",
-                    "pca_explained_variance.csv",
-                    "pca_loadings.csv",
-                    "kmeans_k_search.csv",
-                    "kmeans_k_search_all_folds.csv",
-                    "kmeans_k_selection.csv",
-                    "stability_across_folds.csv",
-                    "kmeans_seed_sensitivity.csv",
-                    "cluster_by_missingness.csv",
-                    "kmeans_centroids_z.csv",
-                    "cluster_profiles.csv",
-                    "cluster_target_distribution_posthoc.csv",
-                ],
-                "generation_context": (
-                    "Generated by this invocation from the verified dataset."
-                ),
-                "dataset_sha256": integrity["sha256"],
-                "random_state": config.RANDOM_STATE,
-                "kmeans_n_init": us.KMEANS_N_INIT,
-                **generation_environment,
-            },
-            "complete_case_sensitivity": {
-                "artifacts": [
-                    "pca_complete_case_sensitivity.csv",
-                    "kmeans_complete_case_k_search.csv",
-                    "kmeans_complete_case_k_search.png",
-                    "kmeans_complete_case_sensitivity.csv",
-                ],
-                "generation_context": (
-                    "Generated by this invocation using the independently fitted "
-                    "complete-case scaler, PCA, and K-means search."
-                ),
-                "dataset_sha256": integrity["sha256"],
-                "random_state": config.RANDOM_STATE,
-                "kmeans_n_init": us.KMEANS_N_INIT,
-                **generation_environment,
-            },
-        },
     }
-    (OUTPUT_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    previous_provenance = previous_metadata.get("artifact_provenance", {})
+    metadata["artifact_provenance"] = {}
+    for pipeline, context in (
+        (
+            "primary_imputed_data",
+            "Generated by scripts.run_pca_kmeans from the verified dataset.",
+        ),
+        (
+            "complete_case_sensitivity",
+            "Generated by scripts.run_pca_kmeans using independently fitted "
+            "complete-case scaling, PCA, and K-means.",
+        ),
+    ):
+        generation = {
+            "generation_context": context,
+            "source_commit": source_commit,
+            "dataset_sha256": integrity["sha256"],
+            "random_state": config.RANDOM_STATE,
+            "kmeans_n_init": us.KMEANS_N_INIT,
+            "source_worktree_dirty": source_worktree_dirty,
+            **generation_environment,
+        }
+        hashes_after = {
+            name: _sha256_file(OUTPUT_DIR / name)
+            for name in PIPELINE_ARTIFACTS[pipeline]
+        }
+        metadata["artifact_provenance"][pipeline] = (
+            update_pipeline_artifact_provenance(
+                previous_provenance.get(pipeline, {}),
+                PIPELINE_ARTIFACTS[pipeline],
+                hashes_before,
+                hashes_after,
+                generation,
+                generated_at,
+            )
+        )
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
