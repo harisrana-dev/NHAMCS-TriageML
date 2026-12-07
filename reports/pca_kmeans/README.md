@@ -13,13 +13,19 @@ complete rows need no imputer. The complete-case K-means search and refit use
 only these transformed training rows. `IMMEDR` is never used in either fit and
 appears only in files marked post-hoc.
 
+`metadata.json` records pipeline-specific baseline provenance and a SHA-256
+checksum plus provenance for each artifact. Each regeneration appends a
+generation event with its environment, source revision, and lists of artifacts
+whose content changed or remained identical. Unchanged artifacts retain their
+previous provenance.
+
 | File | Contents |
 |---|---|
 | `pca_scree.png` | Explained variance per component and cumulative; held-out share on train axes |
 | `pca_two_component_clusters.png` | PC1 vs PC2, training hospitals, one panel per K-means cluster |
 | `pca_two_component_bp_imputation.png` | PC1 vs PC2 by blood-pressure imputation status (the artifact behind cluster 1) |
 | `pca_two_component_immedr_posthoc.png` | PC1 vs PC2 by `IMMEDR`, **post-hoc overlay** |
-| `kmeans_k_selection.png` | Primary imputed-data silhouette and inertia over k = 2?8 |
+| `kmeans_k_selection.png` | Primary imputed-data silhouette and inertia over k = 2 through 8 |
 | `kmeans_complete_case_k_search.png` | K selection on an independently scaled/PCA-transformed complete-case training subset |
 | `kmeans_centroid_heatmap.png` | Centroids in SD units on the seven features |
 | `pca_explained_variance.csv` | Eigenvalues and variance shares, train and held-out |
@@ -35,4 +41,4 @@ appears only in files marked post-hoc.
 | `kmeans_centroids_z.csv` | Centroids (standardised units) |
 | `cluster_profiles.csv` | Per-cluster n, share, feature-based descriptor, observed-value median/IQR and missing share; train and held-out |
 | `cluster_target_distribution_posthoc.csv` | `IMMEDR` counts and shares per cluster, **post-hoc descriptive only** |
-| `metadata.json` | Dataset hash, partition sizes, settings, and per-pipeline artifact provenance, environment, and package versions |
+| `metadata.json` | Dataset hash, partition sizes, settings, per-artifact provenance and checksums, and generation history |
