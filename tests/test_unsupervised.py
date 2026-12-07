@@ -395,7 +395,8 @@ def test_unchanged_artifact_keeps_historical_provenance():
         "provenance": historical,
     }
     event = updated["generation_events"][-1]
-    assert event["environment"]["platform"] == "current-platform"
+    assert event["generation"]["platform"] == "current-platform"
+    assert event["generation"]["source_commit"] == "current-sha"
     assert event["content_unchanged_artifacts"] == ["primary.csv"]
     assert event["content_changed_artifacts"] == []
 

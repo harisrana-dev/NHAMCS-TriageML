@@ -594,13 +594,7 @@ def update_pipeline_artifact_provenance(
 
     event = {
         "generated_at": generated_at,
-        "source_commit": generation["source_commit"],
-        "source_worktree_dirty": generation.get("source_worktree_dirty"),
-        "dataset_sha256": generation["dataset_sha256"],
-        "environment": {
-            "platform": generation["platform"],
-            "versions": generation["versions"],
-        },
+        "generation": dict(generation),
         "artifacts_written": list(artifact_names),
         "content_changed_artifacts": changed,
         "content_unchanged_artifacts": unchanged,
