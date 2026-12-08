@@ -85,6 +85,29 @@ def _save_learning_curves(
 def main() -> None:
     run_started = time.perf_counter()
     run_started_utc = datetime.now(timezone.utc)
+    source_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=config.REPO_ROOT,
+        text=True,
+    ).strip()
+    source_code_dirty = bool(
+        subprocess.check_output(
+            [
+                "git",
+                "status",
+                "--porcelain",
+                "--untracked-files=all",
+                "--",
+                "src",
+                "scripts",
+                "requirements.txt",
+                "requirements-torch-cpu.txt",
+                "requirements-xgboost.txt",
+            ],
+            cwd=config.REPO_ROOT,
+            text=True,
+        ).strip()
+    )
     output_dir = Path("reports/torch_mlp_full")
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -139,25 +162,13 @@ def main() -> None:
     for path in learning_curve_paths:
         print(f"Saved {path.name}")
 
-    source_commit = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"],
-        cwd=config.REPO_ROOT,
-        text=True,
-    ).strip()
-    source_worktree_dirty = bool(
-        subprocess.check_output(
-            ["git", "status", "--porcelain"],
-            cwd=config.REPO_ROOT,
-            text=True,
-        ).strip()
-    )
     metadata = {
         "model": "torch_mlp",
         "condition": "full",
         "device": "cpu",
         "run_started_utc": run_started_utc.isoformat(),
         "source_commit": source_commit,
-        "source_worktree_dirty": source_worktree_dirty,
+        "source_code_dirty": source_code_dirty,
         "dataset": {
             "filename": dataset_identity["filename"],
             "size_bytes": dataset_identity["size_bytes"],

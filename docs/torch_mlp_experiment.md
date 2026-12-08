@@ -37,22 +37,50 @@ The experiment uses one seed, 42, as approved in the Issue #16 discussion.
 Between-seed variability is not estimated. The design is an experimental
 benchmark, not evidence of clinical validity or demographic fairness.
 
-## Results and artifact status
+## Results
 
-The currently committed result files are preserved from Fiza's original PR #39
-run. Those files report the 128/64 architecture and only the first of three
-inner folds for early stopping. They are **historical results for that original
-configuration**, not results for the corrected 256/128, three-inner-fold
-protocol described above. No corrected metrics or learning curves are claimed
-until the raw dataset is available and the experiment is rerun. The dataset is
-not committed; see `data/README.md` for the documented local setup.
+The corrected experiment was run on the verified 2022 dataset using the
+256/128 architecture and all three inner folds. The outer-fold means and sample
+standard deviations are:
 
-The historical OOF artifact reports pooled macro-F1 0.308952, accuracy
-0.583619, and balanced accuracy 0.308521 (10,207 predictions). Its saved folds
-match the three Part 3 prediction artifacts, and the pooled metrics were
-recomputed from the committed OOF CSV. The results show no correct predictions
-for classes 1 and 5; that class-imbalance limitation is retained rather than
-obscured by changing the baseline.
+| Metric | Mean | Sample SD |
+|---|---:|---:|
+| Macro-F1 | 0.304151 | 0.008891 |
+| Accuracy | 0.582925 | 0.010341 |
+| Balanced accuracy | 0.303130 | 0.008749 |
+| ROC AUC | 0.752272 | 0.010061 |
+
+Pooled OOF metrics across all 10,207 held-out visits are macro-F1 0.305640,
+accuracy 0.582933, and balanced accuracy 0.303150. The median inner-fold best
+epochs selected for outer folds 0–4 were 7, 6, 6, 6, and 6. The OOF row-to-fold
+assignments match the committed Part 3 ensemble, logistic-regression, and
+XGBoost artifacts exactly. Pooled metrics were recomputed from the saved OOF
+CSV and agree with `pooled_oof_metrics.csv`.
+
+| Class | Precision | Recall | F1 |
+|---:|---:|---:|---:|
+| 1 | 0.000000 | 0.000000 | 0.000000 |
+| 2 | 0.501901 | 0.248276 | 0.332215 |
+| 3 | 0.605872 | 0.784457 | 0.683695 |
+| 4 | 0.545346 | 0.483015 | 0.512291 |
+| 5 | 0.000000 | 0.000000 | 0.000000 |
+
+The model did not correctly predict classes 1 and 5. This class-imbalance
+limitation is reported rather than obscured by changing the baseline.
+
+## Reproducibility and limitations
+
+The committed metadata records dataset identity, source revision, exact
+configuration, runtime, and environment. The verified dataset SHA-256 is
+`0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2`.
+The run used Python 3.13.5, PyTorch 2.7.1+cpu, NumPy 2.2.6, pandas 2.3.0,
+scikit-learn 1.9.1, and one PyTorch CPU thread. Wall time and exact provenance
+are in `reports/torch_mlp_full/metadata.json`.
+
+The experiment uses the approved single seed 42, so between-seed variability
+is not estimated. These results are an experimental benchmark, not evidence of
+clinical validity or demographic fairness. The raw dataset is not committed;
+see `data/README.md` for the documented local setup.
 
 ## Artifacts
 
