@@ -31,9 +31,12 @@ def _save_learning_curves(
     history: pd.DataFrame,
     output_dir: Path,
 ) -> list[Path]:
-    """Save one outer-fold plot of inner learning curves and final refit loss."""
+    """Save one seed/fold plot of inner curves and final refit loss."""
     paths = []
-    for fold_id, fold_history in history.groupby("fold", sort=True):
+    for (seed, fold_id), fold_history in history.groupby(
+        ["seed", "fold"],
+        sort=True,
+    ):
         figure, axis = plt.subplots(figsize=(10, 6))
         early_history = fold_history[
             fold_history["phase"] == "early_stopping"
@@ -67,14 +70,14 @@ def _save_learning_curves(
             label="Outer-training refit",
         )
         axis.set(
-            title=f"MLP learning curves — outer fold {fold_id}",
+            title=f"MLP learning curves — seed {seed}, outer fold {fold_id}",
             xlabel="Epoch",
             ylabel="Cross-entropy loss",
         )
         axis.legend(fontsize="small", ncol=2)
         figure.tight_layout()
 
-        path = output_dir / f"learning_curves_fold_{fold_id}.png"
+        path = output_dir / f"learning_curves_seed_{seed}_fold_{fold_id}.png"
         figure.savefig(path, dpi=150)
         plt.close(figure)
         paths.append(path)
@@ -121,34 +124,84 @@ def main() -> None:
     population = target.select_modelling_population(full)
     inputs = prepare_modelling_inputs(population)
 
-    mlp_config = MLPConfig(random_state=config.RANDOM_STATE)
-
     print(f"Dataset rows: {inputs.n_rows}")
     print(f"Hospitals: {inputs.n_hospitals}")
     print(f"PyTorch: {torch.__version__}")
     print("Device: CPU")
-    print("Running five-fold grouped evaluation...")
+    training_seeds = (42, 43, 44)
+    print(
+        "Running five-fold grouped evaluation with shared splits and "
+        f"training seeds {training_seeds}..."
+    )
 
-    result = run_torch_mlp_evaluation(
-        inputs,
-        n_splits=5,
-        inner_splits=3,
-        random_state=config.RANDOM_STATE,
-        mlp_config=mlp_config,
+    evaluations = []
+    for seed in training_seeds:
+        mlp_config = MLPConfig(random_state=seed)
+        result = run_torch_mlp_evaluation(
+            inputs,
+            n_splits=5,
+            inner_splits=3,
+            random_state=config.RANDOM_STATE,
+            mlp_config=mlp_config,
+        )
+        evaluations.append((seed, result))
+        print(f"Completed training seed {seed}")
+
+    def combine(frame_name: str) -> pd.DataFrame:
+        return pd.concat(
+            [
+                getattr(result, frame_name).assign(seed=seed)
+                for seed, result in evaluations
+            ],
+            ignore_index=True,
+        )
+
+    fold_metrics = combine("fold_metrics")
+    summary = combine("summary")
+    oof_predictions = combine("oof_predictions")
+    per_class_metrics = combine("per_class_metrics")
+    pooled_oof_metrics = combine("pooled_oof_metrics")
+    training_history = combine("training_history")
+    early_stopping = combine("early_stopping")
+    confusion_matrices = pd.concat(
+        [
+            result.confusion_matrices[("torch_mlp", "full")]
+            .rename_axis("true")
+            .reset_index()
+            .assign(seed=seed)
+            for seed, result in evaluations
+        ],
+        ignore_index=True,
+    )
+    seed_summary = pd.DataFrame(
+        [
+            {
+                "metric": metric,
+                "mean_across_seeds": summary[f"{metric}_mean"].mean(),
+                "sample_sd_across_seeds": summary[
+                    f"{metric}_mean"
+                ].std(ddof=1),
+            }
+            for metric in (
+                "macro_f1",
+                "accuracy",
+                "balanced_accuracy",
+                "roc_auc",
+            )
+        ]
     )
 
     outputs = {
-        "fold_metrics.csv": result.fold_metrics,
-        "summary.csv": result.summary,
-        "oof_predictions.csv": result.oof_predictions,
-        "per_class_metrics.csv": result.per_class_metrics,
-        "pooled_oof_metrics.csv": result.pooled_oof_metrics,
-        "training_history.csv": result.training_history,
-        "early_stopping.csv": result.early_stopping,
-        "diagnostics.csv": result.diagnostics,
-        "confusion_matrix.csv": result.confusion_matrices[
-            ("torch_mlp", "full")
-        ].rename_axis("true").reset_index(),
+        "fold_metrics.csv": fold_metrics,
+        "summary.csv": summary,
+        "seed_summary.csv": seed_summary,
+        "oof_predictions.csv": oof_predictions,
+        "per_class_metrics.csv": per_class_metrics,
+        "pooled_oof_metrics.csv": pooled_oof_metrics,
+        "training_history.csv": training_history,
+        "early_stopping.csv": early_stopping,
+        "diagnostics.csv": evaluations[0][1].diagnostics,
+        "confusion_matrix.csv": confusion_matrices,
     }
 
     for filename, frame in outputs.items():
@@ -156,7 +209,7 @@ def main() -> None:
         print(f"Saved {filename}: {len(frame)} rows")
 
     learning_curve_paths = _save_learning_curves(
-        result.training_history,
+        training_history,
         output_dir,
     )
     for path in learning_curve_paths:
@@ -185,6 +238,8 @@ def main() -> None:
         "pytorch_threads": torch.get_num_threads(),
         "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
         "random_state": config.RANDOM_STATE,
+        "outer_split_seed": config.RANDOM_STATE,
+        "training_seeds": list(training_seeds),
         "outer_splits": 5,
         "inner_splits": 3,
         "validation_design": (
@@ -202,26 +257,35 @@ def main() -> None:
             path.name for path in learning_curve_paths
         ],
         "runtime_seconds": {
-            "evaluation": result.runtime_seconds,
+            "evaluation": sum(
+                result.runtime_seconds for _, result in evaluations
+            ),
             "end_to_end_before_metadata_write": time.perf_counter() - run_started,
         },
-        "single_seed_limitation": (
-            "Results use one random seed (42); variability across independent "
-            "training seeds is not estimated."
+        "seed_design": (
+            "The same five outer hospital-grouped folds are used for each "
+            "training seed; seeds control model initialization and minibatch "
+            "ordering. Per-seed metrics and sample standard deviations across "
+            "the three seed-level fold means are reported."
         ),
         "n_rows": inputs.n_rows,
         "n_hospitals": inputs.n_hospitals,
-        "mlp_config": config_metadata(mlp_config),
-        "oof_rows": len(result.oof_predictions),
+        "mlp_config": config_metadata(MLPConfig(random_state=training_seeds[0])),
+        "oof_rows_per_seed": inputs.n_rows,
+        "oof_rows_total": len(oof_predictions),
+        "evaluation_runs": len(evaluations),
+        "seed_summary_artifact": "seed_summary.csv",
     }
 
     with (output_dir / "metadata.json").open("w", encoding="utf-8") as file:
         json.dump(metadata, file, indent=2)
 
-    print("\nFold summary:")
-    print(result.summary.to_string(index=False))
-    print("\nPooled OOF metrics:")
-    print(result.pooled_oof_metrics.to_string(index=False))
+    print("\nFold summary by seed:")
+    print(summary.to_string(index=False))
+    print("\nPooled OOF metrics by seed:")
+    print(pooled_oof_metrics.to_string(index=False))
+    print("\nAcross-seed summary:")
+    print(seed_summary.to_string(index=False))
     print(f"\nAll outputs saved to {output_dir}")
 
 

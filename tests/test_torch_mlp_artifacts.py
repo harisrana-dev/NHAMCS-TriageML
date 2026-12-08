@@ -12,6 +12,7 @@ def test_learning_curve_artifacts_include_inner_validation_and_refit(tmp_path):
         [
             {
                 "fold": 0,
+                "seed": 42,
                 "inner_fold": 0,
                 "phase": "early_stopping",
                 "epoch": 1,
@@ -20,6 +21,7 @@ def test_learning_curve_artifacts_include_inner_validation_and_refit(tmp_path):
             },
             {
                 "fold": 0,
+                "seed": 42,
                 "inner_fold": 0,
                 "phase": "early_stopping",
                 "epoch": 2,
@@ -28,6 +30,7 @@ def test_learning_curve_artifacts_include_inner_validation_and_refit(tmp_path):
             },
             {
                 "fold": 0,
+                "seed": 42,
                 "inner_fold": None,
                 "phase": "final_refit",
                 "epoch": 1,
@@ -39,6 +42,8 @@ def test_learning_curve_artifacts_include_inner_validation_and_refit(tmp_path):
 
     paths = _save_learning_curves(history, tmp_path)
 
-    assert [path.name for path in paths] == ["learning_curves_fold_0.png"]
+    assert [path.name for path in paths] == [
+        "learning_curves_seed_42_fold_0.png"
+    ]
     assert paths[0].is_file()
     assert paths[0].stat().st_size > 0
