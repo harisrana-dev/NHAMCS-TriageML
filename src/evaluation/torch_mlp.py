@@ -19,8 +19,8 @@ from src.evaluation.data import LABELS
 class MLPConfig:
     """Reproducible MLP training configuration."""
 
-    hidden_dim_1: int = 128
-    hidden_dim_2: int = 64
+    hidden_dim_1: int = 256
+    hidden_dim_2: int = 128
     dropout: float = 0.30
     learning_rate: float = 0.001
     weight_decay: float = 0.0001
@@ -38,6 +38,9 @@ class TrainingResult:
     model: nn.Module
     history: pd.DataFrame
     best_epoch: int
+    stopped_epoch: int
+    best_val_loss: float | None
+    stop_reason: str
     config: MLPConfig
 
 
@@ -233,6 +236,7 @@ def train_with_early_stopping(
     best_epoch = 0
     best_state: dict[str, Any] | None = None
     epochs_without_improvement = 0
+    stop_reason = "max_epochs_reached"
     history: list[dict[str, float | int]] = []
 
     for epoch in range(1, config.max_epochs + 1):
@@ -256,6 +260,7 @@ def train_with_early_stopping(
             epochs_without_improvement += 1
 
         if epochs_without_improvement >= config.patience:
+            stop_reason = "patience_exhausted"
             break
 
     if best_state is None:
@@ -267,6 +272,9 @@ def train_with_early_stopping(
         model=model,
         history=pd.DataFrame(history),
         best_epoch=best_epoch,
+        stopped_epoch=len(history),
+        best_val_loss=best_loss,
+        stop_reason=stop_reason,
         config=config,
     )
 
@@ -311,6 +319,9 @@ def train_fixed_epochs(
         model=model,
         history=pd.DataFrame(history),
         best_epoch=epochs,
+        stopped_epoch=epochs,
+        best_val_loss=None,
+        stop_reason="fixed_epochs",
         config=config,
     )
 
