@@ -39,34 +39,27 @@ benchmark, not evidence of clinical validity or demographic fairness.
 
 ## Results
 
-The corrected experiment was run on the verified 2022 dataset using the
-256/128 architecture and all three inner folds. The outer-fold means and sample
-standard deviations are:
+The corrected experiment was run on the verified dataset with three model
+training seeds. Each seed used the same five outer hospital folds; reported
+fold standard deviations are sample SDs across those five folds.
 
-| Metric | Mean | Sample SD |
-|---|---:|---:|
-| Macro-F1 | 0.304151 | 0.008891 |
-| Accuracy | 0.582925 | 0.010341 |
-| Balanced accuracy | 0.303130 | 0.008749 |
-| ROC AUC | 0.752272 | 0.010061 |
+| Seed | Macro-F1 mean ± SD | Accuracy mean ± SD | Balanced accuracy mean ± SD | ROC AUC mean ± SD |
+|---:|---:|---:|---:|---:|
+| 42 | 0.304151 ± 0.008891 | 0.582925 ± 0.010341 | 0.303130 ± 0.008749 | 0.752272 ± 0.010061 |
+| 43 | 0.305666 ± 0.005558 | 0.576267 ± 0.014329 | 0.305407 ± 0.006254 | 0.751964 ± 0.006904 |
+| 44 | 0.316808 ± 0.007299 | 0.578003 ± 0.013229 | 0.318441 ± 0.005559 | 0.751593 ± 0.011481 |
 
-Pooled OOF metrics across all 10,207 held-out visits are macro-F1 0.305640,
-accuracy 0.582933, and balanced accuracy 0.303150. The median inner-fold best
-epochs selected for outer folds 0–4 were 7, 6, 6, 6, and 6. The OOF row-to-fold
-assignments match the committed Part 3 ensemble, logistic-regression, and
-XGBoost artifacts exactly. Pooled metrics were recomputed from the saved OOF
-CSV and agree with `pooled_oof_metrics.csv`.
+Across the three seed-level five-fold means, macro-F1 is 0.308875 (sample SD
+0.006912), accuracy 0.579065 (0.003454), balanced accuracy 0.308992 (0.008261),
+and ROC AUC 0.751943 (0.000340). Pooled OOF metrics by seed are recorded in
+`pooled_oof_metrics.csv`; the pooled macro-F1 values for seeds 42, 43, and 44
+are 0.305640, 0.306855, and 0.317470. All 30,621 saved predictions (10,207 per
+seed) are out-of-fold predictions, not a frozen test set.
 
-| Class | Precision | Recall | F1 |
-|---:|---:|---:|---:|
-| 1 | 0.000000 | 0.000000 | 0.000000 |
-| 2 | 0.501901 | 0.248276 | 0.332215 |
-| 3 | 0.605872 | 0.784457 | 0.683695 |
-| 4 | 0.545346 | 0.483015 | 0.512291 |
-| 5 | 0.000000 | 0.000000 | 0.000000 |
-
-The model did not correctly predict classes 1 and 5. This class-imbalance
-limitation is reported rather than obscured by changing the baseline.
+The per-class artifact shows the model did not correctly predict classes 1 and
+5 for these runs. This class-imbalance limitation is reported rather than
+obscured by changing the baseline. The median best epoch from the three inner
+folds is recorded for every seed/outer-fold in `early_stopping.csv`.
 
 ## Reproducibility and limitations
 
@@ -77,8 +70,8 @@ The run used Python 3.13.5, PyTorch 2.7.1+cpu, NumPy 2.2.6, pandas 2.3.0,
 scikit-learn 1.9.1, and one PyTorch CPU thread. Wall time and exact provenance
 are in `reports/torch_mlp_full/metadata.json`.
 
-The experiment uses the approved single seed 42, so between-seed variability
-is not estimated. These results are an experimental benchmark, not evidence of
+The three runs estimate seed sensitivity but do not exhaust model or dataset
+uncertainty. These results are an experimental benchmark, not evidence of
 clinical validity or demographic fairness. The raw dataset is not committed;
 see `data/README.md` for the documented local setup.
 
@@ -86,14 +79,16 @@ see `data/README.md` for the documented local setup.
 
 After a successful run, `reports/torch_mlp_full/` contains:
 
-- `fold_metrics.csv` and `summary.csv` — outer-fold metrics and their
-  mean/sample standard deviation.
+- `fold_metrics.csv` and `summary.csv` — per-seed outer-fold metrics and
+  five-fold mean/sample standard deviation.
+- `seed_summary.csv` — mean and sample SD across the three seed-level
+  five-fold means.
 - `oof_predictions.csv`, `pooled_oof_metrics.csv`, `per_class_metrics.csv`,
-  and `confusion_matrix.csv` — pooled and class-wise evaluation outputs.
+  and `confusion_matrix.csv` — per-seed pooled and class-wise outputs.
 - `training_history.csv` — epoch-level training/validation losses for learning
   curves, labelled by outer fold, inner fold, and training phase.
-- `learning_curves_fold_0.png` through `learning_curves_fold_4.png` — plots of
-  the inner-fold training/validation curves and outer-training refit loss.
+- `learning_curves_seed_<seed>_fold_<fold>.png` — 15 plots of inner-fold
+  training/validation curves and outer-training refit loss.
 - `early_stopping.csv` — best/stopped epoch, validation loss, stop reason, and
   row/hospital counts for every inner fold.
 - `diagnostics.csv` — outer-fold group and class diagnostics.
@@ -124,8 +119,9 @@ python -m pytest -q -p no:cacheprovider
 
 The runner tests use synthetic data to verify all three inner folds, exact
 fold-local preprocessing boundaries, OOF coverage, hospital isolation,
-selected-epoch aggregation, and runtime reporting. They do not substitute for a
-fresh execution on the NHAMCS dataset.
+selected-epoch aggregation, and runtime reporting. The committed artifacts were
+also regenerated from the SHA-256-verified dataset and checked against the
+shared Part 3 fold assignments.
 
 ## Scope
 
