@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from typing import Any
 
@@ -46,9 +47,11 @@ class TorchMLPEvaluationResult:
     per_class_metrics: pd.DataFrame
     pooled_oof_metrics: pd.DataFrame
     training_history: pd.DataFrame
+    early_stopping: pd.DataFrame
     folds: list[GroupedFold]
     diagnostics: pd.DataFrame
     feature_columns: dict[str, tuple[str, ...]]
+    runtime_seconds: float
 
 
 def run_torch_mlp_evaluation(
@@ -67,6 +70,7 @@ def run_torch_mlp_evaluation(
     if mlp_config is None:
         mlp_config = MLPConfig(random_state=random_state)
 
+    run_started = time.perf_counter()
     model_id = "torch_mlp"
     condition = "full"
 
@@ -88,9 +92,11 @@ def run_torch_mlp_evaluation(
     fold_rows: list[dict[str, Any]] = []
     per_class_frames: list[pd.DataFrame] = []
     history_frames: list[pd.DataFrame] = []
+    early_stopping_rows: list[dict[str, Any]] = []
     confusion: dict[tuple[str, str], pd.DataFrame] = {}
 
     for fold in folds:
+        fold_started = time.perf_counter()
         train_pos = fold.train_positions
         test_pos = fold.test_positions
 
@@ -102,55 +108,81 @@ def run_torch_mlp_evaluation(
             n_splits=inner_splits,
             random_state=random_state,
         )
-        inner = inner_folds[0]
-
-        # Audit hospital isolation at both nesting levels.
-        inner_train_hospitals = set(
-            inputs.groups.iloc[inner.train_positions].unique()
-        )
-        inner_val_hospitals = set(
-            inputs.groups.iloc[inner.val_positions].unique()
-        )
-
-        if not inner_val_hospitals.issubset(fold.train_hospitals):
-            raise RuntimeError(
-                f"Fold {fold.fold_id}: validation hospitals are not "
-                "a subset of outer-training hospitals."
+        best_epochs: list[int] = []
+        for inner in inner_folds:
+            inner_train_hospitals = set(
+                inputs.groups.iloc[inner.train_positions].unique()
+            )
+            inner_val_hospitals = set(
+                inputs.groups.iloc[inner.val_positions].unique()
             )
 
-        if inner_val_hospitals & fold.test_hospitals:
-            raise RuntimeError(
-                f"Fold {fold.fold_id}: validation and outer-test "
-                "hospitals overlap."
+            if not inner_train_hospitals.issubset(fold.train_hospitals):
+                raise RuntimeError(
+                    f"Fold {fold.fold_id}: inner-training hospitals are not "
+                    "a subset of outer-training hospitals."
+                )
+
+            if not inner_val_hospitals.issubset(fold.train_hospitals):
+                raise RuntimeError(
+                    f"Fold {fold.fold_id}: validation hospitals are not "
+                    "a subset of outer-training hospitals."
+                )
+
+            if inner_val_hospitals & fold.test_hospitals:
+                raise RuntimeError(
+                    f"Fold {fold.fold_id}: validation and outer-test "
+                    "hospitals overlap."
+                )
+
+            if inner_train_hospitals & inner_val_hospitals:
+                raise RuntimeError(
+                    f"Fold {fold.fold_id}: inner-training and "
+                    "inner-validation hospitals overlap."
+                )
+
+            # Every early-stopping fit learns preprocessing from its own
+            # inner-training hospitals, never its validation or outer-test rows.
+            early_preprocessor = ft.preprocessing_only(columns=columns)
+            X_inner_train = early_preprocessor.fit_transform(
+                X.iloc[inner.train_positions]
+            )
+            X_inner_val = early_preprocessor.transform(
+                X.iloc[inner.val_positions]
             )
 
-        if inner_train_hospitals & inner_val_hospitals:
-            raise RuntimeError(
-                f"Fold {fold.fold_id}: inner-training and "
-                "inner-validation hospitals overlap."
+            early_result = train_with_early_stopping(
+                X_inner_train,
+                inputs.y.iloc[inner.train_positions],
+                X_inner_val,
+                inputs.y.iloc[inner.val_positions],
+                config=mlp_config,
+            )
+            best_epochs.append(early_result.best_epoch)
+
+            early_history = early_result.history.copy()
+            early_history["fold"] = fold.fold_id
+            early_history["inner_fold"] = inner.fold_id
+            early_history["phase"] = "early_stopping"
+            history_frames.append(early_history)
+            early_stopping_rows.append(
+                {
+                    "fold": fold.fold_id,
+                    "inner_fold": inner.fold_id,
+                    "best_epoch": early_result.best_epoch,
+                    "stopped_epoch": early_result.stopped_epoch,
+                    "best_val_loss": early_result.best_val_loss,
+                    "stop_reason": early_result.stop_reason,
+                    "n_train": int(inner.train_positions.size),
+                    "n_validation": int(inner.val_positions.size),
+                    "n_train_hospitals": len(inner_train_hospitals),
+                    "n_validation_hospitals": len(inner_val_hospitals),
+                }
             )
 
-        # Early-stopping preprocessing sees inner-training rows only.
-        early_preprocessor = ft.preprocessing_only(columns=columns)
-        X_inner_train = early_preprocessor.fit_transform(
-            X.iloc[inner.train_positions]
-        )
-        X_inner_val = early_preprocessor.transform(
-            X.iloc[inner.val_positions]
-        )
-
-        early_result = train_with_early_stopping(
-            X_inner_train,
-            inputs.y.iloc[inner.train_positions],
-            X_inner_val,
-            inputs.y.iloc[inner.val_positions],
-            config=mlp_config,
-        )
-
-        early_history = early_result.history.copy()
-        early_history["fold"] = fold.fold_id
-        early_history["phase"] = "early_stopping"
-        history_frames.append(early_history)
+        # The median is robust to a single noisy validation partition and does
+        # not inspect any outer-test outcome.
+        selected_epoch = int(np.floor(np.median(best_epochs) + 0.5))
 
         # Fresh preprocessing fitted on all outer-training rows.
         final_preprocessor = ft.preprocessing_only(columns=columns)
@@ -161,12 +193,13 @@ def run_torch_mlp_evaluation(
         final_result = train_fixed_epochs(
             X_train,
             inputs.y.iloc[train_pos],
-            epochs=early_result.best_epoch,
+            epochs=selected_epoch,
             config=mlp_config,
         )
 
         final_history = final_result.history.copy()
         final_history["fold"] = fold.fold_id
+        final_history["inner_fold"] = None
         final_history["phase"] = "final_refit"
         history_frames.append(final_history)
 
@@ -189,7 +222,8 @@ def run_torch_mlp_evaluation(
             metrics=metrics,
         )
         row["n_test"] = int(test_pos.size)
-        row["best_epoch"] = int(early_result.best_epoch)
+        row["best_epoch"] = selected_epoch
+        row["fold_runtime_seconds"] = time.perf_counter() - fold_started
         fold_rows.append(row)
 
         per_class_frames.append(
@@ -261,7 +295,9 @@ def run_torch_mlp_evaluation(
         per_class_metrics=per_class_metrics,
         pooled_oof_metrics=pooled_oof_metrics,
         training_history=training_history,
+        early_stopping=pd.DataFrame(early_stopping_rows),
         folds=folds,
         diagnostics=fold_diagnostics(folds),
         feature_columns={condition: tuple(columns)},
+        runtime_seconds=time.perf_counter() - run_started,
     )

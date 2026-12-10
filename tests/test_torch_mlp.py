@@ -8,6 +8,7 @@ import pytest
 import torch
 
 from src.evaluation.data import LABELS
+from src.evaluation import torch_mlp
 from src.evaluation.torch_mlp import (
     MLPConfig,
     TorchMLP,
@@ -44,8 +45,8 @@ def test_mlp_has_five_class_output_and_runs_on_cpu():
 def test_mlp_config_contains_expected_defaults():
     config = MLPConfig()
 
-    assert config.hidden_dim_1 == 128
-    assert config.hidden_dim_2 == 64
+    assert config.hidden_dim_1 == 256
+    assert config.hidden_dim_2 == 128
     assert config.dropout == 0.30
     assert config.learning_rate == 0.001
     assert config.weight_decay == 0.0001
@@ -72,6 +73,9 @@ def test_early_stopping_trains_and_returns_valid_probabilities():
     predictions = predict_labels(result.model, features[32:])
 
     assert 1 <= result.best_epoch <= config.max_epochs
+    assert result.best_epoch <= result.stopped_epoch <= config.max_epochs
+    assert result.best_val_loss is not None
+    assert result.stop_reason in {"patience_exhausted", "max_epochs_reached"}
     assert len(result.history) <= config.max_epochs
     assert {"epoch", "train_loss", "val_loss"}.issubset(result.history.columns)
     assert probabilities.shape == (len(labels[32:]), len(LABELS))
@@ -79,6 +83,30 @@ def test_early_stopping_trains_and_returns_valid_probabilities():
     np.testing.assert_allclose(probabilities.sum(axis=1), 1.0, atol=1e-6)
     assert set(predictions).issubset(set(LABELS))
     assert all(parameter.device.type == "cpu" for parameter in result.model.parameters())
+
+
+def test_early_stopping_records_patience_exhaustion(monkeypatch):
+    features, labels = _toy_multiclass_data()
+    monkeypatch.setattr(torch_mlp, "_evaluate_loss", lambda *args: 1.0)
+    config = MLPConfig(
+        max_epochs=5,
+        patience=2,
+        min_delta=0.0001,
+        batch_size=16,
+    )
+
+    result = train_with_early_stopping(
+        features[:32],
+        labels[:32],
+        features[32:],
+        labels[32:],
+        config=config,
+    )
+
+    assert result.best_epoch == 1
+    assert result.stopped_epoch == 3
+    assert result.best_val_loss == 1.0
+    assert result.stop_reason == "patience_exhausted"
 
 
 def test_fixed_epoch_training_runs_for_requested_epochs():
@@ -93,6 +121,9 @@ def test_fixed_epoch_training_runs_for_requested_epochs():
     )
 
     assert result.best_epoch == 4
+    assert result.stopped_epoch == 4
+    assert result.best_val_loss is None
+    assert result.stop_reason == "fixed_epochs"
     assert len(result.history) == 4
     assert result.history["val_loss"].isna().all()
     assert all(parameter.device.type == "cpu" for parameter in result.model.parameters())
