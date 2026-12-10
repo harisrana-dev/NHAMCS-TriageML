@@ -46,10 +46,25 @@ One design choice governs everything that follows: IMMEDR is a documentation lab
 
 ### 2.1 Source, cohort and target
 
-The dataset is the 2022 NHAMCS Emergency Department public-use file (CDC/NCHS). The raw file ed2022-stata.dta is 37,720,094 bytes with SHA-256 0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2; the loader verifies both size and digest before use and refuses to proceed otherwise. The file is git-ignored and excluded from every branch, so no patient-level record is redistributed; only derived aggregate metrics, figures and metadata are committed. Table 1 records the verified dataset identity and problem framing.
+The dataset is the 2022 NHAMCS Emergency Department public-use file (CDC/NCHS). The raw file ed2022-stata.dta is 37,720,094 bytes; its SHA-256 digest is recorded below, and the loader verifies both size and digest before use and refuses to proceed otherwise. The file is git-ignored and excluded from every branch, so no patient-level record is redistributed; only derived aggregate metrics, figures and metadata are committed. Table 1 records the verified dataset identity and problem framing.
+
+SHA-256: 0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2
 
 
 *Table 1. Dataset and problem framing. The raw file is obtained separately from the official CDC/NCHS source and verified by size and SHA-256 before use; it is not redistributed in this repository.*
+
+
+| Property | Value |
+|---|---|
+| Source | 2022 NHAMCS Emergency Department public-use dataset (CDC/NCHS) |
+| Raw file | ed2022-stata.dta, 37,720,094 bytes; not redistributed in this repository |
+| SHA-256 | 0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2 |
+| Raw shape | 16,025 rows x 913 columns |
+| Target and task | IMMEDR (1-5); five-class classification, Macro-F1 on fixed labels [1,2,3,4,5] |
+| Hospital identifier | HOSPCODE (147 hospitals); grouped splitting only, never a feature |
+| Modelling cohort | 10,207 visits (63.68%); 5,818 rows with codes 0 and 7 excluded, not imputed |
+| Class counts | 1: 139 (1.36%); 2: 1,595 (15.63%); 3: 5,340 (52.32%); 4: 2,826 (27.69%); 5: 307 (3.01%) |
+| Baselines | Majority-class Macro-F1 floor 0.1374; majority-class accuracy floor 0.5232 |
 
 Of the 16,025 raw rows, 10,207 visits (63.68%) form the eligible cohort across 147 hospitals. The 5,818 excluded rows are documentation states rather than urgency levels: codes 0 and 7 are excluded by design and not imputed. The class distribution is strongly imbalanced — class 3 accounts for 52.32% of the cohort, class 1 for 1.36% and class 5 for 3.01% — so the majority-class macro-F1 floor is 0.1374 while the majority-class accuracy floor is 0.5232. HOSPCODE is used only for grouped splitting and is never a predictive feature.
 
@@ -104,27 +119,45 @@ Part 2 evaluated three untuned models on one shared set of five hospital-grouped
 
 ### 4.2 Part 3 supervised comparison
 
-
-*Table 2 gives the full-condition ranking by mean outer-fold Macro-F1, with pooled OOF Macro-F1 reported separately. Elastic Net logistic regression is the descriptive leader at 0.348945 ± 0.018491 (pooled OOF 0.349476), followed by Lasso at 0.348666 ± 0.018398 (0.349179) and Ridge at 0.348532 ± 0.018312 (0.349065). The three regularised linear models are separated by less than 0.0005 on both statistics; the pre-declared tie-breaker is pooled OOF Macro-F1 and no tie occurs at stored precision, so Elastic Net is declared first. In practical terms the three are tied.*
+Table 2 gives the full-condition ranking by mean outer-fold Macro-F1, with pooled OOF Macro-F1 reported separately. Elastic Net logistic regression is the descriptive leader at 0.348945 ± 0.018491 (pooled OOF 0.349476), followed by Lasso at 0.348666 ± 0.018398 (0.349179) and Ridge at 0.348532 ± 0.018312 (0.349065). The three regularised linear models are separated by less than 0.0005 on both statistics; the pre-declared tie-breaker is pooled OOF Macro-F1 and no tie occurs at stored precision, so Elastic Net is declared first. In practical terms the three are tied.
 
 
 *Table 2. Part 3 full-condition ranking by mean outer-fold Macro-F1, with pooled OOF Macro-F1 shown separately. The leader is fixed by mean outer-fold Macro-F1 with pooled OOF as the pre-declared tie-breaker; no tie occurs at stored precision. Fold SD is a within-partition descriptive spread, not a multi-seed confidence interval, and historical environments differ across model families.*
 
+
+| Rank | Model | Mean outer-fold Macro-F1 | SD | Pooled OOF Macro-F1 | Note | Runtime |
+|---|---|---|---|---|---|---|
+| 1 | Elastic Net logistic | 0.3489 | 0.0185 | 0.3495 | Highest mean; pooled OOF tie-breaker confirms no tie. | Python 3.12.3 |
+| 2 | Lasso logistic (L1) | 0.3487 | 0.0184 | 0.3492 | Near-identical to Ridge and Elastic Net. | Python 3.12.3 |
+| 3 | Ridge logistic (L2) | 0.3485 | 0.0183 | 0.3491 | Effectively tied with Lasso and Elastic Net. | Python 3.12.3 |
+| 4 | Random Forest | 0.3335 | 0.0115 | 0.3384 | Only Part 3 model with an evaluated no-RFV run. | Python 3.12.10 |
+| 5 | XGBoost | 0.3260 | 0.0133 | 0.3262 | Full condition only; no-RFV was not run. | Python 3.14.2 |
+| 6 | Decision Tree (Gini) | 0.2799 | 0.0198 | 0.2800 | Hand-worked Gini split in Part 2. | Notebook 3.13.5 |
+| 7 | AdaBoost | 0.2390 | 0.0124 | 0.2476 | Full condition only. | Python 3.12.10 |
+| 8 | GaussianNB | 0.1585 | 0.0069 | 0.1585 | Part 2 baseline; weak class-3 recall. | Notebook 3.13.5 |
+| 9 | Dummy (most frequent) | 0.1374 | 0.0008 | 0.1374 | Majority-class baseline by construction. | Notebook 3.13.5 |
+
 Random Forest is the strongest non-linear model at 0.333522 ± 0.011481 (pooled 0.338361), ahead of XGBoost at 0.325958 ± 0.013313 (0.326150). The single Gini tree reaches 0.279900 ± 0.019800 (0.280000) and AdaBoost is weaker still at 0.239003 ± 0.012432 (0.247600). Gaussian Naive Bayes (0.158500 ± 0.006900) and the Dummy baseline (0.137400 ± 0.000800) remain at the bottom. The pattern — a tight regularised-linear top cluster clearly separated from the strongest ensemble — is consistent with a structured, modest-width representation containing a high-cardinality one-hot block, where well-regularised linear models are competitive with tree ensembles. That is a plausible reading, not a causal finding. Figure 2 shows the fold means with their sample-SD error bars.
 
 
-*Figure 2. Part 3 full-condition Macro-F1 by model (outer-fold mean with sample-SD error bars). The three regularised logistic models form a tight leading cluster, separated from Random Forest and XGBoost.*
+*Figure 2. Part 3 Macro-F1 by model (outer-fold mean with sample-SD error bars). The three regularised logistic models form a tight leading cluster, separated from Random Forest and XGBoost.*
 
 Because RFV is the strongest signal in the file, the no-RFV condition is the honest test of how much performance depends on it. Only Random Forest has an evaluated no-RFV run, at 0.2778 ± 0.0130 (pooled 0.2795), which is 0.0557 below its full-condition mean — the removal penalty is substantial. AdaBoost, XGBoost and the three logistic variants have no no-RFV results; the no-RFV evidence is therefore sparse and this is recorded as a limitation rather than filled in.
 
 
 ### 4.3 MLP benchmark
 
-
-*Table 3 reports the corrected three-seed benchmark. Seed 44 is the strongest MLP seed (0.316808 ± 0.007299; pooled OOF 0.317470), then seed 43 (0.305666 ± 0.005558; 0.306855) and seed 42 (0.304151 ± 0.008891; 0.305640). Across the three seed-level five-fold means, Macro-F1 is 0.308875 (sample SD 0.006912), accuracy 0.579065 (SD 0.003454), balanced accuracy 0.308992 (SD 0.008261) and ROC-AUC 0.751943 (SD 0.000340).*
+Table 3 reports the corrected three-seed benchmark. Seed 44 is the strongest MLP seed (0.316808 ± 0.007299; pooled OOF 0.317470), then seed 43 (0.305666 ± 0.005558; 0.306855) and seed 42 (0.304151 ± 0.008891; 0.305640). Across the three seed-level five-fold means, Macro-F1 is 0.308875 (sample SD 0.006912), accuracy 0.579065 (SD 0.003454), balanced accuracy 0.308992 (SD 0.008261) and ROC-AUC 0.751943 (SD 0.000340).
 
 
 *Table 3. Corrected three-seed PyTorch MLP benchmark (CPU, 256/128 hidden units, ReLU, dropout 0.30, AdamW, batch size 256, at most 100 epochs, early-stopping patience 12). The same five outer hospital-grouped folds as Part 3 are used; early stopping and epoch selection use three inner grouped folds from each outer-training partition only. Fold SD is sample SD across the five outer folds. Figure 3 shows the per-fold spread for each seed.*
+
+
+| Seed | Mean outer-fold Macro-F1 ± SD | Pooled OOF Macro-F1 | Mean accuracy ± SD | Mean balanced accuracy ± SD | Mean fold ROC-AUC ± SD | Best seed |
+|---|---|---|---|---|---|---|
+| 42 | 0.3042 ± 0.0089 | 0.3056 | 0.5829 ± 0.0103 | 0.3031 ± 0.0087 | 0.7523 ± 0.0101 | No |
+| 43 | 0.3057 ± 0.0056 | 0.3069 | 0.5763 ± 0.0143 | 0.3054 ± 0.0063 | 0.7520 ± 0.0069 | No |
+| 44 | 0.3168 ± 0.0073 | 0.3175 | 0.5780 ± 0.0132 | 0.3184 ± 0.0056 | 0.7516 ± 0.0115 | Yes |
 
 
 *Figure 3. Each MLP seed's five outer-fold Macro-F1 scores with mean ± sample SD. Seed 44 is highest, the three seeds are close, and all three sit below the Elastic Net mean.*
@@ -146,6 +179,20 @@ The PCA and K-means analysis is exploratory and descriptive. It uses only the se
 
 *Table 4. PCA and K-means protocol and results. The primary imputed analysis and the complete-case sensitivity use different preprocessing populations and are not interchangeable. IMMEDR appears only in two post-hoc descriptions and never affects a fitted parameter.*
 
+
+| Item | Detail |
+|---|---|
+| Inputs | The seven engineered numeric measurements only (arrival_minutes, temp_f, pulse_bpm, resp_rate, bp_systolic, bp_diastolic, spo2_pct). Not used: method flags, categorical codes, RFV, HOSPCODE, IMMEDR. |
+| Primary preprocessing | Median imputation then standardisation (Part 1 numeric block without missingness indicators), fitted on the training rows. |
+| Complete-case preprocessing | Rows with all seven measurements observed; scaler and full-rank PCA fitted independently on those rows; no imputer. |
+| Fit partition | Training hospitals of outer fold 0 (8,167 visits, 116 hospitals); the 2,040 held-out visits from 31 hospitals are transformed only. |
+| PCA / K-means settings | Full-rank PCA (7 components), random_state=42; K-means k grid 2-8, n_init=10, random_state=42, Euclidean distance. |
+| k selection rule | Highest mean silhouette on the training partition over all rows, no subsampling; ties at four decimals go to the smaller k. Inertia and Davies-Bouldin are diagnostics only. |
+| Primary result | k = 2, silhouette 0.364289; held-out silhouette 0.363891 |
+| Complete-case result | rule selects k = 4, silhouette 0.180977 on 6975 complete rows; k = 2 silhouette 0.168383 and ARI vs primary −0.018703 |
+| Stability | Rule picks k = 2 in 3 of 5 training partitions and k = 4 in 2; at k = 2 folds 3-4 reproduce the primary fit (ARI 0.98, 0.97) while folds 1-2 give the BP split (ARI -0.01). Across 10 seeds, 9 reproduce the primary partition (ARI >= 0.91). |
+| Interpretive scope | Descriptive only: nothing feeds a model and nothing supports a predictive claim. Both clusters contain every triage level in proportions close to the cohort distribution, so these are cluster descriptions, not patient types or acuity groups. |
+
 The PCA spectrum is flat: PC1 explains 25.5% and PC2 21.8% of training variance (47.3% cumulative), well below what a two-component summary would imply for strongly correlated measurements, and five components are needed to pass 85%. PC1 weights pulse_bpm (+0.51), resp_rate (+0.47) and temp_f (+0.42) against bp_systolic (−0.45) and bp_diastolic (−0.37). The structure carries over to held-out hospitals (44.5% for PC1+PC2 against 47.3%), and PC1 captures 24.6–25.5% across the five training partitions.
 
 Under the pre-declared rule (highest mean silhouette on the training partition, ties at four decimals to the smaller k) the primary fit selects k = 2 with silhouette 0.364289 and held-out silhouette 0.363891. For k ≥ 3 silhouettes lie between 0.16 and 0.20 — weak structure — and from k = 4 upward a cluster of about 26 visits (0.3%) splits off around extreme spo2_pct values, which is an outlier artifact rather than a group. Cluster 0 (86.0% of training visits) has every centroid component within ±0.3 SD of the training mean, while cluster 1 (14.0%) shows elevated pulse_bpm (+1.6 SD), resp_rate (+1.4 SD) and temp_f (+1.2 SD) with lower bp_systolic (−0.5 SD). Both clusters contain every triage level in proportions close to the cohort distribution, so these are descriptions of clusters, not evidence that they separate acuity.
@@ -166,6 +213,16 @@ Across all six completed models RFV13D has the largest mean grouped permutation 
 
 
 *Table 5. RFV13D mean grouped permutation decrease in Macro-F1 and its sample SD across the five outer folds, for each completed model. Descriptive summaries, not tests of differences between models.*
+
+
+| Model | RFV13D mean decrease in Macro-F1 | SD across folds |
+|---|---|---|
+| Random Forest | 0.0630 | 0.0079 |
+| Adaboost | 0.0586 | 0.0142 |
+| Xgboost | 0.0755 | 0.0071 |
+| Ridge Logistic | 0.1071 | 0.0047 |
+| Lasso Logistic | 0.1074 | 0.0045 |
+| Elastic Net Logistic | 0.1076 | 0.0048 |
 
 These are descriptive fold summaries, not tests of differences. Large RFV13D importance does not establish that the retrospective reason code was available at triage, does not resolve the disclosed RFV timing assumption, and does not make RFV a clinically justified triage input. Correlated features can share or mask permutation importance, values can be negative and can vary across held-out hospitals, and the reported fold SD describes one five-fold partition rather than multi-seed or population uncertainty. A parallel descriptive subgroup analysis over two operational/context proxies available in the approved register — patient residence (RESIDNCE) and arrival by ambulance (ARREMS) — reports no significance tests, confidence intervals or fairness metrics; categories with fewer than 30 observations are omitted. For Elastic Net, pooled OOF Macro-F1 ranges roughly 0.30–0.43 across residence categories and 0.30–0.49 across arrival-mode categories. Those variations are descriptive and are not demographic fairness evidence.
 

@@ -16,8 +16,8 @@ def build_content(FIG, REPO, refs):
     h2 = lambda t: O.append(('h2', t))
     p = lambda t: O.append(('p', t))
     b = lambda t: O.append(('b', t))
-    fig = lambda path, cap, w=4.3: O.append(('fig', path, cap, w))
-    tab = lambda path, cap, w=5.35: O.append(('tab', path, cap, w))
+    fig = lambda path, cap, w=6.4: O.append(('fig', path, cap, w))
+    tab = lambda key, cap: O.append(('tab', key, cap))
 
     # ------------------------------------------------------------------ ABSTRACT
     h1('Abstract')
@@ -79,12 +79,13 @@ def build_content(FIG, REPO, refs):
     h1('2. Dataset and preprocessing')
     h2('2.1 Source, cohort and target')
     p('The dataset is the 2022 NHAMCS Emergency Department public-use file (CDC/NCHS). The raw file '
-      'ed2022-stata.dta is 37,720,094 bytes with SHA-256 '
-      '0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2; the loader verifies both size and digest '
-      'before use and refuses to proceed otherwise. The file is git-ignored and excluded from every branch, so no '
+      'ed2022-stata.dta is 37,720,094 bytes; its SHA-256 digest is recorded below, and the loader verifies both '
+      'size and digest before use and refuses to proceed otherwise. The file is git-ignored and excluded from '
+      'every branch, so no '
       'patient-level record is redistributed; only derived aggregate metrics, figures and metadata are committed. '
       'Table 1 records the verified dataset identity and problem framing.')
-    tab(FIG / 't1_dataset.png', 'Table 1. Dataset and problem framing. The raw file is obtained separately from the '
+    O.append(('sha', 'SHA-256: 0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2'))
+    tab('t1', 'Table 1. Dataset and problem framing. The raw file is obtained separately from the '
                                 'official CDC/NCHS source and verified by size and SHA-256 before use; it is not '
                                 'redistributed in this repository.')
     p('Of the 16,025 raw rows, 10,207 visits (63.68%) form the eligible cohort across 147 hospitals. The 5,818 '
@@ -197,7 +198,7 @@ def build_content(FIG, REPO, refs):
       'The three regularised linear models are separated by less than 0.0005 on both statistics; the pre-declared '
       'tie-breaker is pooled OOF Macro-F1 and no tie occurs at stored precision, so Elastic Net is declared first. '
       'In practical terms the three are tied.')
-    tab(FIG / 't5_part3_full.png', 'Table 2. Part 3 full-condition ranking by mean outer-fold Macro-F1, with pooled '
+    tab('t2', 'Table 2. Part 3 full-condition ranking by mean outer-fold Macro-F1, with pooled '
                                    'OOF Macro-F1 shown separately. The leader is fixed by mean outer-fold Macro-F1 '
                                    'with pooled OOF as the pre-declared tie-breaker; no tie occurs at stored '
                                    'precision. Fold SD is a within-partition descriptive spread, not a multi-seed '
@@ -210,9 +211,9 @@ def build_content(FIG, REPO, refs):
       'containing a high-cardinality one-hot block, where well-regularised linear models are competitive with tree '
       'ensembles. That is a plausible reading, not a causal finding. Figure 2 shows the fold means with '
       'their sample-SD error bars.')
-    fig(REPO / 'reports/part3_consolidation/part3_macro_f1_comparison.png',
-        'Figure 2. Part 3 full-condition Macro-F1 by model (outer-fold mean with sample-SD error bars). The three '
-        'regularised logistic models form a tight leading cluster, separated from Random Forest and XGBoost.')
+    fig(FIG / 'fig_part3_comparison.png',
+        'Figure 2. Part 3 Macro-F1 by model (outer-fold mean with sample-SD error bars). The three regularised '
+        'logistic models form a tight leading cluster, separated from Random Forest and XGBoost.', 6.1)
     p('Because RFV is the strongest signal in the file, the no-RFV condition is the honest test of how much '
       'performance depends on it. Only Random Forest has an evaluated no-RFV run, at 0.2778 ± 0.0130 (pooled 0.2795), '
       'which is 0.0557 below its full-condition mean — the removal penalty is substantial. AdaBoost, XGBoost and the '
@@ -223,15 +224,15 @@ def build_content(FIG, REPO, refs):
       'pooled OOF 0.317470), then seed 43 (0.305666 ± 0.005558; 0.306855) and seed 42 (0.304151 ± 0.008891; '
       '0.305640). Across the three seed-level five-fold means, Macro-F1 is 0.308875 (sample SD 0.006912), accuracy '
       '0.579065 (SD 0.003454), balanced accuracy 0.308992 (SD 0.008261) and ROC-AUC 0.751943 (SD 0.000340).')
-    tab(FIG / 't7_mlp_seeds.png', 'Table 3. Corrected three-seed PyTorch MLP benchmark (CPU, 256/128 hidden units, '
+    tab('t3', 'Table 3. Corrected three-seed PyTorch MLP benchmark (CPU, 256/128 hidden units, '
                                    'ReLU, dropout 0.30, AdamW, batch size 256, at most 100 epochs, early-stopping '
                                    'patience 12). The same five outer hospital-grouped folds as Part 3 are used; '
                                    'early stopping and epoch selection use three inner grouped folds from each '
                                    'outer-training partition only. Fold SD is sample SD across the five outer folds. Figure 3 shows the '
                                    'per-fold spread for each seed.')
-    fig(REPO / 'reports/issue19_comparison/figures/fig02_mlp_seed_macro_f1.png',
-        'Figure 3. Each MLP seed\'s five outer-fold Macro-F1 scores with mean ± sample SD. Seed 44 is highest, the '
-        'three seeds are close, and all three sit below the Elastic Net mean.')
+    fig(FIG / 'fig_mlp_seeds.png',
+        "Figure 3. Each MLP seed's five outer-fold Macro-F1 scores with mean ± sample SD. Seed 44 is highest, "
+        "the three seeds are close, and all three sit below the Elastic Net mean.", 6.0)
     p('The MLP does not close the gap to the Part 3 leader. Pairing on outer fold, all fifteen observed differences '
       '(MLP minus Elastic Net) are negative: the MLP is lower in all five folds for every seed. The mean paired '
       'difference is −0.044794 (SD 0.017931) for seed 42, −0.043279 (SD 0.013382) for seed 43 and −0.032137 '
@@ -260,7 +261,7 @@ def build_content(FIG, REPO, refs):
       'hospitals. A complete-case analysis instead keeps only rows with all seven measurements observed and fits a '
       'scaler and full-rank PCA independently on those 6,975 rows. The two analyses use different preprocessing '
       'populations and are not interchangeable. Table 4 records the protocol and the headline results.')
-    tab(FIG / 't9_pca_km.png', 'Table 4. PCA and K-means protocol and results. The primary imputed analysis and the '
+    tab('t4', 'Table 4. PCA and K-means protocol and results. The primary imputed analysis and the '
                                 'complete-case sensitivity use different preprocessing populations and are not '
                                 'interchangeable. IMMEDR appears only in two post-hoc descriptions and never affects '
                                 'a fitted parameter.')
@@ -303,7 +304,7 @@ def build_content(FIG, REPO, refs):
       'pred_contribs and is grouped from transformed columns back to raw sources; these are grouped raw-margin '
       'contributions, not probabilities, and are not numerically comparable with Macro-F1 permutation importance. '
       'Figure 4 shows the leading source groups across the six completed models.')
-    fig(REPO / 'reports/interpretability/permutation_importance.png',
+    fig(FIG / 'fig_permutation_importance.png',
         'Figure 4. Top raw NHAMCS source groups by mean grouped permutation importance across the six completed '
         'models. RFV13D dominates for every model.')
     p('Across all six completed models RFV13D has the largest mean grouped permutation decrease. For the linear '
@@ -312,7 +313,7 @@ def build_content(FIG, REPO, refs):
       '0.0079, AdaBoost 0.0586 ± 0.0142). Table 5 records these values. XGBoost TreeSHAP agrees on the leading '
       'source (RFV13D 0.1779 ± 0.0093), followed by arrival mode (ARREMS 0.1451 ± 0.0533) and visit month (VMONTH '
       '0.0746 ± 0.0106).')
-    tab(FIG / 't10_rfv13d.png', 'Table 5. RFV13D mean grouped permutation decrease in Macro-F1 and its sample SD '
+    tab('t5', 'Table 5. RFV13D mean grouped permutation decrease in Macro-F1 and its sample SD '
                                 'across the five outer folds, for each completed model. Descriptive summaries, not '
                                 'tests of differences between models.')
     p('These are descriptive fold summaries, not tests of differences. Large RFV13D importance does not establish that '
