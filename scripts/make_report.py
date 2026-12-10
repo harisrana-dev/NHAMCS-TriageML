@@ -54,98 +54,24 @@ REPO = Path(r"C:\Projects\NHAMCS-TriageML")
 OUT = REPO / "reports"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# ---------- LaTeX-style table image generator ----------
+# ---------- Report figure style ----------
+# Figures are regenerated at report scale (roughly 6.4 in wide) so that text
+# inside them survives placement in the document. Tables are NOT rendered as
+# images: they are built as native DOCX tables by add_docx_table().
 plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["Cambria", "Times New Roman", "DejaVu Serif"],
-    "font.size": 8.5,
+    "font.size": 8.0,
+    "axes.titlesize": 8.5,
+    "axes.labelsize": 8.0,
+    "xtick.labelsize": 7.0,
+    "ytick.labelsize": 7.0,
+    "legend.fontsize": 7.0,
     "axes.edgecolor": "#444444",
-    "figure.dpi": 200,
+    "savefig.dpi": 320,
 })
-LABEL_FONT = 8
-CELL_FONT = 8
 
-def _font(name):
-    for cand in [name, name.replace(" ", ""), "DejaVu Serif"]:
-        try:
-            return fm.FontProperties(fname=fm.findfont(fm.FontProperties(family=cand, style="normal")))
-        except Exception:
-            continue
-    return fm.FontProperties(family="serif")
-
-def save_table_image(df, caption, dest, col_widths=None, highlight_rows=None,
-                     highlight_color="#e8f0fe", header_color="#1f3b73",
-                     highlight_cols=None):
-    """Render a DataFrame as a clean academic table image. highlight_rows: set of row indices."""
-    ncol = len(df.columns)
-    nrow = len(df)
-    # Estimate row heights
-    fig_w = 6.5
-    has_cap = bool(caption)
-    fig_h = max(1.4, 0.30 * (nrow + 1) + (0.55 if has_cap else 0.12))
-    fig, ax = plt.subplots(figsize=(fig_w, fig_h))
-    ax.set_xlim(0, fig_w)
-    ax.set_ylim(0, fig_h)
-    ax.axis("off")
-    header_color = header_color
-    highlight_color = highlight_color
-
-    col_w_total = fig_w
-    if col_widths is None:
-        col_w = col_w_total / ncol
-    else:
-        col_w = [w / sum(col_widths) * col_w_total for w in col_widths]
-
-    x = 0.0
-    row_h = 0.30
-
-    def draw_cell(text, x, y, w, h, is_header=False, hl=False, align="left", fontsize=CELL_FONT, weight="normal"):
-        txt = str(text)
-        color = "#111111"
-        fc = header_color if is_header else ("#ffffff" if not hl else highlight_color)
-        ec = "#444444"
-        # background
-        rect = plt.Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=0.6, zorder=1)
-        ax.add_patch(rect)
-        # text color
-        if is_header:
-            color = "#ffffff"
-        tx = x + 0.02
-        if align == "center":
-            tx = x + w / 2
-        elif align == "right":
-            tx = x + w - 0.03
-        ax.text(tx, y + h / 2, txt, ha=align, va="center",
-                fontsize=fontsize, color=color, zorder=2,
-                fontproperties=_font("Cambria"), weight=weight)
-
-    # header
-    for j, col in enumerate(df.columns):
-        draw_cell(col, x, fig_h - row_h, col_w[j], row_h, is_header=True, align=("left" if j == 0 else "center"), fontsize=LABEL_FONT, weight="bold")
-        x += col_w[j]
-    # rows
-    for i, (_, row) in enumerate(df.iterrows()):
-        y = fig_h - (i + 2) * row_h + 0.03
-        hl = highlight_rows is not None and i in highlight_rows
-        x = 0.0
-        for j, col in enumerate(df.columns):
-            val = row[col]
-            txt = f"{val:,.4f}" if isinstance(val, float) else str(val)
-            align = "left" if j == 0 else "center"
-            if isinstance(val, float):
-                txt = f"{val:.4f}"
-            draw_cell(txt, x, y, col_w[j], row_h - 0.02, hl=hl, align=align, fontsize=CELL_FONT)
-            x += col_w[j]
-    # caption (only when supplied; the DOCX/PDF adds its own caption)
-    if has_cap:
-        ax.text(0.0, 0.12, caption, ha="left", va="center", fontsize=7.5, style="italic",
-                color="#333333", fontproperties=_font("Cambria"))
-    plt.tight_layout(pad=0.3)
-    fig.savefig(dest, dpi=200, bbox_inches="tight", pad_inches=0.05, facecolor="white")
-    plt.close(fig)
-    return dest
-
-print("image helpers ready")
+print("figure helpers ready")
 
 # ============================================================
 # DATA LOAD + VERIFICATION (single source of truth)
@@ -288,8 +214,30 @@ def scale_image_to_width(img_path, target_width_in):
 
 print("FIGURE DIR READY:", FIG)
 
+# ---------- Table specifications (native DOCX tables) ----------
+# Each spec is (DataFrame, column widths in inches summing to the 6.5 in text
+# width, per-column alignment). Widths are deliberate, not autofit.
+TABLE_SPECS = {}
+
+def _minus(value, digits=6):
+    """Format with a true minus sign (U+2212) so Word cannot break the number
+    after a hyphen at a line end."""
+    return f"{value:.{digits}f}".replace("-", chr(0x2212))
+
+def register_table(key, df, widths, align, font=8.0, highlight=()):
+    assert abs(sum(widths) - 6.5) < 1e-6, (key, sum(widths))
+    assert len(widths) == len(df.columns) == len(align), key
+    TABLE_SPECS[key] = {
+        "df": df,
+        "widths": widths,
+        "align": align,
+        "font": font,
+        "highlight": set(highlight),
+    }
+    return df
+
 # ---------- Table 1: Dataset overview ----------
-def make_table_dataset():
+def table_dataset():
     rows = [
         ("Source", "2022 NHAMCS Emergency Department public-use dataset (CDC/NCHS)"),
         ("Raw file", "ed2022-stata.dta, 37,720,094 bytes; not redistributed in this repository"),
@@ -302,80 +250,14 @@ def make_table_dataset():
         ("Baselines", "Majority-class Macro-F1 floor 0.1374; majority-class accuracy floor 0.5232"),
     ]
     df = pd.DataFrame(rows, columns=["Property", "Value"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t1_dataset.png",
-        col_widths=[1.35, 5.15],
+    return register_table(
+        "t1", df,
+        widths=[1.40, 5.10],
+        align=["left", "left"],
     )
 
-# ---------- Table 2: Feature register ----------
-def make_table_features():
-    blocks = [
-        ("Numeric measurements (7)", "arrival_minutes, temp_f, pulse_bpm, resp_rate, bp_systolic, bp_diastolic, spo2_pct",
-         "ARRTIME, TEMPF, PULSE, RESPR, BPSYS, BPDIAS, POPCT"),
-        ("Binary method flags (2)", "pulse_measured_by_doppler, bp_diastolic_palpated_or_doppler",
-         "PULSE (Doppler/palpation provenance), BPDIAS (Doppler/palpation provenance)"),
-        ("Low-cardinality categoricals (6)", "visit_month, visit_day_of_week, patient_residence, arrival_by_ambulance, interfacility_transfer, seen_in_this_ed_within_72h",
-         "VMONTH, VDAYR, RESIDNCE, ARREMS, AMBTRANSFER, SEEN72"),
-        ("Reason-for-visit, 4-digit (5)", "rfv1_broad_category, rfv2_broad_category, rfv3_broad_category, rfv4_broad_category, rfv5_broad_category",
-         "RFV13D, RFV23D, RFV33D, RFV43D, RFV53D"),
-    ]
-    df = pd.DataFrame(blocks, columns=["Block", "Engineered columns (20 total)", "Raw source variables (18)"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t2_features.png",
-        col_widths=[1.7, 2.5, 2.3],
-    )
-
-# ---------- Table 3: Preprocessing pipeline ----------
-def make_table_pipeline():
-    blocks = [
-        ("Numeric (7)", "median imputer, missingness indicator -> standard scaler", "Fitted on training fold only; unknown values are not treated as zero. Imputation carries a flagged structure effect (see Discussion).", "Imputed BP visits share one standardised BP value; this partly drives the k=2 cluster (PCA/K-means).",
-         "NotFittedError before fit; train-only fit produces different scaler means and category counts than a full-data fit; holdout matrix is finite and was never fitted on."),
-        ("Binary flags (2)", "passthrough, unscaled", "Method provenance for pulse and diastolic BP; kept unscaled so the binary flag does not become an outlier after scaling.", "Doppler flag is rare (0.37% positive); rare positives can become outliers after scaling.", "Passthrough preserves the flag without leaking scaling moments."),
-        ("Low-cardinality categorical (6)", "constant imputer -> one-hot encoding", "Constant imputer for structurally absent codes (e.g. AMBTRANSFER=-7 is structural, not missing).", "Constant imputer is category-neutral; no value is imputed as a surrogate for an unknown observation.", "Vocabulary fitted inside each training fold only."),
-        ("RFV categorical (5)", "constant imputer -> one-hot, min_frequency=10, handle_unknown='infrequent_if_exist'", "4-digit reason-for-visit codes retained under a disclosed assumption; rare categories folded into 'infrequent'.", "RFV reaches Cramer's V 0.41-0.51, the strongest signal in the file; the audit flags a 2.4% recoding error rate and retrospective assignment.",
-         "Rare-category threshold and unknown handling are fitted inside each training fold; the register documents the assumption and counter-evidence explicitly."),
-    ]
-    df = pd.DataFrame(blocks, columns=["Block", "Steps", "Fitting rule", "Known limitation / honest note", "Leakage-proof evidence"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t3_pipeline.png",
-        col_widths=[1.15, 1.6, 1.25, 1.45, 1.05],
-    )
-
-print("TABLE 1-3 GENERATORS READY")
-
-# ---------- Table 4: Part 2 baseline results ----------
-def make_table_part2():
-    df = pd.DataFrame([
-        ("Dummy (most frequent)", "full", 0.1374, 0.0008, 0.5232, 0.0045, "Majority-class floor by construction; ROC-AUC not applicable under the protocol.",
-         "1374", "0.1374", "5"),
-        ("GaussianNB", "full", 0.1585, 0.0069, 0.1626, 0.0074, "Class-3 recall 0.0502; strongly RFV-sensitive; no-RFV collapses to 0.0987.",
-         "1585", "0.1585", "5"),
-        ("Decision Tree (Gini)", "full", 0.2799, 0.0198, 0.4627, 0.0075, "Accuracy below the 0.5232 majority-class floor; hand-worked Gini split documented in Part 2.",
-         "2800", "0.2800", "5"),
-        ("Decision Tree (Gini)", "no-rfv", 0.2456, 0.0151, 0.4013, 0.0095, "Removing RFV lowers tree Macro-F1; RFV is the strongest signal in the file.",
-         "2450", "0.2450", "5"),
-        ("GaussianNB", "no-rfv", 0.0987, 0.0507, 0.1151, 0.0731, "Highly unstable without RFV; not a robust baseline.",
-         "1106", "0.1106", "5"),
-        ("Dummy (most frequent)", "no-rfv", 0.1374, 0.0008, 0.5232, 0.0045, "Unchanged: majority-class baseline does not depend on features.",
-         "1374", "0.1374", "5"),
-    ], columns=["Model", "Condition", "Mean Macro-F1", "SD", "Mean accuracy", "Acc. SD",
-                "Note", "Pooled OOF Macro-F1", "Pooled OOF accuracy", "n folds"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t4_part2.png",
-        col_widths=[1.25, 0.6, 0.7, 0.5, 0.7, 0.55, 1.85, 0.7, 0.7, 0.45],
-        highlight_rows={0, 2},
-    )
-
-# ---------- Table 5: Part 3 full-condition ranking ----------
-def make_table_part3_full():
+# ---------- Table 2: Part 3 full-condition ranking ----------
+def table_part3_full():
     full = REPORT3[REPORT3.condition == "full"].copy()
     full = full.sort_values("full_condition_rank")
     rows = []
@@ -383,108 +265,77 @@ def make_table_part3_full():
         label = r.model_label
         note = ""
         if r.model == "elastic_net_logistic":
-            note = "Highest full-condition mean outer-fold Macro-F1; pooled OOF tie-breaker confirms no tie at stored precision. Descriptive leader, not a significance claim."
+            note = "Highest mean; pooled OOF tie-breaker confirms no tie."
         elif r.model == "lasso_logistic":
-            note = "L1 regularisation; near-Indentical mean to Ridge and Elastic Net on this dataset."
+            note = "Near-identical to Ridge and Elastic Net."
         elif r.model == "ridge_logistic":
-            note = "L2 regularisation; effectively tied with Lasso and Elastic Net."
+            note = "Effectively tied with Lasso and Elastic Net."
         elif r.model == "random_forest":
-            note = "Only Part 3 model with an evaluated no-RFV run; won the pre-declared RF/AdaBoost family selection by mean best inner-CV Macro-F1."
+            note = "Only Part 3 model with an evaluated no-RFV run."
         elif r.model == "xgboost":
             note = "Full condition only; no-RFV was not run."
         elif r.model == "decision_tree_gini":
-            note = "Hand-worked Gini split documented in Part 2; no hyperparameter tuning."
+            note = "Hand-worked Gini split in Part 2."
         elif r.model == "adaboost":
-            note = "Full condition only; no-RFV was not run (Random Forest won the family selection)."
+            note = "Full condition only."
         elif r.model == "gaussian_nb":
-            note = "Part 2 baseline; class-3 recall weak (0.0502); no-RFV even weaker."
+            note = "Part 2 baseline; weak class-3 recall."
         elif r.model == "dummy_most_frequent":
             note = "Majority-class baseline by construction."
+        runtime = (
+            r.environment_provenance.split(";")[0].strip()
+            if isinstance(r.environment_provenance, str)
+            else ""
+        )
+        if r.model == "decision_tree_gini":
+            runtime = "Notebook 3.13.5"
+        elif r.model == "gaussian_nb":
+            runtime = "Notebook 3.13.5"
+        elif r.model == "dummy_most_frequent":
+            runtime = "Notebook 3.13.5"
         rows.append((int(r.full_condition_rank), label, f"{r.fold_macro_f1_mean:.4f}",
                      f"{r.fold_macro_f1_sd:.4f}", f"{r.pooled_oof_macro_f1:.4f}",
-                     note, r.environment_provenance.split(";")[0].strip() if isinstance(r.environment_provenance, str) else ""))
-    df = pd.DataFrame(rows, columns=["Rank", "Model", "Mean outer-fold Macro-F1", "SD across folds",
-                                      "Pooled OOF Macro-F1", "Note", "Historical environment"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t5_part3_full.png",
-        col_widths=[0.45, 1.6, 1.0, 0.65, 0.85, 1.6, 0.95],
-        highlight_rows={0},
+                     note, runtime))
+    df = pd.DataFrame(rows, columns=["Rank", "Model", "Mean outer-fold Macro-F1", "SD",
+                                     "Pooled OOF Macro-F1", "Note", "Runtime"])
+    return register_table(
+        "t2", df,
+        widths=[0.42, 1.24, 0.80, 0.50, 0.72, 1.94, 0.88],
+        align=["center", "left", "right", "right", "right", "left", "left"],
+        font=7.8,
+        highlight={0},
     )
 
-# ---------- Table 6: Part 3 no-RFV availability ----------
-def make_table_part3_norfv():
-    full = REPORT3[REPORT3.condition == "full"].copy()
-    nr = REPORT3[REPORT3.condition == "no_rfv"].copy()
-    rows = []
-    for _, r in full.iterrows():
-        label = r.model_label
-        nr_row = nr[nr.model == r.model]
-        if len(nr_row) == 0 or nr_row.iloc[0].status == "not_evaluated":
-            status = "Not evaluated"
-            mean = "-"
-            sd = "-"
-            note = "No no-RFV run was made for this model."
-        else:
-            status = "Evaluated"
-            mean = f"{float(nr_row.iloc[0].fold_macro_f1_mean):.4f}"
-            sd = f"{float(nr_row.iloc[0].fold_macro_f1_sd):.4f}"
-            note = "Evaluated in both conditions; only available no-RFV Part 3 result for the ensemble family."
-        rows.append((label, status, mean, sd, note))
-    df = pd.DataFrame(rows, columns=["Model", "No-RFV status", "Mean Macro-F1 (no-RFV)", "SD (no-RFV)", "Note"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t6_part3_norfv.png",
-        col_widths=[1.8, 1.0, 1.1, 0.7, 1.9],
-        highlight_rows={2},
-    )
-
-# ---------- Table 7: MLP seed results ----------
-def make_table_mlp_seeds():
+# ---------- Table 3: MLP seed results ----------
+def table_mlp_seeds():
     rows = []
     for _, r in MLP_SUMM.iterrows():
         seed = int(r.seed)
         poof = MLP_POOF[MLP_POOF.seed.astype(str) == str(seed)].iloc[0]
         rows.append((
             seed,
-            f"{r.macro_f1_mean:.4f} +/- {r.macro_f1_std:.4f}",
+            f"{r.macro_f1_mean:.4f} \u00b1 {r.macro_f1_std:.4f}",
             f"{float(poof.macro_f1):.4f}",
-            f"{r.accuracy_mean:.4f} +/- {r.accuracy_std:.4f}",
-            f"{r.balanced_accuracy_mean:.4f} +/- {r.balanced_accuracy_std:.4f}",
-            f"{r.roc_auc_mean:.4f} +/- {r.roc_auc_std:.4f}",
+            f"{r.accuracy_mean:.4f} \u00b1 {r.accuracy_std:.4f}",
+            f"{r.balanced_accuracy_mean:.4f} \u00b1 {r.balanced_accuracy_std:.4f}",
+            f"{r.roc_auc_mean:.4f} \u00b1 {r.roc_auc_std:.4f}",
             "Yes" if seed == 44 else "No",
         ))
-    df = pd.DataFrame(rows, columns=["Seed", "Mean outer-fold Macro-F1 +/- SD", "Pooled OOF Macro-F1",
-                                      "Mean accuracy +/- SD", "Mean balanced accuracy +/- SD",
-                                      "Mean fold ROC-AUC +/- SD", "Best MLP seed?"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t7_mlp_seeds.png",
-        col_widths=[0.5, 1.3, 1.1, 1.3, 1.4, 1.4, 0.7],
-        highlight_rows={2},
+    df = pd.DataFrame(rows, columns=[
+        "Seed", "Mean outer-fold Macro-F1 \u00b1 SD", "Pooled OOF Macro-F1",
+        "Mean accuracy \u00b1 SD", "Mean balanced accuracy \u00b1 SD",
+        "Mean fold ROC-AUC \u00b1 SD", "Best seed",
+    ])
+    return register_table(
+        "t3", df,
+        widths=[0.46, 1.34, 0.80, 1.10, 1.14, 1.02, 0.64],
+        align=["center", "center", "center", "center", "center", "center", "center"],
+        font=7.8,
+        highlight={2},
     )
 
-# ---------- Table 8: Paired MLP vs Elastic Net ----------
-def make_table_paired():
-    df = pd.DataFrame([
-        (42, "-0.044794 +/- 0.017931", "0 / 5", "5 / 5"),
-        (43, "-0.043279 +/- 0.013382", "0 / 5", "5 / 5"),
-        (44, "-0.032137 +/- 0.016165", "0 / 5", "5 / 5"),
-    ], columns=["MLP seed", "Mean paired difference (MLP - Elastic Net) +/- SD",
-                "Folds where MLP higher", "Folds where Elastic Net higher"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t8_paired.png",
-        col_widths=[0.6, 2.4, 1.2, 1.2],
-        highlight_rows={0, 1, 2},
-    )
-
-# ---------- Table 9: PCA / K-means ----------
-def make_table_pca_km():
+# ---------- Table 4: PCA / K-means protocol ----------
+def table_pca_km():
     df = pd.DataFrame([
         ("Inputs", "The seven engineered numeric measurements only (arrival_minutes, temp_f, pulse_bpm, resp_rate, bp_systolic, bp_diastolic, spo2_pct). Not used: method flags, categorical codes, RFV, HOSPCODE, IMMEDR."),
         ("Primary preprocessing", "Median imputation then standardisation (Part 1 numeric block without missingness indicators), fitted on the training rows."),
@@ -493,19 +344,154 @@ def make_table_pca_km():
         ("PCA / K-means settings", "Full-rank PCA (7 components), random_state=42; K-means k grid 2-8, n_init=10, random_state=42, Euclidean distance."),
         ("k selection rule", "Highest mean silhouette on the training partition over all rows, no subsampling; ties at four decimals go to the smaller k. Inertia and Davies-Bouldin are diagnostics only."),
         ("Primary result", f"k = 2, silhouette {ks2:.6f}; held-out silhouette {float(KMSEL.iloc[0].heldout_silhouette):.6f}"),
-        ("Complete-case result", f"rule selects k = {cck}, silhouette {cck4:.6f} on {ccrows} complete rows; k = 2 silhouette 0.168383 and ARI vs primary {ccari:.6f}"),
+        ("Complete-case result", f"rule selects k = {cck}, silhouette {cck4:.6f} on {ccrows} complete rows; k = 2 silhouette 0.168383 and ARI vs primary {_minus(ccari)}"),
         ("Stability", "Rule picks k = 2 in 3 of 5 training partitions and k = 4 in 2; at k = 2 folds 3-4 reproduce the primary fit (ARI 0.98, 0.97) while folds 1-2 give the BP split (ARI -0.01). Across 10 seeds, 9 reproduce the primary partition (ARI >= 0.91)."),
         ("Interpretive scope", "Descriptive only: nothing feeds a model and nothing supports a predictive claim. Both clusters contain every triage level in proportions close to the cohort distribution, so these are cluster descriptions, not patient types or acuity groups."),
     ], columns=["Item", "Detail"])
-    return save_table_image(
-        df,
-        "",
-        FIG / "t9_pca_km.png",
-        col_widths=[1.35, 5.15],
-        highlight_rows={6, 7},
+    return register_table(
+        "t4", df,
+        widths=[1.34, 5.16],
+        align=["left", "left"],
+        font=7.8,
+        highlight={6, 7},
     )
 
-print("TABLES 4-9 GENERATORS READY")
+# ---------- Table 5: RFV13D grouped permutation importance ----------
+def table_rfv13d():
+    rfv_rows = []
+    for m in ['random_forest', 'adaboost', 'xgboost', 'ridge_logistic',
+              'lasso_logistic', 'elastic_net_logistic']:
+        r = PI[(PI.model == m) & (PI.raw_source == 'RFV13D')].iloc[0]
+        rfv_rows.append((m.replace('_', ' ').title(),
+                         f"{float(r.mean_importance):.4f}",
+                         f"{float(r.sd_across_folds):.4f}"))
+    df = pd.DataFrame(rfv_rows, columns=[
+        "Model", "RFV13D mean decrease in Macro-F1", "SD across folds"])
+    return register_table(
+        "t5", df,
+        widths=[2.30, 2.70, 1.50],
+        align=["left", "right", "right"],
+        font=8.0,
+        highlight={5},
+    )
+
+print("TABLE SPECS READY")
+
+# ---------- Report-scale figure regeneration ----------
+# Two source figures were authored at 17 in and 18 in wide. Scaling those down
+# to the report text width reduced every label to roughly 2-3 pt. They are
+# re-rendered here from the same committed CSV artifacts at report scale; the
+# original artifacts are left untouched.
+PART3_ORDER = (
+    "dummy_most_frequent", "gaussian_nb", "decision_tree_gini", "random_forest",
+    "adaboost", "xgboost", "ridge_logistic", "lasso_logistic",
+    "elastic_net_logistic",
+)
+PART3_COLORS = {
+    "dummy_most_frequent": "#7f7f7f", "gaussian_nb": "#4e79a7",
+    "decision_tree_gini": "#59a14f", "random_forest": "#76b7b2",
+    "adaboost": "#edc948", "xgboost": "#f28e2b",
+    "ridge_logistic": "#af7aa1", "lasso_logistic": "#b07aa1",
+    "elastic_net_logistic": "#9c6ade",
+}
+
+def make_fig_part3_comparison():
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.75), sharex=True)
+    for ax, condition in zip(axes, ("full", "no_rfv")):
+        sub = REPORT3[(REPORT3.condition == condition)
+                      & (REPORT3.status == "evaluated")].copy()
+        sub["_order"] = sub.model.map({m: i for i, m in enumerate(PART3_ORDER)})
+        sub = sub.sort_values("_order")
+        positions = np.arange(len(sub))
+        ax.barh(
+            positions, sub.fold_macro_f1_mean, xerr=sub.fold_macro_f1_sd,
+            color=[PART3_COLORS[m] for m in sub.model], edgecolor="white",
+            linewidth=0.6, height=0.72, capsize=2,
+            error_kw={"elinewidth": 0.8, "ecolor": "#333333"},
+        )
+        ax.set_yticks(positions, sub.model_label)
+        ax.invert_yaxis()
+        ax.set_title(
+            "Full feature set (20 columns)" if condition == "full"
+            else "No-RFV (15 columns; available runs)",
+            fontsize=7.5,
+        )
+        ax.set_xlabel("Mean outer-fold Macro-F1 ± sample SD", fontsize=7)
+        ax.set_xlim(0, 0.42)
+        ax.grid(axis="x", color="#dddddd", linewidth=0.6)
+        ax.set_axisbelow(True)
+        for position, mean, sd in zip(positions, sub.fold_macro_f1_mean,
+                                      sub.fold_macro_f1_sd):
+            ax.text(mean + sd + 0.008, position, f"{mean:.3f}",
+                    va="center", fontsize=5.8)
+    fig.tight_layout(pad=0.4)
+    dest = FIG / "fig_part3_comparison.png"
+    fig.savefig(dest, dpi=320, bbox_inches="tight", pad_inches=0.03,
+                facecolor="white")
+    plt.close(fig)
+    return dest
+
+def make_fig_permutation_importance():
+    models = ["random_forest", "adaboost", "xgboost",
+              "ridge_logistic", "lasso_logistic", "elastic_net_logistic"]
+    fig, axes = plt.subplots(2, 3, figsize=(6.5, 5.2))
+    for ax, model in zip(axes.flat, models):
+        sub = PI[PI.model == model].nlargest(8, "mean_importance")
+        sub = sub.sort_values("mean_importance")
+        ax.barh(sub.raw_source, sub.mean_importance,
+                xerr=sub.sd_across_folds, color="#4776a8", height=0.7,
+                error_kw={"elinewidth": 0.7, "ecolor": "#333333", "capsize": 1.5})
+        ax.axvline(0, color="black", linewidth=0.6)
+        ax.set_title(model.replace("_", " ").title(), fontsize=7.5)
+        ax.tick_params(labelsize=6.2)
+        ax.grid(axis="x", color="#e6e6e6", linewidth=0.5)
+        ax.set_axisbelow(True)
+    fig.supxlabel(
+        "Decrease in held-out Macro-F1 after grouped permutation",
+        fontsize=7,
+    )
+    fig.tight_layout(pad=0.3, rect=(0, 0.03, 1, 1))
+    dest = FIG / "fig_permutation_importance.png"
+    fig.savefig(dest, dpi=320, bbox_inches="tight", pad_inches=0.03,
+                facecolor="white")
+    plt.close(fig)
+    return dest
+
+def make_fig_mlp_seeds():
+    """The committed artifact was drawn on a 0-0.5 axis, which flattens the three
+    seed means (0.304-0.317) into a corner. Redraw from the same fold-level CSV,
+    zoomed to the observed range, so the per-fold spread is actually visible."""
+    folds = pd.read_csv(REPO / "reports/issue19_comparison/paired_fold_comparison.csv")
+    summ = pd.read_csv(REPO / "reports/issue19_comparison/mlp_seed_summary.csv")
+    seeds = [42, 43, 44]
+    offsets = [-0.18, -0.09, 0.0, 0.09, 0.18]
+    fig, ax = plt.subplots(figsize=(6.3, 2.5))
+    for i, seed in enumerate(seeds):
+        sub = folds[folds.seed == seed].sort_values("fold")
+        xs = i + np.array(offsets[:len(sub)])
+        ax.scatter(xs, sub.mlp_macro_f1, s=16, color="#4C72B0", alpha=0.85,
+                   zorder=3, label="Outer-fold score" if i == 0 else None)
+        row = summ[summ.seed == seed].iloc[0]
+        ax.errorbar([i], [row.macro_f1_mean_outer_fold],
+                    yerr=[row.macro_f1_sd_outer_fold], fmt="o", ms=6,
+                    color="#C44E52", capsize=3, zorder=4,
+                    label="Mean ± sample SD" if i == 0 else None)
+    ax.set_xticks(range(len(seeds)), [f"Seed {seed}" for seed in seeds])
+    ax.set_ylabel("Macro-F1")
+    ax.set_ylim(0.28, 0.335)
+    ax.grid(axis="y", color="#e6e6e6", linewidth=0.5)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2,
+              frameon=False, fontsize=6.5, handletextpad=0.4, columnspacing=1.2)
+    fig.tight_layout(pad=0.3)
+    dest = FIG / "fig_mlp_seeds.png"
+    fig.savefig(dest, dpi=320, bbox_inches="tight", pad_inches=0.03,
+                facecolor="white")
+    plt.close(fig)
+    return dest
+
+print("REPORT FIGURE BUILDERS READY")
+
 
 # ============================================================
 # DOCX REPORT ASSEMBLY
@@ -551,12 +537,12 @@ def style_run(run, size=11, bold=False, italic=False, color=None, font='Cambria'
     if color is not None:
         run.font.color.rgb = RGBColor(*color)
 
-def add_body(doc, text, size=10.5, space_after=5, first_line_indent=None, justify=True):
+def add_body(doc, text, size=10.5, space_after=4, space_before=0, first_line_indent=None, justify=True):
     p = doc.add_paragraph()
     pf = p.paragraph_format
     pf.space_after = Pt(space_after)
-    pf.space_before = Pt(0)
-    pf.line_spacing = 1.05
+    pf.space_before = Pt(space_before)
+    pf.line_spacing = 1.0
     if first_line_indent is not None:
         pf.first_line_indent = Inches(first_line_indent)
     if justify:
@@ -568,7 +554,7 @@ def add_body(doc, text, size=10.5, space_after=5, first_line_indent=None, justif
 def add_heading(doc, text, level=1):
     p = doc.add_paragraph()
     pf = p.paragraph_format
-    pf.space_before = Pt(9 if level == 1 else 6)
+    pf.space_before = Pt(7 if level == 1 else 5)
     pf.space_after = Pt(2)
     pf.keep_with_next = True
     r = p.add_run(text)
@@ -580,15 +566,22 @@ def add_heading(doc, text, level=1):
         style_run(r, size=11, bold=True, color=(0x33, 0x33, 0x33))
     return p
 
-MAX_FIG_W = 4.25
-MAX_TAB_W = 5.35
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+
+TEXT_W = 6.5
+MAX_FIG_W = 6.4
+ALIGN_MAP = {
+    "left": WD_ALIGN_PARAGRAPH.LEFT,
+    "right": WD_ALIGN_PARAGRAPH.RIGHT,
+    "center": WD_ALIGN_PARAGRAPH.CENTER,
+}
 
 def _image_with_caption(doc, image_path, caption, width_in, align):
     """Image and its caption in a single paragraph so they can never be split across pages."""
     p = doc.add_paragraph()
     p.alignment = align
     pf = p.paragraph_format
-    pf.space_before = Pt(4)
+    pf.space_before = Pt(5)
     pf.space_after = Pt(8)
     pf.keep_together = True
     pf.keep_with_next = False
@@ -597,17 +590,180 @@ def _image_with_caption(doc, image_path, caption, width_in, align):
     if caption:
         br = p.add_run()
         br.add_break()
-        cap_run = p.add_run(caption)
-        style_run(cap_run, size=8.5, italic=True, color=(0x44, 0x44, 0x44))
+        _caption_runs(p, caption)
     return p
 
-def add_figure(doc, image_path, caption, width_in=6.0):
+def add_figure(doc, image_path, caption, width_in=MAX_FIG_W):
     width_in = min(width_in, MAX_FIG_W)
     return _image_with_caption(doc, image_path, caption, width_in, WD_ALIGN_PARAGRAPH.CENTER)
 
-def add_table_image(doc, image_path, caption=None, width_in=6.2):
-    width_in = min(width_in, MAX_TAB_W)
-    return _image_with_caption(doc, image_path, caption, width_in, WD_ALIGN_PARAGRAPH.CENTER)
+def _caption_runs(p, text, size=8.5, align=WD_ALIGN_PARAGRAPH.LEFT):
+    """Bold 'Figure N.'/'Table N.' label followed by italic caption text."""
+    p.alignment = align
+    label, sep, rest = text.partition(". ")
+    if sep and label.split(" ")[0] in ("Figure", "Table"):
+        r = p.add_run(label + ". ")
+        style_run(r, size=size, bold=True, color=(0x1F, 0x3B, 0x73))
+        r2 = p.add_run(rest)
+        style_run(r2, size=size, italic=True, color=(0x33, 0x33, 0x33))
+    else:
+        r = p.add_run(text)
+        style_run(r, size=size, italic=True, color=(0x33, 0x33, 0x33))
+
+# ---------- Native DOCX tables ----------
+
+def _set_table_borders(table, color="9A9A9A", outer_sz=8, inner_sz=4):
+    """Booktabs-style rules: strong top/bottom rules, light row rules, no vertical lines."""
+    tblPr = table._tbl.tblPr
+    borders = OxmlElement('w:tblBorders')
+    for edge, sz, val in (('top', outer_sz, 'single'), ('bottom', outer_sz, 'single'),
+                          ('left', 0, 'none'), ('right', 0, 'none'),
+                          ('insideH', inner_sz, 'single'), ('insideV', 0, 'none')):
+        el = OxmlElement('w:' + edge)
+        el.set(qn('w:val'), val)
+        el.set(qn('w:sz'), str(sz))
+        el.set(qn('w:space'), '0')
+        el.set(qn('w:color'), color)
+        borders.append(el)
+    tblPr.append(borders)
+
+def _set_cell_margins(table, top=30, bottom=30, left=70, right=70):
+    tblPr = table._tbl.tblPr
+    mar = OxmlElement('w:tblCellMar')
+    for edge, val in (('top', top), ('left', left), ('bottom', bottom), ('right', right)):
+        el = OxmlElement('w:' + edge)
+        el.set(qn('w:w'), str(val))
+        el.set(qn('w:type'), 'dxa')
+        mar.append(el)
+    tblPr.append(mar)
+
+def _fixed_layout(table, widths):
+    tblPr = table._tbl.tblPr
+    layout = tblPr.find(qn('w:tblLayout'))
+    if layout is None:
+        layout = OxmlElement('w:tblLayout')
+        tblPr.append(layout)
+    layout.set(qn('w:type'), 'fixed')
+    tblW = tblPr.find(qn('w:tblW'))
+    if tblW is None:
+        tblW = OxmlElement('w:tblW')
+        tblPr.append(tblW)
+    tblW.set(qn('w:w'), str(int(round(sum(widths) * 1440))))
+    tblW.set(qn('w:type'), 'dxa')
+
+_TBLPR_ORDER = ['tblStyle', 'tblpPr', 'tblOverlap', 'bidiVisual', 'tblStyleRowBandSize',
+                'tblStyleColBandSize', 'tblW', 'jc', 'tblCellSpacing', 'tblInd',
+                'tblBorders', 'shd', 'tblLayout', 'tblCellMar', 'tblLook',
+                'tblCaption', 'tblDescription', 'tblPrChange']
+_TCPR_ORDER = ['cnfStyle', 'tcW', 'gridSpan', 'hMerge', 'vMerge', 'tcBorders', 'shd',
+               'noWrap', 'tcMar', 'textDirection', 'tcFitText', 'vAlign', 'hideMark',
+               'headers', 'cellIns', 'cellDel', 'cellMerge', 'tcPrChange']
+
+def _reorder(parent, order):
+    rank = {name: i for i, name in enumerate(order)}
+    children = list(parent)
+    children.sort(key=lambda c: rank.get(c.tag.split('}')[-1], len(order)))
+    for child in children:
+        parent.remove(child)
+        parent.append(child)
+
+def _normalise_table_xml(table):
+    """Word is strict about child order inside tblPr/tcPr; enforce the schema order."""
+    _reorder(table._tbl.tblPr, _TBLPR_ORDER)
+    for row in table.rows:
+        for cell in row.cells:
+            tcPr = cell._tc.tcPr
+            if tcPr is not None:
+                _reorder(tcPr, _TCPR_ORDER)
+
+def _mark_row(row, header=False):
+    trPr = row._tr.get_or_add_trPr()
+    cant = OxmlElement('w:cantSplit')
+    cant.set(qn('w:val'), 'true')
+    trPr.append(cant)
+    if header:
+        hdr = OxmlElement('w:tblHeader')
+        hdr.set(qn('w:val'), 'true')
+        trPr.append(hdr)
+
+def _cell_text(cell, text, size, bold=False, align="left", color=None):
+    cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+    p = cell.paragraphs[0]
+    pf = p.paragraph_format
+    pf.space_before = Pt(1.2)
+    pf.space_after = Pt(1.2)
+    pf.line_spacing = 1.0
+    p.alignment = ALIGN_MAP[align]
+    r = p.add_run(text)
+    style_run(r, size=size, bold=bold, color=color)
+
+def add_docx_table(doc, spec, caption):
+    """Build a real Word table: fixed column widths, wrapped cells, repeating header."""
+    df = spec["df"]
+    widths = spec["widths"]
+    align = spec["align"]
+    size = spec.get("font", 8.0)
+    highlight = spec.get("highlight", set())
+
+    cap = doc.add_paragraph()
+    pf = cap.paragraph_format
+    pf.space_before = Pt(8)
+    pf.space_after = Pt(4)
+    pf.line_spacing = 1.0
+    pf.keep_with_next = True
+    _caption_runs(cap, caption)
+
+    table = doc.add_table(rows=1, cols=len(df.columns))
+    table.autofit = False
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    _set_table_borders(table)
+    _set_cell_margins(table)
+    _fixed_layout(table, widths)
+    for j, w in enumerate(widths):
+        table.columns[j].width = Inches(w)
+
+    header = table.rows[0]
+    _mark_row(header, header=True)
+    for j, col in enumerate(df.columns):
+        cell = header.cells[j]
+        cell.width = Inches(widths[j])
+        set_cell_shading(cell, '1F3B73')
+        _cell_text(cell, str(col), size, bold=True,
+                   align=("left" if align[j] == "left" else "center"),
+                   color=(0xFF, 0xFF, 0xFF))
+
+    for i, (_, row) in enumerate(df.iterrows()):
+        cells = table.add_row().cells
+        _mark_row(table.rows[-1])
+        for j, col in enumerate(df.columns):
+            cell = cells[j]
+            cell.width = Inches(widths[j])
+            if i in highlight:
+                set_cell_shading(cell, 'E8EEF8')
+            val = row[col]
+            if isinstance(val, (float, np.floating)):
+                txt = f"{float(val):.4f}"
+            else:
+                txt = str(val)
+            _cell_text(cell, txt, size, align=align[j])
+    _normalise_table_xml(table)
+    return table
+
+def add_digest(doc, text):
+    """Integrity digest on its own line: an unbreakable 64-char token would otherwise
+    blow out the inter-word spacing of a justified body paragraph."""
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    pf.left_indent = Inches(0.25)
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(5)
+    pf.line_spacing = 1.0
+    pf.keep_together = True
+    r = p.add_run(text)
+    r.font.name = 'Consolas'
+    r.font.size = Pt(8.5)
+    r.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+    return p
 
 def add_caption(doc, text, size=9):
     cap = doc.add_paragraph()
@@ -632,10 +788,13 @@ def make_docx():
     style.font.name = 'Cambria'
     style.font.size = Pt(10.5)
     section = doc.sections[0]
-    section.top_margin = Inches(0.9)
-    section.bottom_margin = Inches(0.9)
+    section.top_margin = Inches(0.85)
+    section.bottom_margin = Inches(0.85)
     section.left_margin = Inches(1.0)
     section.right_margin = Inches(1.0)
+    # Title page carries no page number; numbering stays continuous so the
+    # first body page is page 2 of the file.
+    section.different_first_page_header_footer = True
     add_page_number_footer(section)
 
     # ---------------- TITLE PAGE ----------------
@@ -677,6 +836,7 @@ def make_docx():
 
     # ---------------- CONTENT ----------------
     OPS = build_content(FIG, REPO, REFS)
+    previous = None
     for op in OPS:
         kind = op[0]
         if kind == 'h1':
@@ -684,25 +844,29 @@ def make_docx():
         elif kind == 'h2':
             add_heading(doc, op[1], level=2)
         elif kind == 'p':
-            add_body(doc, op[1])
+            add_body(doc, op[1], space_before=6 if previous == 'tab' else 0)
         elif kind == 'b':
             add_bullet(doc, op[1])
+        elif kind == 'sha':
+            add_digest(doc, op[1])
         elif kind == 'fig':
-            add_figure(doc, op[1], op[2], width_in=op[3] if len(op) > 3 else 4.25)
+            add_figure(doc, op[1], op[2], width_in=op[3] if len(op) > 3 else MAX_FIG_W)
         elif kind == 'tab':
-            add_table_image(doc, op[1], op[2], width_in=op[3] if len(op) > 3 else 5.35)
+            add_docx_table(doc, TABLE_SPECS[op[1]], op[2])
         elif kind == 'ref':
             for i, ref in enumerate(op[1], 1):
                 rp = doc.add_paragraph()
-                rp.paragraph_format.space_after = Pt(3)
-                rp.paragraph_format.left_indent = Inches(0.3)
-                rp.paragraph_format.first_line_indent = Inches(-0.3)
+                rp.paragraph_format.space_after = Pt(2.5)
+                rp.paragraph_format.space_before = Pt(0)
+                rp.paragraph_format.left_indent = Inches(0.32)
+                rp.paragraph_format.first_line_indent = Inches(-0.32)
                 rp.paragraph_format.line_spacing = 1.0
-                rp.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                rp.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 style_run(rp.add_run(f'[{i}] '), size=9, bold=True)
                 style_run(rp.add_run(ref), size=9)
         elif kind == 'pb':
             doc.add_page_break()
+        previous = kind
 
     out_docx = OUT / 'final_report.docx'
     doc.save(str(out_docx))
@@ -728,11 +892,17 @@ def docx_to_pdf(docx_path, pdf_path):
     try:
         doc = word.Documents.Open(str(Path(docx_path).resolve()),
                                   ReadOnly=True, AddToRecentFiles=False)
-        doc.ExportAsFixedFormat(OutputFileName=str(Path(pdf_path).resolve()),
+        # Export to a sibling temp file first: Word fails outright if the
+        # destination PDF happens to be open in a reader, and an atomic replace
+        # keeps a stale or partial PDF from being committed.
+        target = Path(pdf_path).resolve()
+        tmp_pdf = target.with_name(target.stem + ".export-tmp.pdf")
+        doc.ExportAsFixedFormat(OutputFileName=str(tmp_pdf),
                                 ExportFormat=17,
                                 OpenAfterExport=False,
                                 OptimizeFor=0,
                                 CreateBookmarks=1)
+        os.replace(tmp_pdf, target)
         pages = int(doc.ComputeStatistics(2))  # 2 = wdStatisticPages
         return pages
     finally:
@@ -784,7 +954,10 @@ def docx_to_markdown(docx_path, md_path):
                 blocks.append(('h1', text))
             elif size and size >= 10.8:
                 blocks.append(('h2', text))
-            elif text.startswith('Table ') or text.startswith('Figure '):
+            elif (len(text.split(' ', 2)) > 1
+                  and text.split(' ', 2)[0] in ('Table', 'Figure')
+                  and text.split(' ', 2)[1].endswith('.')
+                  and text.split(' ', 2)[1][:-1].isdigit()):
                 blocks.append(('cap', text))
             else:
                 blocks.append(('p', text))
@@ -844,36 +1017,29 @@ print('DOCX->PDF and DOCX->MD helpers ready')
 # MAIN
 # ======================================================================
 if __name__ == '__main__':
-    print('Building report table images...')
-    for fn in (make_table_dataset, make_table_features, make_table_pipeline,
-               make_table_part2, make_table_part3_full, make_table_part3_norfv,
-               make_table_mlp_seeds, make_table_paired, make_table_pca_km):
+    print('Registering report tables...')
+    for fn in (table_dataset, table_part3_full, table_mlp_seeds,
+               table_pca_km, table_rfv13d):
         fn()
-    # Table 10: RFV13D grouped permutation importance per completed model
-    rfv_rows = []
-    for m in ['random_forest', 'adaboost', 'xgboost', 'ridge_logistic', 'lasso_logistic', 'elastic_net_logistic']:
-        r = PI[(PI.model == m) & (PI.raw_source == 'RFV13D')].iloc[0]
-        rfv_rows.append((m.replace('_', ' ').title(),
-                         f"{float(r.mean_importance):.4f}",
-                         f"{float(r.sd_across_folds):.4f}"))
-    df_rfv = pd.DataFrame(rfv_rows, columns=['Model', 'RFV13D mean decrease in Macro-F1', 'SD across folds'])
-    save_table_image(df_rfv,
-        'Table 10. RFV13D mean grouped permutation decrease in Macro-F1 (and sample SD across the five outer folds) for each completed model. These are descriptive summaries, not tests of differences between models.',
-        FIG / 't10_rfv13d.png', col_widths=[2.4, 2.1, 1.4], highlight_rows={5})
-    print('All table images generated.')
+    print('Table specs ready:', sorted(TABLE_SPECS))
+
+    print('Regenerating report-scale figures...')
+    for fn in (make_fig_part3_comparison, make_fig_mlp_seeds,
+               make_fig_permutation_importance):
+        print('  ->', fn())
 
     print('Writing DOCX...')
     docx_path = make_docx()
     print('  ->', docx_path)
 
-    print('Converting DOCX to PDF with Microsoft Word...')
-    pdf_path = OUT / 'final_report.pdf'
-    pages = docx_to_pdf(docx_path, pdf_path)
-    print('  ->', pdf_path, 'pages =', pages)
-
     print('Writing Markdown source...')
     md_path = OUT / 'final_report.md'
     nimg = docx_to_markdown(docx_path, md_path)
     print('  ->', md_path, 'embedded images skipped:', nimg)
+
+    print('Converting DOCX to PDF with Microsoft Word...')
+    pdf_path = OUT / 'final_report.pdf'
+    pages = docx_to_pdf(docx_path, pdf_path)
+    print('  ->', pdf_path, 'pages =', pages)
 
     print('DONE')
