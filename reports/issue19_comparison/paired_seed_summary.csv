@@ -1,0 +1,2 @@
+winner_model,n_training_seeds,n_outer_folds_per_seed,mean_paired_difference_across_seeds,sample_sd_across_seed_mean_differences,minimum_seed_mean_difference,maximum_seed_mean_difference,interpretation
+elastic_net_logistic,3,5,-0.040070142458183106,0.006912021504502299,-0.04479422986986309,-0.03213689691846496,Descriptive aggregation of three seed-specific five-fold means; the 15 seed-fold rows are not treated as independent.
