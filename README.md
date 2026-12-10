@@ -3,8 +3,8 @@
 Machine-learning study of emergency-department triage urgency using the 2022
 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Parts 1–3 complete. The comparison, progress report and canonical
-> notebook integration are complete. Parts 4–5 have not started.**
+> **Status: Parts 1–3 complete. Part 4 contributions are under review; Part 5
+> has not started.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
@@ -14,8 +14,9 @@ NHAMCS Emergency Department public-use dataset.
 > `notebooks/nhamcs_ed_triage_ml_project.ipynb` (Part 2).
 > Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
 > and regularized Logistic Regression; its comparison artifacts and report are
-> under `reports/part3_consolidation/`. The MLP, PCA and K-means remain Part 4
-> work. Instructor approval of the dataset is still outstanding.
+> under `reports/part3_consolidation/`. PCA/K-means and interpretability/
+> responsible-use contributions are under review; MLP interpretation remains
+> outstanding. Instructor approval of the dataset is still outstanding.
 >
 > **Issue #13 timing note:** Fiza's cross-member reproduction of Wahad's
 > regularized-logistic results was committed at `2026-12-02T16:19:03Z` in
@@ -357,5 +358,5 @@ above.
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
 | 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Complete — PR #34 merged; Issue #15 closed. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
-| 11 | Part 4: MLP, PCA/K-means, interpretability | **Not started** |
+| 11 | Part 4: MLP, PCA/K-means, interpretability | **PCA/K-means contribution and complete-case correction under review; MLP and interpretability remain outstanding** |
 | 12 | Part 5: final integrated notebook, report, presentation | **Not started** |
