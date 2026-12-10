@@ -304,9 +304,6 @@ def build_content(FIG, REPO, refs):
       'pred_contribs and is grouped from transformed columns back to raw sources; these are grouped raw-margin '
       'contributions, not probabilities, and are not numerically comparable with Macro-F1 permutation importance. '
       'Figure 4 shows the leading source groups across the six completed models.')
-    fig(FIG / 'fig_permutation_importance.png',
-        'Figure 4. Top raw NHAMCS source groups by mean grouped permutation importance across the six completed '
-        'models. RFV13D dominates for every model.')
     p('Across all six completed models RFV13D has the largest mean grouped permutation decrease. For the linear '
       'models the effect is large and stable (Elastic Net 0.1076 ± 0.0048, Lasso 0.1074 ± 0.0045, Ridge 0.1071 ± '
       '0.0047); for the ensembles it is smaller and more variable (XGBoost 0.0755 ± 0.0071, Random Forest 0.0630 ± '
@@ -316,6 +313,9 @@ def build_content(FIG, REPO, refs):
     tab('t5', 'Table 5. RFV13D mean grouped permutation decrease in Macro-F1 and its sample SD '
                                 'across the five outer folds, for each completed model. Descriptive summaries, not '
                                 'tests of differences between models.')
+    fig(FIG / 'fig_permutation_importance.png',
+        'Figure 4. Top raw NHAMCS source groups by mean grouped permutation importance across the six completed '
+        'models. RFV13D dominates for every model.')
     p('These are descriptive fold summaries, not tests of differences. Large RFV13D importance does not establish that '
       'the retrospective reason code was available at triage, does not resolve the disclosed RFV timing assumption, '
       'and does not make RFV a clinically justified triage input. Correlated features can share or mask permutation '

@@ -206,9 +206,6 @@ Stability checks tell the same story. Across five training partitions the rule s
 
 Interpretability artifacts cover the six completed full-condition models — Random Forest, AdaBoost, XGBoost, Ridge, Lasso and Elastic Net. The MLP has no completed interpretability artifacts and is therefore absent here; that is a scoped deliverable, not evidence that the MLP is interpretable. Permutation importance is the decrease in fixed-label Macro-F1 on the held-out outer fold after permuting one raw NHAMCS source variable, with all engineered columns derived from that source shuffled together. TreeSHAP uses XGBoost's native pred_contribs and is grouped from transformed columns back to raw sources; these are grouped raw-margin contributions, not probabilities, and are not numerically comparable with Macro-F1 permutation importance. Figure 4 shows the leading source groups across the six completed models.
 
-
-*Figure 4. Top raw NHAMCS source groups by mean grouped permutation importance across the six completed models. RFV13D dominates for every model.*
-
 Across all six completed models RFV13D has the largest mean grouped permutation decrease. For the linear models the effect is large and stable (Elastic Net 0.1076 ± 0.0048, Lasso 0.1074 ± 0.0045, Ridge 0.1071 ± 0.0047); for the ensembles it is smaller and more variable (XGBoost 0.0755 ± 0.0071, Random Forest 0.0630 ± 0.0079, AdaBoost 0.0586 ± 0.0142). Table 5 records these values. XGBoost TreeSHAP agrees on the leading source (RFV13D 0.1779 ± 0.0093), followed by arrival mode (ARREMS 0.1451 ± 0.0533) and visit month (VMONTH 0.0746 ± 0.0106).
 
 
@@ -223,6 +220,9 @@ Across all six completed models RFV13D has the largest mean grouped permutation 
 | Ridge Logistic | 0.1071 | 0.0047 |
 | Lasso Logistic | 0.1074 | 0.0045 |
 | Elastic Net Logistic | 0.1076 | 0.0048 |
+
+
+*Figure 4. Top raw NHAMCS source groups by mean grouped permutation importance across the six completed models. RFV13D dominates for every model.*
 
 These are descriptive fold summaries, not tests of differences. Large RFV13D importance does not establish that the retrospective reason code was available at triage, does not resolve the disclosed RFV timing assumption, and does not make RFV a clinically justified triage input. Correlated features can share or mask permutation importance, values can be negative and can vary across held-out hospitals, and the reported fold SD describes one five-fold partition rather than multi-seed or population uncertainty. A parallel descriptive subgroup analysis over two operational/context proxies available in the approved register — patient residence (RESIDNCE) and arrival by ambulance (ARREMS) — reports no significance tests, confidence intervals or fairness metrics; categories with fewer than 30 observations are omitted. For Elastic Net, pooled OOF Macro-F1 ranges roughly 0.30–0.43 across residence categories and 0.30–0.49 across arrival-mode categories. Those variations are descriptive and are not demographic fairness evidence.
 
