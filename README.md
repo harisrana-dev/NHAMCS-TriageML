@@ -3,8 +3,9 @@
 Machine-learning study of emergency-department triage urgency using the 2022
 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Parts 1–3 complete. Part 4 contributions are under review; Part 5
-> has not started.**
+> **Status: Parts 1–4 complete and integrated into the canonical notebook; the
+> Part 5 report is complete. Presentation and viva preparation remain
+> outstanding.**
 >
 > Part 1 loads and verifies the official file byte-for-byte, settles the target
 > and feature register, and demonstrates the leakage-free preprocessing pipeline.
@@ -344,7 +345,8 @@ above.
 
 ## Status
 
-**Project Parts 1–3 — complete. Parts 4–5 — not started.**
+**Project Parts 1–4 — complete. Part 5 — final notebook and report complete;
+presentation and viva preparation outstanding.**
 
 | # | Item | Status |
 |---|---|---|
@@ -358,5 +360,5 @@ above.
 | 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
 | 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
 | 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Complete — PR #34 merged; Issue #15 closed. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
-| 11 | Part 4: MLP, PCA/K-means, interpretability | **PCA/K-means contribution and complete-case correction under review; MLP and interpretability remain outstanding** |
-| 12 | Part 5: final integrated notebook, report, presentation | **Not started** |
+| 11 | Part 4: MLP, PCA/K-means, interpretability | **Complete — interpretability and responsible-use via PR #36, corrected complete-case PCA/K-means sensitivity via PR #38, three-seed CPU MLP via PR #39/#40, and the Issue #19 MLP-vs-Part-3 comparison via PR #42** |
+| 12 | Part 5: final integrated notebook, report, presentation | **Final integrated notebook and report complete (PR #43, `reports/final_report.{docx,pdf,md}`); presentation and viva preparation not started** |
