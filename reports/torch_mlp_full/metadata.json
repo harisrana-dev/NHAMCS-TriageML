@@ -1,0 +1,31 @@
+{
+  "model": "torch_mlp",
+  "condition": "full",
+  "device": "cpu",
+  "python_version": "3.14.2",
+  "pytorch_version": "2.15.0+cpu",
+  "numpy_version": "2.5.5",
+  "pandas_version": "2.3.3",
+  "scikit_learn_version": "1.9.1",
+  "random_state": 42,
+  "outer_splits": 5,
+  "inner_splits": 3,
+  "validation_design": "First of three hospital-grouped inner folds from each outer training partition; outer test hospitals are never used for early stopping.",
+  "refit_design": "Fresh preprocessing and MLP trained on all outer-training rows for the best epoch count selected by inner validation.",
+  "single_seed_limitation": "Results use one random seed (42); variability across independent training seeds is not estimated.",
+  "n_rows": 10207,
+  "n_hospitals": 147,
+  "mlp_config": {
+    "hidden_dim_1": 128,
+    "hidden_dim_2": 64,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 12,
+    "min_delta": 0.0001,
+    "random_state": 42
+  },
+  "oof_rows": 10207
+}
