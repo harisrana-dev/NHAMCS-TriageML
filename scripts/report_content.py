@@ -110,7 +110,7 @@ def build_content(FIG, REPO, refs):
       'the strongest association in the file, but the released code was assigned retrospectively by the data '
       'contractor with a documented 2.4% recoding error rate. RFV is retained under a disclosed assumption, with the '
       'counter-evidence recorded in the feature register. Strong model importance for RFV does not resolve that '
-      'timing uncertainty, and Section 4.7 treats the distinction explicitly.')
+      'timing uncertainty, and Section 4.6 treats the distinction explicitly.')
     h2('2.3 Pipeline and leakage prevention')
     p('Preprocessing is a single scikit-learn Pipeline over a four-block ColumnTransformer with remainder set to '
       'drop. The numeric block applies median imputation plus an explicit missingness indicator, then a standard '
@@ -452,8 +452,20 @@ def build_content(FIG, REPO, refs):
       'The strongest model is a regularised logistic regression on a structured, modest-width feature set, and its '
       'practical value for triage remains an open and unvalidated question.')
 
+    # ------------------------------------------------------------ AI USE DISCLOSURE
+    h1('9. AI Use Disclosure')
+    p('AI assistance was used during development of Parts 1–4 for code review, debugging, methodological '
+      'discussion, documentation refinement, and reproducibility checks. For Part 2, this included drafting and '
+      'integrating the notebook comparison section, figure code, and interpretation. For Part 3, it included '
+      'documenting the existing experiment workflow, consolidating saved results, and refining the progress report '
+      'and notebook explanation. For Part 4, it included assembling the PCA/K-means, interpretability and MLP '
+      'sections, verifying the reported values against the committed artifacts, and drafting the responsible-use '
+      'discussion. The model experiments were not rerun for the Part 5 integration; only their saved artifacts were '
+      'read. The project team reviewed, tested, and validated the submitted implementation and is responsible for '
+      'the analysis, code, interpretations, and conclusions.')
+
     # ------------------------------------------------------------------ REFERENCES
     O.append(('pb',))
-    h1('9. References')
+    h1('10. References')
     O.append(('ref', refs))
     return O
