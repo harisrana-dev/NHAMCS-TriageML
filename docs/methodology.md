@@ -33,9 +33,9 @@ ignored. **Majority-class baseline: 0.5232** — the floor to beat.
 
 ## 2. Feature selection
 
-Selection was driven by an external forensic audit of all 913 variables
-(`C:\Projects\ML_Dataset_Audit\NHAMCS_2022\audit\`), not by inspection of
-correlations with the target. The governing question for each variable is *when
+Selection was driven by an external forensic audit of all 913 variables (see
+[`../audit/README.md`](../audit/README.md) and the committed summary artefacts),
+not by inspection of correlations with the target. The governing question for each variable is *when
 was it recorded relative to the triage decision*; a variable that cannot be shown
 to be pre-decision is excluded.
 
@@ -197,4 +197,4 @@ class-F facility-only variables are excluded as features.
 - <https://www.cdc.gov/nchs/nhamcs/documentation/>
 - <https://ftp.cdc.gov/pub/Health_Statistics/NCHS/dataset_documentation/nhamcs/stata/ed2022-stata.zip>
 - Codebook: `doc22-ed-508.pdf`, `readme2022-ed-stata.txt`, `eddict2022.dct`, `ed2022.do`
-- Audit: `C:\Projects\ML_Dataset_Audit\NHAMCS_2022\audit\`
+- Audit summary: [`../audit/README.md`](../audit/README.md)

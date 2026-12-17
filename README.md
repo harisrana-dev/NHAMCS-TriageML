@@ -1,52 +1,57 @@
 # NHAMCS-TriageML
 
-Machine-learning study of emergency-department triage urgency using the 2022
-NHAMCS Emergency Department public-use dataset.
+Machine-learning study of emergency-department (ED) triage urgency using the
+2022 NHAMCS Emergency Department public-use dataset.
 
-> **Status: Parts 1–4 complete and integrated into the canonical notebook; the
-> Part 5 report is complete. Presentation and viva preparation remain
-> outstanding.**
->
-> Part 1 loads and verifies the official file byte-for-byte, settles the target
-> and feature register, and demonstrates the leakage-free preprocessing pipeline.
-> Part 2 trains three models (Dummy, GaussianNB, Gini Decision Tree) on one
-> shared set of five-fold hospital-grouped splits under the fixed protocol below,
-> and integrates the results into the canonical evolving notebook
-> `notebooks/nhamcs_ed_triage_ml_project.ipynb` (Part 2).
-> Part 3 adds nested grouped-CV results for Random Forest, AdaBoost, XGBoost,
-> and regularized Logistic Regression; its comparison artifacts and report are
-> under `reports/part3_consolidation/`. PCA/K-means and interpretability/
-> responsible-use contributions are under review; MLP interpretation remains
-> outstanding. Instructor approval of the dataset is still outstanding.
->
-> **Issue #13 timing note:** Fiza's cross-member reproduction of Wahad's
-> regularized-logistic results was committed at `2026-12-02T16:19:03Z` in
-> [PR #32](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/32), opened at
-> `2026-12-02T16:21:02Z`, after the
-> XGBoost [PR #30](https://github.com/harisrana-dev/NHAMCS-TriageML/pull/30)
-> opened on `2026-11-27T08:47:44Z` and merged on `2026-11-28T14:14:22Z`.
-> The reproduction post-dated the original pre-PR timing requirement. On
-> 2026-12-03, the maintainer accepted it as substantive cross-member evidence
-> and waived only that timing condition. PR #33 merged as
-> `6b3ecaec4b239e29a60f8720bea086e7e9ed3179`, and Issue #13 was closed with
-> the exception documented.
+**Course:** CS-13410 Introduction to Machine Learning, Fall 2026, BSCS
+**Institution:** University of Lahore, Faculty of Information Technology,
+Department of Computer Science & IT
+**Repository:** <https://github.com/harisrana-dev/NHAMCS-TriageML>
 
-## Research question
+> **Scope:** This is an academic machine-learning research project, not a
+> clinically validated triage system. It makes no clinical, safety, fairness or
+> deployment claim.
+
+## Project overview
+
+Emergency departments must assign an urgency level quickly from information
+available at arrival. This project asks how accurately the five-class triage
+label `IMMEDR` (the immediacy with which a patient should be seen) can be
+predicted from arrival-time, vital-sign and reason-for-visit information in the
+2022 NHAMCS ED file, and how much of that performance survives when evaluation
+holds out whole hospitals.
+
+**Research question:**
 
 > How accurately can five-class ED triage acuity (`IMMEDR` 1–5) be predicted at
 > arrival from timing, vital signs, and documented reason-for-visit information
 > in the 2022 NHAMCS ED dataset, and how much of that performance survives when
 > evaluation holds out whole hospitals?
 
-The second clause is the point of the project. The file spans **147 hospitals**
-that differ in triage policy, and hospital identity alone reaches Cramer's V
-0.303 against the target. A random row split measures memorisation as much as
-generalisation.
+### Dataset
 
-## Target
+NHAMCS is the National Hospital Ambulatory Medical Care Survey, published by
+CDC/NCHS. The 2022 Emergency Department public-use file describes sampled ED
+visits in the United States. Each record is one visit.
 
-`IMMEDR` — "immediacy with which patient should be seen (unimputed)" — as a
-**five-class ordinal** problem. Primary metric: **macro-averaged F1**.
+| Property | Value |
+|---|---|
+| File | `ed2022-stata.dta` |
+| Size | 37,720,094 bytes |
+| SHA-256 | `0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2` |
+| Raw shape | 16,025 rows × 913 columns |
+| Target column | `IMMEDR` |
+| Modelling cohort | 10,207 visits (63.68%) across 147 hospitals |
+| Grouping variable | `HOSPCODE` (hospital identifier, never a feature) |
+
+The raw file is **not redistributed here**. Obtain it separately from the
+official CDC/NCHS source; see [`data/README.md`](data/README.md). The loader
+verifies both file size and SHA-256 and refuses to proceed on a mismatch.
+
+### Target and classes
+
+`IMMEDR` is modelled as a five-class ordinal problem with fixed labels 1–5.
+Primary metric: **macro-averaged F1**.
 
 | Code | Level | n | % |
 |---|---|---|---|
@@ -56,309 +61,280 @@ generalisation.
 | 4 | Semi-urgent | 2,826 | 27.69 |
 | 5 | Non-urgent | 307 | 3.01 |
 
-Modelling population: **10,207 of 16,025 visits (63.68%)**. The 5,818 exclusions
-are documented, not imputed — and include codes `0` and `7`, which are
-*documentation states*, not urgency levels. Majority-class baseline: **0.5232**.
+The 5,818 excluded rows include `IMMEDR` codes `0` and `7`. These are
+documentation states ("no triage recorded" and "ESA does not conduct nursing
+triage"), not additional urgency levels, so they are excluded rather than
+imputed. The majority-class accuracy floor is 0.5232; the majority-class
+Macro-F1 floor is 0.1374.
 
-## Dataset
+### Key methodological decisions
 
-**2022 NHAMCS Emergency Department public-use dataset**
-(National Hospital Ambulatory Medical Care Survey, CDC/NCHS).
+- **Leakage controls.** Of 913 variables, 794 are recorded after triage and 5
+  derive from them. Demographic fields (`AGE`, `SEX`, `RACER`, `RACERETH`,
+  `RACEUN`, `ETHIM`, `ETHUN`) are excluded because NCHS imputed them using a
+  model whose inputs included triage level; 22.84% of the modelling population
+  carries at least one such value.
+- **Feature register.** 18 raw source variables map to 20 engineered columns,
+  selected by collection timing. See [`docs/feature_register.md`](docs/feature_register.md).
+- **RFV assumption.** The four-digit reason-for-visit codes are retained under
+  a disclosed assumption. They were assigned retrospectively with a
+  documented 2.4% recoding error rate. This is the most consequential judgement
+  in the project.
+- **Grouped validation.** Hospital identity is associated with the target
+  (Cramer's V 0.303). Validation uses `StratifiedGroupKFold` on `HOSPCODE` so
+  that no hospital appears in both training and validation partitions.
+- **Training-fold-only preprocessing.** All imputation, encoding and scaling
+  parameters are fitted inside the training folds only.
 
-| Property | Value |
+## Current completion status
+
+| Area | Status |
 |---|---|
-| File | `ed2022-stata.dta` |
-| Size | 37,720,094 bytes |
-| SHA-256 | `0E00CD5AEA4511CD619F7AF1E0DC2F6825F111B7C87D3EBBB1358410A4C881C2` |
-| Shape | 16,025 rows × 913 columns |
-| Target column | `IMMEDR` |
+| Project implementation (Parts 1–4) | **Complete.** Leakage-free pipeline, shared evaluation framework, Part 2 baselines, Part 3 ensembles and regularised logistic models, Part 4 MLP, PCA/K-means, interpretability and responsible-use analysis. |
+| Experiments | **Complete.** Committed artifacts cover Dummy, Gaussian Naive Bayes, Gini Decision Tree, Random Forest, AdaBoost, XGBoost, Ridge, Lasso, Elastic Net, and a three-seed CPU PyTorch MLP. |
+| Canonical notebook | **Complete.** `notebooks/nhamcs_ed_triage_ml_project.ipynb` covers Parts 1–4 and the Part 5 integration, with saved outputs. |
+| Final report | **Complete.** `reports/final_report.md`, `.docx` and `.pdf`; 14 pages (1 title, 12 body, 1 references); figures are embedded images and tables are native Word tables. |
+| Viva preparation documents | **Created.** See [`docs/viva/`](docs/viva/). |
+| Presentation slide deck and timed rehearsal | **Pending.** Issue #22 remains open. |
+| Instructor dataset approval | **Pending confirmation.** No written approval record is committed (course brief precondition). |
+| Dataset redistribution permission | **Not claimed.** NCHS/CDC terms do not confirm re-hosting; the raw file is excluded from Git. |
 
-The raw file is **not redistributed here**. It must be obtained separately from
-the official source; see [`data/README.md`](data/README.md) for the URL and the
-hash check. The loader refuses to proceed unless size **and** SHA-256 match.
+## Project workflow
 
-**NHAMCS, not NHCS.** An earlier acquisition retrieved `nhcs2022ed_stata.dta`
-(NHCS — National Hospital Care Survey, 497,769 rows). It is quarantined in the
-audit workspace and must never be used. See [`audit/README.md`](audit/README.md).
+- **Part 1 — Data preparation:** dataset identity and audit, `IMMEDR` target and
+  cohort construction, leakage investigation, feature register, sentinel rules,
+  and a leakage-free preprocessing pipeline.
+- **Part 2 — Baseline models:** Dummy classifier, Gaussian Naive Bayes, and a
+  Gini Decision Tree on five shared hospital-grouped folds, in `full` and
+  `no_rfv` feature conditions.
+- **Part 3 — Advanced models:** nested grouped validation with Random Forest,
+  AdaBoost, XGBoost, Ridge, Lasso, and Elastic Net logistic regression, plus a
+  consolidated comparison and provenance records.
+- **Part 4 — Unsupervised, MLP and interpretability:** PCA and K-means on the
+  seven numeric measurements, three-seed CPU PyTorch MLP benchmark, permutation
+  importance and XGBoost TreeSHAP, and responsible-use discussion.
+- **Part 5 — Integration:** final notebook execution, final report, and viva
+  preparation documents.
 
-## Features
+## Results overview
 
-**18 raw source variables → 20 engineered columns**, selected by *collection
-timing* rather than by correlation with the target. Full table, sentinel rules and
-level counts: [`docs/feature_register.md`](docs/feature_register.md).
+All numbers below are verified against the committed artifacts under
+`reports/` and the canonical notebook.
 
-| Block | Columns | Raw variables |
-|---|---|---|
-| Numeric measurements | 7 | `ARRTIME` `TEMPF` `PULSE` `RESPR` `BPSYS` `BPDIAS` `POPCT` |
-| Binary method flags | 2 | `PULSE` `BPDIAS` (Doppler / palpated provenance) |
-| Low-cardinality categorical | 6 | `VMONTH` `VDAYR` `RESIDNCE` `ARREMS` `AMBTRANSFER` `SEEN72` |
-| Reason-for-visit, 4-digit | 5 | `RFV13D` `RFV23D` `RFV33D` `RFV43D` `RFV53D` |
+### Part 3 full-condition ranking (outer-fold Macro-F1)
 
-## Findings that constrain the project
+| Model | Mean outer-fold Macro-F1 | SD | Pooled OOF Macro-F1 |
+|---|---:|---:|---:|
+| Elastic Net logistic | **0.348945** | 0.018491 | **0.349476** |
+| Lasso logistic | 0.348666 | 0.018398 | 0.349179 |
+| Ridge logistic | 0.348532 | 0.018312 | 0.349065 |
+| Random Forest | 0.333522 | 0.011481 | 0.338361 |
+| XGBoost | 0.325958 | 0.013313 | 0.326150 |
+| Decision Tree (Gini) | 0.279900 | 0.019800 | 0.280000 |
+| AdaBoost | 0.239003 | 0.012432 | 0.247600 |
+| Gaussian Naive Bayes | 0.158500 | 0.006900 | 0.158500 |
+| Dummy (most frequent) | 0.137400 | 0.000800 | 0.137400 |
 
-From the forensic audit. These are findings, not problems to be worked around.
+Elastic Net is the **descriptive winner** among the evaluated models. Its lead
+over Ridge and Lasso is less than 0.0005, and no statistical significance claim
+is made. The selection convention is mean outer-fold Macro-F1 with pooled OOF
+Macro-F1 as the pre-declared tie-breaker.
 
-- **913 variables, 35 candidates.** Only 13 are unambiguously available at or
-  before the triage decision. 794 are recorded after it and 5 derive from those.
-- **Circular imputation.** NCHS imputed `AGE`, `SEX`, `RACER`, `RACERETH`,
-  `RACEUN`, `ETHIM`, `ETHUN` using a model whose **inputs included triage level**.
-  **22.84%** of the modelling population carries at least one such value. These
-  variables are therefore **excluded**: they are leakage, not merely "recorded
-  later".
-- **Validation.** Records are clustered in **147 hospitals**, and facility
-  identity is associated with the target. A random row split is invalid;
-  grouped validation on `HOSPCODE` is required.
-- **Reason-for-visit is an assumption.** The 4-digit RFV codes are retained under
-  a disclosed assumption, with documented counter-evidence: RTI assigned the
-  released code retrospectively, with a 2.4% recoding error rate. RFV reaches
-  Cramer's V 0.41–0.51 — the strongest signal in the file — so the audit calls
-  this the single most consequential judgement in the project.
-- **Honest signal is weak.** The six initial vital signs — the only
-  unambiguously pre-triage physiological measurements — are essentially
-  unassociated with the assigned triage level.
+### MLP benchmark (three seeds, CPU, 256/128 hidden units)
 
-## Project
+| Seed | Mean outer-fold Macro-F1 ± SD | Pooled OOF Macro-F1 |
+|---|---:|---:|
+| 42 | 0.304151 ± 0.008891 | 0.305640 |
+| 43 | 0.305666 ± 0.005558 | 0.306855 |
+| 44 | 0.316808 ± 0.007299 | 0.317470 |
 
-**University of Lahore**
-Faculty of Information Technology — Department of Computer Science & IT
-**CS-13410 — Introduction to Machine Learning**
-Fall 2026, BSCS
+The MLP is lower than Elastic Net on all 15 paired fold comparisons. Its pooled
+recall is zero for classes 1 and 5 across all three seeds.
+
+### PCA and K-means (seven numeric measurements only)
+
+| Analysis | Result |
+|---|---|
+| Primary imputed analysis | k = 2, silhouette **0.364289** (held-out 0.363891) |
+| Complete-case sensitivity | 6,975 rows, k = 4, silhouette **0.180977** |
+| Complete-case k = 2 ARI vs primary | **−0.018703** |
+
+The primary k = 2 solution is largely an imputation artifact; the complete-case
+refit shows the cluster structure is not robust. Clusters are not clinical
+categories.
+
+### Interpretability
+
+`RFV13D` has the largest mean grouped permutation importance across all six
+completed full-condition models. Feature importance does not establish
+causation, and the RFV timing assumption remains unresolved.
 
 ## Repository structure
 
 ```
 NHAMCS-TriageML/
-├── README.md                    # this file
-├── requirements.txt             # core dependencies (the one authoritative manifest)
-├── requirements-xgboost.txt     # optional: XGBoost (Issue #13)
-├── requirements-torch-cpu.txt   # optional: PyTorch CPU-only wheels (Issue #16)
-├── data/README.md               # how to obtain and verify the dataset — no data files
-├── notebooks/
-│   └── nhamcs_ed_triage_ml_project.ipynb              # canonical notebook; Parts 1–3
-├── src/
-│   ├── config.py          # dataset resolution, pinned identity, seed
-│   ├── data/              # integrity verification + target definition
-│   ├── preprocessing/     # sentinels, feature register, ColumnTransformer
-│   └── evaluation/        # shared hospital-grouped evaluation framework
-├── scripts/               # reproducible experiment and consolidation entry points
+├── README.md                         # authoritative project landing page
+├── requirements.txt                  # core dependencies
+├── requirements-xgboost.txt          # optional XGBoost dependencies
+├── requirements-torch-cpu.txt        # optional PyTorch CPU dependencies
+├── audit/
+│   └── README.md                     # forensic audit summary and provenance
+├── data/
+│   └── README.md                     # acquisition, verification, permissions
 ├── docs/
-│   ├── environment.md            # authoritative environment spec (Issue #23)
-│   ├── assignment1_proposal.md   # the one-page proposal
-│   ├── feature_register.md       # final 18 raw -> 20 engineered
-│   ├── methodology.md            # why each decision was made
-│   ├── gaussian_nb_experiment.md # Part 2: GaussianNB results (Issue #2)
-│   ├── decision_tree_results.md  # Part 2: Decision Tree results (Issue #3)
-│   ├── gini_hand_calculation.md  # Part 2: hand-worked Gini split (Issue #4)
+│   ├── assignment1_proposal.md
+│   ├── environment.md
+│   ├── feature_register.md
+│   ├── methodology.md
+│   ├── nested_tuning_protocol.md
+│   ├── model_experiment_guide.md       # Part 3/4 experiment entry point and final ownership
+│   ├── gaussian_nb_experiment.md
+│   ├── decision_tree_results.md
+│   ├── gini_hand_calculation.md
 │   ├── random_forest_adaboost_experiment.md
 │   ├── xgboost_experiment.md
-│   └── regularized_logistic_experiment.md
-├── reports/
-│   ├── figures/           # committed Part 1/2 figures
-│   └── part3_consolidation/ # master tables, figure, progress report and provenance
-└── audit/README.md        # pointer to the external forensic audit workspace
+│   ├── regularized_logistic_experiment.md
+│   ├── torch_mlp_experiment.md
+│   ├── pca_kmeans_analysis.md
+│   ├── part4_interpretability_responsible_use.md
+│   └── viva/
+│       ├── VIVA_PREPARATION.md
+│       ├── VIVA_QUESTIONS_AND_ANSWERS.md
+│       ├── LAST_MINUTE_REVISION.md
+│       └── DEMONSTRATION_CHECKLIST.md
+├── notebooks/
+│   └── nhamcs_ed_triage_ml_project.ipynb   # canonical notebook (Parts 1–4 + Part 5 integration)
+├── scripts/
+│   ├── make_report.py                # builds DOCX/PDF/Markdown report
+│   ├── report_content.py             # report content
+│   ├── part3_consolidation.py
+│   ├── run_decision_tree.py
+│   ├── run_ensemble_nested.py
+│   ├── run_xgboost.py
+│   ├── run_logistic_nested.py
+│   ├── run_torch_mlp.py
+│   ├── run_issue19_comparison.py
+│   ├── run_interpretability.py
+│   ├── run_pca_kmeans.py
+│   └── ...                           # helper scripts
+├── src/
+│   ├── config.py
+│   ├── data/                         # dataset verification and target definition
+│   ├── preprocessing/                # sentinels, feature register, pipeline
+│   └── evaluation/                   # shared hospital-grouped evaluation framework
+├── tests/                            # unit and integration tests
+└── reports/
+    ├── final_report.md
+    ├── final_report.docx
+    ├── final_report.pdf
+    ├── figures/                      # Part 1/2 figures
+    ├── final_report_figures/         # report-scale figures
+    ├── decision_tree_gini.md
+    ├── ensemble_nested/              # Random Forest / AdaBoost artifacts
+    ├── xgboost_full/                 # XGBoost artifacts
+    ├── logistic_nested/              # Ridge / Lasso / Elastic Net artifacts
+    ├── torch_mlp_full/               # three-seed MLP artifacts
+    ├── issue19_comparison/           # MLP vs Part 3 leader comparison
+    ├── interpretability/             # permutation importance and TreeSHAP
+    ├── pca_kmeans/                   # PCA/K-means outputs and README
+    └── part3_consolidation/          # consolidated comparison tables and report
 ```
-
-Division of responsibility:
-
-- `src/` — deterministic, testable code. No notebook-only logic.
-- `notebooks/` — the narrative deliverable, executed end-to-end with figures
-  embedded.
-- `docs/` — decisions and their justification.
-- `data/` — never holds data.
-
-The forensic audit itself was performed in a separate workspace
-(`C:\Projects\ML_Dataset_Audit\NHAMCS_2022`) and is not duplicated here.
 
 ## Reproducibility
 
-The authoritative environment guide is
-[`docs/environment.md`](docs/environment.md) — supported Python, core and
-optional installs, dataset path precedence, verification commands.
+The authoritative environment specification is
+[`docs/environment.md`](docs/environment.md). Core dependencies are pinned in
+`requirements.txt` (Python 3.13, scikit-learn 1.9.1).
 
-1. Create a Python 3.13 virtual environment and install the core manifest:
+1. **Install dependencies.**
 
-   ```powershell
-   py -3.13 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate
+   # macOS/Linux: source .venv/bin/activate
    python -m pip install --upgrade pip
    python -m pip install -r requirements.txt
    ```
 
-   Model work that needs XGBoost or PyTorch adds
-   `requirements-xgboost.txt` / `requirements-torch-cpu.txt` on top (see
-   [`docs/environment.md`](docs/environment.md)).
-2. Obtain `ed2022-stata.dta` from the official CDC/NCHS source (see
-   [`data/README.md`](data/README.md)).
-3. Point the code at it — no hard-coded absolute path. In order of precedence:
-   - an explicit argument to `config.resolve_dataset_path(...)`
-   - the `NHAMCS_DATA_PATH` environment variable
-   - `data/local/ed2022-stata.dta` (the git-ignored drop location — the usual
-     place to put the file)
-   - a documented sibling location under `ML_Dataset_Audit\`
-4. Run the canonical notebook top to bottom. It contains Part 1 (sections 1–8),
-   the Part 2 comparison (P2.1–P2.12), and the Part 3 consolidation section.
-   The Part 3 section reads committed model outputs; it does not rerun
-   expensive experiments.
+   Add `requirements-xgboost.txt` and/or `requirements-torch-cpu.txt` when
+   running those experiments.
 
-The loader refuses to proceed unless the file's size and SHA-256 match the
-pinned values, so a wrong or substituted dataset fails loudly instead of
-silently producing different numbers. `RANDOM_STATE = 42`. The dataset is
-read-only, excluded by `.gitignore`, and never committed.
+2. **Obtain the dataset.** Download `ed2022-stata.dta` from the official
+   CDC/NCHS source in [`data/README.md`](data/README.md). The repository cannot
+   reproduce the analysis without this file.
 
-**Reproducing the Part 2 experiment** (from the repository root, with the
-dataset discoverable as above):
+3. **Place the file.** Put it at the git-ignored location
+   `data/local/ed2022-stata.dta`, or set `NHAMCS_DATA_PATH`, or pass an
+   explicit path argument. No absolute path is hard-coded.
 
-```bash
-python -m pytest -q                  # full suite; dataset-backed cases need the raw file
-python -m pytest -m "not integration" -q  # dataset-independent tests
-python -m pytest -m integration -q   # real-dataset integration tests
-python -m scripts.run_decision_tree  # single-model run through the shared evaluator
-python -m scripts.fold_metrics       # per-fold table + CSV for the Decision Tree
-python -m scripts.generate_gini_hand_calculation   # regenerates docs/gini_hand_calculation.md
-python -m scripts.part3_consolidation  # rebuilds tables/figure from saved outputs; no model fits
-```
+4. **Run the canonical notebook.** Execute
+   `notebooks/nhamcs_ed_triage_ml_project.ipynb` top to bottom. Part 1 and the
+   Part 2 evaluation require the raw dataset. Part 3 and Part 4 analysis
+   sections load the committed artifacts under `reports/` and do not rerun the
+   expensive model fits.
 
-The full three-model comparison (3 models × 2 conditions × 5 folds) runs inside
-the notebook's Part 2 section through
-`src.evaluation.runner.run_evaluation(inputs)`; the same call backs the
-integration test. Fold assignments depend on the pinned `scikit-learn==1.9.1`;
-see `docs/decision_tree_results.md` §10 for why the pin matters.
+5. **Regenerate the report** (optional, requires Microsoft Word for PDF):
 
-## Preprocessing design
+   ```bash
+   python scripts/make_report.py
+   ```
 
-A single `Pipeline` around a four-block `ColumnTransformer`
-(`remainder="drop"`), in which **every learned parameter is fitted inside
-`Pipeline.fit` on training data only** — imputation medians, category
-vocabularies, rare-category thresholds, and scaling moments.
+   This verifies all reported metrics against the committed artifacts, writes
+   `reports/final_report.docx`, converts it to `reports/final_report.pdf` with
+   Word, and derives `reports/final_report.md`.
 
-| Block | Steps |
+6. **Rebuild the Part 3 consolidation** (no model fits):
+
+   ```bash
+   python scripts/part3_consolidation.py
+   ```
+
+**Already committed:** all tables, figures, metadata and the final report
+under `reports/`, plus the executed notebook with saved outputs. A reviewer can
+inspect all results without the raw dataset. Re-running the Part 1/Part 2
+analysis does require the raw dataset.
+
+## Branch and Git policy
+
+- `dev` is the **default and authoritative submission branch**. All reviewed
+  work is merged into `dev` through pull requests.
+- `main` exists, but it is 73 commits behind `dev` and is **not** the latest
+  implementation. Do not treat `main` as the submission branch.
+- Work is done on feature/docs branches and merged into `dev` through PRs.
+- The raw dataset is excluded by `.gitignore` on every branch and is never
+  committed.
+
+### Merged PR milestones on `dev`
+
+| PR | Contribution |
 |---|---|
-| Numeric | median imputer + missingness indicator → standard scaler |
-| Binary flags | passthrough, unscaled |
-| Categorical, low cardinality | constant imputer → one-hot |
-| Categorical, RFV | constant imputer → one-hot, `min_frequency=10`, `handle_unknown="infrequent_if_exist"` |
+| #6 | Shared hospital-grouped evaluation framework |
+| #8, #10 | Part 2 Decision Tree and Gaussian Naive Bayes experiments |
+| #9 | Hand-worked Gini split calculation |
+| #24, #25 | Supervised results integration and nested tuning harness |
+| #26 | Environment standardisation |
+| #29, #30, #31 | Random Forest/AdaBoost, XGBoost, and regularised logistic experiments |
+| #33, #34 | XGBoost acceptance coverage and Part 3 consolidation |
+| #35 | Canonical evolving project notebook |
+| #36, #38 | Part 4 interpretability/responsible-use and corrected complete-case PCA/K-means |
+| #39, #40 | CPU PyTorch MLP and corrected MLP evaluation protocol |
+| #42 | MLP vs Part 3 leader comparison (Issue #19) |
+| #43 | Final Parts 1–4 notebook integration and Part 5 report |
+| #44 | Project status update and extended AI disclosure |
+| #45 | Part 4 comparison cell fix and clean notebook execution |
+| #46 | Report layout remediation: legible figures and native Word tables |
 
-The notebook demonstrates the boundary three ways rather than asserting it:
-`NotFittedError` before `fit`, different scaler means and category counts for a
-train-only fit versus a full-data fit, and a finite holdout matrix that was never
-fitted on.
+## Academic integrity and AI use
 
-Sentinel codes are resolved **per variable**. `998` is a Doppler/palpation method
-code in `PULSE` and `BPDIAS` but a real 99.8 °F reading in `TEMPF`; `AMBTRANSFER
-= -7` is structural, not missing; `RFV*D = 0` means "no complaint recorded", not
-missing. Nothing is clipped, winsorised, or deleted by an IQR or z-score rule.
+The notebook contains an AI Use Disclosure that describes assistance with code
+review, debugging, methodological discussion, documentation refinement,
+reproducibility checks, and section drafting/assembly. The team reviewed and
+validated all work and is responsible for its conclusions. The final report
+contains a matching disclosure in Section 9.
 
-## Part 2: hospital-grouped model comparison
+## Viva and presentation status
 
-Three untuned models — Dummy (`most_frequent`), `GaussianNB()` and
-`DecisionTreeClassifier(criterion="gini", random_state=42)` — are evaluated on
-**one shared set of five-fold `StratifiedGroupKFold` splits on `HOSPCODE`,
-seed 42**, in two feature conditions (`full`, 20 columns; `no_rfv`, 15 columns).
-Preprocessing is refitted inside each training fold only, train and test
-hospitals are disjoint in every fold, and the primary metric is **Macro-F1**
-(fold mean ± sample std), reported alongside pooled out-of-fold metrics over
-all 10,207 visits. Implementation: `src/evaluation/`; integration and write-up:
-notebook sections P2.1–P2.12.
-
-Headline results, `full` condition (fold mean ± std, scikit-learn 1.9.1):
-
-| Model | Macro-F1 | Accuracy | Note |
-|---|---|---|---|
-| Dummy (most frequent) | 0.1374 ± 0.0008 | 0.5232 ± 0.0045 | Majority-class floor by construction; ROC-AUC N/A by protocol |
-| GaussianNB | 0.1585 ± 0.0069 | 0.1626 ± 0.0074 | Class-3 recall 0.0502; strongly RFV-sensitive |
-| Decision Tree (Gini) | **0.2799 ± 0.0198** | 0.4627 ± 0.0075 | Accuracy below the 0.5232 majority-class floor |
-
-Removing RFV lowers tree Macro-F1 to 0.2456 ± 0.0151 and destabilises
-GaussianNB (0.0987 ± 0.0507). These are results on a documentation field under
-local triage protocols — **not clinical decision support**. Full evidence
-(per-fold, pooled, per-class, confusion matrices) and
-`reports/figures/fig05_part2_macro_f1_comparison.png` are produced by the
-notebook at run time.
-
-## Part 3: consolidated results
-
-The full comparison, per-class summaries, provenance, and 1–2 page progress
-report are in [`reports/part3_consolidation/`](reports/part3_consolidation/).
-The master table separates mean outer-fold metrics (with sample SD, `ddof=1`)
-from pooled OOF metrics and explicitly marks unrun conditions. The figure
-compares outer-fold Macro-F1 with sample-SD error bars. Part 2 values were
-recovered from saved notebook displays rounded to four decimals; they were not
-silently recomputed or approximated.
-
-| Model | Full: fold Macro-F1 mean ± SD | Full: pooled OOF Macro-F1 |
-|---|---:|---:|
-| Dummy (most frequent) | 0.1374 ± 0.0008 | 0.1374 |
-| GaussianNB | 0.1585 ± 0.0069 | 0.1585 |
-| Decision Tree (Gini) | 0.2799 ± 0.0198 | 0.2800 |
-| Random Forest | 0.3335 ± 0.0115 | 0.3384 |
-| AdaBoost | 0.2390 ± 0.0124 | 0.2476 |
-| XGBoost | 0.3260 ± 0.0133 | 0.3262 |
-| Ridge logistic (L2) | 0.3485 ± 0.0183 | 0.3491 |
-| Lasso logistic (L1) | 0.3487 ± 0.0184 | 0.3492 |
-| Elastic Net logistic | **0.3489 ± 0.0185** | 0.3495 |
-
-Elastic Net logistic has the highest observed full-condition mean outer-fold
-Macro-F1; pooled OOF Macro-F1 is the pre-declared tie-breaker, and no tie occurs
-at stored precision. This is a descriptive leader, not a significance claim.
-Random Forest is the only Part 3 no-RFV evaluation: the pre-declared
-Random-Forest/AdaBoost family rule selected it by mean best inner-CV Macro-F1.
-No no-RFV result exists for AdaBoost, XGBoost, or the logistic models.
-
-## Figures
-
-The four Part 1 figures and the Part 2 figure are committed under
-`reports/figures/` and embedded in the notebook. The Part 3 comparison figure
-is a sixth figure, committed separately under `reports/part3_consolidation/`
-and linked from the notebook.
-
-| Figure | Shows |
-|---|---|
-| `fig01_target_distribution.png` | Severe five-class imbalance motivating macro-F1 |
-| `fig02_missingness.png` | Missingness by feature, and by target class |
-| `fig03_feature_relationships.png` | Acuity by arrival mode and by reason for visit |
-| `fig04_hospital_variation.png` | Hospital-to-hospital variation motivating grouped validation |
-| `fig05_part2_macro_f1_comparison.png` | Part 2 Macro-F1 by model and condition (fold mean ± std) |
-| `reports/part3_consolidation/part3_macro_f1_comparison.png` | Part 2/3 Macro-F1 comparison (outer-fold mean ± sample SD) |
-
-## Git
-
-| Branch | Purpose |
-|---|---|
-| `main` | Stable. Reviewed work only. |
-| `dev` | Active development. All work happens here. |
-
-Raw data is excluded by `.gitignore` on both branches. Work is integrated into
-`dev` through reviewed pull requests; no one pushes directly to `dev`.
-
-Merged PR history on `dev`:
-
-| PR | Issue | Contribution |
-|---|---|---|
-| #6 | #1 | Shared hospital-grouped evaluation framework |
-| #8 | #3 | Gini Decision Tree experiment and report |
-| #9 | #4 | Hand-worked Gini split calculation |
-| #10 | #2 | GaussianNB experiment and report |
-
-PR #7 (an early Part 2 evaluation plan) was closed without merge: it predates
-the trained models and its status claims are superseded by the merged framework
-above.
-
-## Status
-
-**Project Parts 1–4 — complete. Part 5 — final notebook and report complete;
-presentation and viva preparation outstanding.**
-
-| # | Item | Status |
-|---|---|---|
-| 1 | Instructor dataset approval | **Outstanding** — stated precondition in the course brief |
-| 2 | Target formulation and success metric | **Settled** — five-class `IMMEDR`, macro-F1 |
-| 3 | Demographic-imputation policy | **Settled** — excluded as target-encoded leakage |
-| 4 | NCHS confirmation on redistribution | **Outstanding** — mitigated by git-ignoring the raw file |
-| 5 | Feature register | **Settled** — 18 raw → 20 engineered |
-| 6 | Leakage-free preprocessing pipeline | **Implemented and verified** |
-| 7 | Classifiers and performance measurement (Dummy, GaussianNB, Decision Tree) | **Implemented — Part 2; no hyperparameter tuning** |
-| 8 | Hospital-grouped validation (5 folds, seed 42, `HOSPCODE`) | **Implemented — Part 2** |
-| 9 | Part 2 comparison write-up, Macro-F1 figure, notebook integration | **Complete — notebook sections P2.1–P2.12** |
-| 10 | Part 3: nested tuning, RF/AdaBoost, XGBoost, regularized logistic regression, comparison and report | **Complete — PR #34 merged; Issue #15 closed. Issue #13 closed after PR #33 merged and the timing exception was documented.** |
-| 11 | Part 4: MLP, PCA/K-means, interpretability | **Complete — interpretability and responsible-use via PR #36, corrected complete-case PCA/K-means sensitivity via PR #38, three-seed CPU MLP via PR #39/#40, and the Issue #19 MLP-vs-Part-3 comparison via PR #42** |
-| 12 | Part 5: final integrated notebook, report, presentation | **Final integrated notebook and report complete (PR #43, `reports/final_report.{docx,pdf,md}`); presentation and viva preparation not started** |
+- Viva preparation documents are in [`docs/viva/`](docs/viva/).
+- The 10–12 minute presentation slide deck and timed rehearsal are **pending**.
+- Issue #22 tracks presentation and viva readiness and remains open until the
+  deck and rehearsal record exist.

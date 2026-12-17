@@ -80,8 +80,8 @@ The raw `ed2022-stata.dta` is **not** in this repository (see
 2. the **`NHAMCS_DATA_PATH`** environment variable;
 3. **`data/local/ed2022-stata.dta`** — the git-ignored drop location (the
    usual place to put the file);
-4. the sibling forensic-audit workspace,
-   `../ML_Dataset_Audit/NHAMCS_2022/raw/nhamcs_ed_2022/ed2022-stata.dta`,
+4. an optional sibling forensic-audit workspace directory next to this
+   repository (`../ML_Dataset_Audit/NHAMCS_2022/raw/nhamcs_ed_2022/ed2022-stata.dta`),
    addressed relative to this repository's parent.
 
 On failure it raises `FileNotFoundError` listing every path tried. Nothing
