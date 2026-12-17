@@ -59,8 +59,8 @@ def _candidate_paths() -> list[Path]:
 
     candidates.append(DATA_DIR / "local" / DATASET_FILENAME)
 
-    # Sibling forensic-audit workspace, addressed relatively so the repository
-    # stays portable. C:\Projects\NHAMCS-TriageML -> ../ML_Dataset_Audit/...
+    # Sibling forensic-audit workspace, addressed relative to the repository's
+    # parent directory so the repository stays portable.
     candidates.append(
         REPO_ROOT.parent
         / "ML_Dataset_Audit"

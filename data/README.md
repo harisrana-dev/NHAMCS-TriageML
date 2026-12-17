@@ -8,6 +8,24 @@ The project uses the **2022 NHAMCS (National Hospital Ambulatory Medical Care
 Survey) Emergency Department public-use file**. The raw file is **not**
 redistributed here. See *Why* below.
 
+## Permissions and approval
+
+These points are separate and must not be conflated:
+
+1. **Instructor/course approval to use the dataset.** The course brief requires
+   instructor approval before using a dataset. No written approval record is
+   committed to this repository, so this requirement remains **pending
+   confirmation** from the instructor or course team.
+2. **NCHS/CDC redistribution terms.** The official `readme2022.txt` places the
+   data under the Public Health Service Act §308(d) (42 U.S.C. 242m(d)) and
+   CIPSEA (44 U.S.C. 3561–3583). Those terms govern use and do not confirm that
+   the file may be re-hosted. No redistribution permission is claimed here.
+3. **Raw data in this repository.** The raw file is **not included** in this
+   repository on any branch, and `.gitignore` blocks it.
+4. **How a reviewer obtains the dataset.** A reviewer downloads the file
+   independently from the official CDC/NCHS source below and verifies its size
+   and SHA-256 before use.
+
 ## Why the raw file is not in this repository
 
 1. **Size.** `ed2022-stata.dta` is 37,720,094 bytes (≈35.97 MiB). Committing it
@@ -33,15 +51,18 @@ Official source, as recorded in the forensic audit's
 - Landing page — `https://www.cdc.gov/nchs/nhamcs/documentation/`
 - Archive — `https://ftp.cdc.gov/pub/Health_Statistics/NCHS/dataset_documentation/nhamcs/stata/ed2022-stata.zip`
 
-These URLs are transcribed from the audit's acquisition record. They were not
-re-fetched during repository initialisation; re-verify against the current CDC
-page before relying on them.
+Both URLs were rechecked on 2026-12-17 and returned HTTP 200 OK. Re-verify them
+against the current CDC/NCHS page before relying on them.
 
-Extract the archive to a location **outside** this repository, e.g.:
+Extract the archive and place `ed2022-stata.dta` at the git-ignored drop
+location inside the repository, for example:
 
 ```
-C:\Projects\ML_Dataset_Audit\NHAMCS_2022\raw\nhamcs_ed_2022\ed2022-stata.dta
+data/local/ed2022-stata.dta
 ```
+
+Any other location works through the `NHAMCS_DATA_PATH` environment variable or
+an explicit path argument. Keep the raw file out of Git.
 
 ## Expected dataset identity
 
@@ -82,8 +103,8 @@ the repository can be cloned anywhere. `resolve_dataset_path()` tries, in order:
    exist the call raises rather than silently falling back to another candidate;
 2. the **`NHAMCS_DATA_PATH`** environment variable;
 3. `data/local/ed2022-stata.dta` — a git-ignored drop location;
-4. the sibling forensic-audit workspace,
-   `../ML_Dataset_Audit/NHAMCS_2022/raw/nhamcs_ed_2022/ed2022-stata.dta`,
+4. an optional sibling forensic-audit workspace directory next to this
+   repository (`../ML_Dataset_Audit/NHAMCS_2022/raw/nhamcs_ed_2022/ed2022-stata.dta`),
    addressed *relative* to this repository's parent.
 
 On failure it raises `FileNotFoundError` listing every path it searched.
@@ -106,12 +127,14 @@ byte-identity and therefore identity of shape as well.
 ## Reproducibility
 
 The single evolving notebook is
-`notebooks/nhamcs_ed_triage_ml_project.ipynb`. It contains Parts 1–3 and is
-committed with saved outputs for review. Part 1 and Part 2 contain their
-analysis and evaluation code. Part 3 loads the committed experiment results and
-runs only the post-experiment consolidation; it does not fit or rerun those
-models. The Part 3 experiment entry points live in `scripts/`, their model and
-evaluation implementations in `src/`, and their saved results under
+`notebooks/nhamcs_ed_triage_ml_project.ipynb`. It covers Parts 1–4 and the
+Part 5 integration, and is committed with saved outputs for review. Part 1 and
+Part 2 contain their analysis and evaluation code. Part 3 loads the committed
+experiment results and runs only the post-experiment consolidation; it does not
+fit or rerun those models. Part 4 adds the MLP, PCA/K-means,
+interpretability/responsible-use and final model-comparison outputs, plus the
+AI Use Disclosure. The experiment entry points live in `scripts/`, their model
+and evaluation implementations in `src/`, and their saved results under
 `reports/`. The Part 3 consolidation command is documented in
 `reports/part3_consolidation/README.md`.
 
