@@ -101,6 +101,24 @@ Macro-F1 floor is 0.1374.
 
 ## Project workflow
 
+## Research console
+
+The repository includes a responsive, dependency-free research dashboard in
+[`web/`](web/). It reads the committed model-comparison and confusion-matrix
+CSV artifacts directly and presents the dataset, evaluation results, feature
+register, methodology and limitations. It is a results viewer; the repository
+does not include a fitted deployable model or prediction API, so the case form
+validates input ranges without generating predictions.
+
+Start it from the repository root with:
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000/web/>. The raw NHAMCS dataset is not needed to
+view the committed aggregate artifacts.
+
 - **Part 1 — Data preparation:** dataset identity and audit, `IMMEDR` target and
   cohort construction, leakage investigation, feature register, sentinel rules,
   and a leakage-free preprocessing pipeline.
